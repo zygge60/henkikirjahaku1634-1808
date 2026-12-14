@@ -1,0 +1,116 @@
+pdf_sivu;painettu_sivu;rivi;kihlakunta;vuosi;kentta;tyyppi;ennen;jalkeen;peruste
+150;159;1;Kymin;1777;vuosi;litterointi;1776 1777;1777;Sarakeotsikossa 1776 1777: ylemmät rivit ovat vuodelta 1777, alemman lohkon rivit vuodelta 1776 (vrt. painetut s. 161 ja 167).
+150;159;2;Savon ylinen;1777;vuosi;litterointi;1776 1777;1777;Sarakeotsikossa 1776 1777: ylemmät rivit ovat vuodelta 1777, alemman lohkon rivit vuodelta 1776 (vrt. painetut s. 161 ja 167).
+150;159;3;Savon alinen;1777;vuosi;litterointi;1776 1777;1777;Sarakeotsikossa 1776 1777: ylemmät rivit ovat vuodelta 1777, alemman lohkon rivit vuodelta 1776 (vrt. painetut s. 161 ja 167).
+150;159;4;Hollolan ylinen;1777;vuosi;litterointi;1776 1777;1777;Sarakeotsikossa 1776 1777: ylemmät rivit ovat vuodelta 1777, alemman lohkon rivit vuodelta 1776 (vrt. painetut s. 161 ja 167).
+150;159;5;Loviisa;1777;vuosi;litterointi;1776 1777;1777;Sarakeotsikossa 1776 1777: ylemmät rivit ovat vuodelta 1777, alemman lohkon rivit vuodelta 1776 (vrt. painetut s. 161 ja 167).
+122;128;1;Rannan;1679;kihlakunta;litterointi;Rannan{?};Rannan;Tarkistettu sivukuvasta.
+122;128;1;Rannan;1680;kihlakunta;litterointi;Rannan{?};Rannan;Tarkistettu sivukuvasta.
+122;128;1;Rannan;1682;kihlakunta;litterointi;Rannan{?};Rannan;Tarkistettu sivukuvasta.
+138;146;1;Kymin;1744;kihlakunta;litterointi;Kymfh{?};Kymin;Tarkistettu sivukuvasta (tukkoinen painatus).
+138;146;1;Kymin;1745;kihlakunta;litterointi;Kymfh{?};Kymin;Tarkistettu sivukuvasta (tukkoinen painatus).
+138;146;1;Kymin;1746;kihlakunta;litterointi;Kymfh{?};Kymin;Tarkistettu sivukuvasta (tukkoinen painatus).
+151;160;5;Loviisa;1781;kihlakunta;litterointi;Lovisa;Loviisa;Tarkistettu sivukuvasta.
+151;160;5;Loviisa;1782;kihlakunta;litterointi;Lovisa;Loviisa;Tarkistettu sivukuvasta.
+151;160;5;Loviisa;1783;kihlakunta;litterointi;Lovisa;Loviisa;Tarkistettu sivukuvasta.
+24;28;8;Ylä-Satakunnan alinen;1694;niteen_no;painovirhe;7379;7397;"Numerot vaihtaneet paikkaa; sarakkeen muut rivit 7397."
+27;31;8;Ylä-Satakunnan alinen;1703;niteen_no;painovirhe;427;7427;"Ensimmäinen numero puuttuu; sarakkeen muut rivit 7427."
+43;47;14;Naantali;1754;niteen_no;painovirhe;7548;7584;"Numerot vaihtaneet paikkaa; sarakkeen muut rivit 7584."
+47;51;14;Naantali;1766;niteen_no;painovirhe;9640;7640;Sarakkeen muut rivit 7640.
+51;55;7;Ylä-Satakunnan ylinen;1779;niteen_no;painovirhe;7796;7706;Sarakkeen muut rivit 7706.
+64;69;7;Porvoo;1636;niteen_no;painovirhe;7879;7889 (todennäköinen);"Sarakkeen muut rivit 7889; 7879 on vuoden 1635 nide."
+90;95;11;Hämeenlinna;1749;niteen_no;painovirhe;8273;8277 (todennäköinen);"Sarakkeen muut rivit 8277; Astiassa 8273 = Henkikirja 1748 ja 8277 = Henkikirja 1749."
+104;109;4;Hollolan ylinen;1795;niteen_no;painovirhe;9471;8471;Sarakkeen muut rivit 8471.
+107;112;4;Hollolan ylinen;1804;niteen_no;painovirhe;8510;8520 (todennäköinen);"Sarakkeen muut rivit 8520; 8510 on pienempi kuin edellisen vuoden 8513."
+114;120;7;Savon keskinen;1651;niteen_no;painovirhe;8694;8604;Sarakkeen muut rivit 8604.
+123;129;4;Äyräpään;1688;niteen_no;painovirhe;9698;8698;Sarakkeen muut rivit 8698.
+173;184;6;Oulu;1664;niteen_no;painovirhe;1946;9146;Sarakkeen muut rivit 9146.
+178;189;7;Kokkola;1681;niteen_no;painovirhe;1982;9182;Sarakkeen muut rivit 9182.
+194;205;9;Oulu;1729;niteen_no;painovirhe;9193;9293;Sarakkeen muut rivit 9293.
+198;209;12;Raahe;1740;niteen_no;painovirhe;8334;9334;Sarakkeen muut rivit 9334.
+200;211;3;Oulun etel. voutik.;1747;niteen_no;painovirhe;3964;9364;Sarakkeen muut rivit 9364.
+200;211;8;Kokkola;1747;niteen_no;painovirhe;9369;9364 (todennäköinen);"Sarakkeen muut rivit 9364; 9369 on vuoden 1748 nide."
+209;220;4;Korsholman pohj. voutik.;1773;niteen_no;painovirhe;9459;9469;Sarakkeen muut rivit 9469.
+218;231;5;Kokkola;1801;niteen_no;painovirhe;9568;9582;"Sarakkeen muut rivit 9582; 9568 on vuoden 1799 nide, sivu 448 sopii vuoden 1801 sarjaan."
+235;252;2;Käkisalmen et.;1735;niteen_no;painovirhe;9964;9864;"Sarakkeen muut rivit 9864; seuraavana vuonna 9874."
+97;102;2;Raaseporin it.;1772;niteen_no;painovirhe;8373;8378;Vain Porvoon kihlakunnalla 8378, muilla vuoden 1771 nide 8373. Astiassa 8373 = Henkikirja 1771 ja 8378 = Henkikirja 1772 (Digihakemisto).
+97;102;3;Raaseporin länt.;1772;niteen_no;painovirhe;8373;8378;Vain Porvoon kihlakunnalla 8378, muilla vuoden 1771 nide 8373. Astiassa 8373 = Henkikirja 1771 ja 8378 = Henkikirja 1772 (Digihakemisto).
+97;102;4;Hollolan ylinen;1772;niteen_no;painovirhe;8373;8378;Vain Porvoon kihlakunnalla 8378, muilla vuoden 1771 nide 8373. Astiassa 8373 = Henkikirja 1771 ja 8378 = Henkikirja 1772 (Digihakemisto).
+97;102;5;Hollolan alinen;1772;niteen_no;painovirhe;8373;8378;Vain Porvoon kihlakunnalla 8378, muilla vuoden 1771 nide 8373. Astiassa 8373 = Henkikirja 1771 ja 8378 = Henkikirja 1772 (Digihakemisto).
+97;102;6;Sääksmäen ylinen;1772;niteen_no;painovirhe;8373;8378;Vain Porvoon kihlakunnalla 8378, muilla vuoden 1771 nide 8373. Astiassa 8373 = Henkikirja 1771 ja 8378 = Henkikirja 1772 (Digihakemisto).
+97;102;7;Sääksmäen alinen;1772;niteen_no;painovirhe;8373;8378;Vain Porvoon kihlakunnalla 8378, muilla vuoden 1771 nide 8373. Astiassa 8373 = Henkikirja 1771 ja 8378 = Henkikirja 1772 (Digihakemisto).
+97;102;8;Helsinki;1772;niteen_no;painovirhe;8373;8378;Vain Porvoon kihlakunnalla 8378, muilla vuoden 1771 nide 8373. Astiassa 8373 = Henkikirja 1771 ja 8378 = Henkikirja 1772 (Digihakemisto).
+97;102;9;Porvoo;1772;niteen_no;painovirhe;8373;8378;Vain Porvoon kihlakunnalla 8378, muilla vuoden 1771 nide 8373. Astiassa 8373 = Henkikirja 1771 ja 8378 = Henkikirja 1772 (Digihakemisto).
+97;102;10;Tammisaari;1772;niteen_no;painovirhe;8373;8378;Vain Porvoon kihlakunnalla 8378, muilla vuoden 1771 nide 8373. Astiassa 8373 = Henkikirja 1771 ja 8378 = Henkikirja 1772 (Digihakemisto).
+97;102;11;Hämeenlinna;1772;niteen_no;painovirhe;8373;8378;Vain Porvoon kihlakunnalla 8378, muilla vuoden 1771 nide 8373. Astiassa 8373 = Henkikirja 1771 ja 8378 = Henkikirja 1772 (Digihakemisto).
+108;113;2;Raaseporin it.;1806;niteen_no;painovirhe;8521;8531 (todennäköinen);"Vain Porvoon kihlakunnalla 8531; sarja 8520 (1804), 8525 (1805), 8537 (1807). Sama virhetyyppi kuin painetulla s. 102 vuonna 1772. Tarkista Astiasta."
+108;113;3;Raaseporin länt.;1806;niteen_no;painovirhe;8521;8531 (todennäköinen);"Vain Porvoon kihlakunnalla 8531; sarja 8520 (1804), 8525 (1805), 8537 (1807). Sama virhetyyppi kuin painetulla s. 102 vuonna 1772. Tarkista Astiasta."
+108;113;4;Hollolan ylinen;1806;niteen_no;painovirhe;8521;8531 (todennäköinen);"Vain Porvoon kihlakunnalla 8531; sarja 8520 (1804), 8525 (1805), 8537 (1807). Sama virhetyyppi kuin painetulla s. 102 vuonna 1772. Tarkista Astiasta."
+108;113;5;Hollolan alinen;1806;niteen_no;painovirhe;8521;8531 (todennäköinen);"Vain Porvoon kihlakunnalla 8531; sarja 8520 (1804), 8525 (1805), 8537 (1807). Sama virhetyyppi kuin painetulla s. 102 vuonna 1772. Tarkista Astiasta."
+108;113;6;Sääksmäen ylinen;1806;niteen_no;painovirhe;8521;8531 (todennäköinen);"Vain Porvoon kihlakunnalla 8531; sarja 8520 (1804), 8525 (1805), 8537 (1807). Sama virhetyyppi kuin painetulla s. 102 vuonna 1772. Tarkista Astiasta."
+108;113;7;Sääksmäen alinen;1806;niteen_no;painovirhe;8521;8531 (todennäköinen);"Vain Porvoon kihlakunnalla 8531; sarja 8520 (1804), 8525 (1805), 8537 (1807). Sama virhetyyppi kuin painetulla s. 102 vuonna 1772. Tarkista Astiasta."
+108;113;8;Satakunnan;1806;niteen_no;painovirhe;8521;8531 (todennäköinen);"Vain Porvoon kihlakunnalla 8531; sarja 8520 (1804), 8525 (1805), 8537 (1807). Sama virhetyyppi kuin painetulla s. 102 vuonna 1772. Tarkista Astiasta."
+108;113;9;Helsinki;1806;niteen_no;painovirhe;8521;8531 (todennäköinen);"Vain Porvoon kihlakunnalla 8531; sarja 8520 (1804), 8525 (1805), 8537 (1807). Sama virhetyyppi kuin painetulla s. 102 vuonna 1772. Tarkista Astiasta."
+108;113;10;Tammisaari;1806;niteen_no;painovirhe;8521;8531 (todennäköinen);"Vain Porvoon kihlakunnalla 8531; sarja 8520 (1804), 8525 (1805), 8537 (1807). Sama virhetyyppi kuin painetulla s. 102 vuonna 1772. Tarkista Astiasta."
+108;113;11;Hämeenlinna;1806;niteen_no;painovirhe;8521;8531 (todennäköinen);"Vain Porvoon kihlakunnalla 8531; sarja 8520 (1804), 8525 (1805), 8537 (1807). Sama virhetyyppi kuin painetulla s. 102 vuonna 1772. Tarkista Astiasta."
+108;113;12;Viapori;1806;niteen_no;painovirhe;8521;8531 (todennäköinen);"Vain Porvoon kihlakunnalla 8531; sarja 8520 (1804), 8525 (1805), 8537 (1807). Sama virhetyyppi kuin painetulla s. 102 vuonna 1772. Tarkista Astiasta."
+214;227;1;;1787;kihlakunta;painovirhe;;Korsholman itäinen;"Kihlakunnan nimi puuttuu painetusta; sama rivi painetuilla s. 225–226 ja 230–232, alaviite x) Viitasaari, Saarijärvi, Laukaa, Kuivasmäki."
+214;227;1;;1788;kihlakunta;painovirhe;;Korsholman itäinen;"Kihlakunnan nimi puuttuu painetusta; sama rivi painetuilla s. 225–226 ja 230–232, alaviite x) Viitasaari, Saarijärvi, Laukaa, Kuivasmäki."
+214;227;1;;1790;kihlakunta;painovirhe;;Korsholman itäinen;"Kihlakunnan nimi puuttuu painetusta; sama rivi painetuilla s. 225–226 ja 230–232, alaviite x) Viitasaari, Saarijärvi, Laukaa, Kuivasmäki."
+183;194;7;Uusikaarlwpyy;1692;kihlakunta;painovirhe;Uusikaarlwpyy;Uusikaarlepyy;Painettu Uusikaarlwpyy.
+187;198;4;Korsholman ponj. voutik.;1701;kihlakunta;painovirhe;Korsholman ponj. voutik.;Korsholman pohj. voutik.;Painettu ponj.
+187;198;4;Korsholman ponj. voutik.;1702;kihlakunta;painovirhe;Korsholman ponj. voutik.;Korsholman pohj. voutik.;Painettu ponj.
+187;198;4;Korsholman ponj. voutik.;1703;kihlakunta;painovirhe;Korsholman ponj. voutik.;Korsholman pohj. voutik.;Painettu ponj.
+170;181;2;Uudenkaarlepyyn vuotik.;1651;kihlakunta;painovirhe;Uudenkaarlepyyn vuotik.;Uudenkaarlepyyn voutik.;Painettu vuotik.
+201;212;1;Kajaanin vuotik.;1748;kihlakunta;painovirhe;Kajaanin vuotik.;Kajaanin voutik.;Painettu vuotik.
+201;212;1;Kajaanin vuotik.;1749;kihlakunta;painovirhe;Kajaanin vuotik.;Kajaanin voutik.;Painettu vuotik.
+201;212;1;Kajaanin vuotik.;1750;kihlakunta;painovirhe;Kajaanin vuotik.;Kajaanin voutik.;Painettu vuotik.
+116;122;4;Äyräpään;1656;alaviite;alaviite;* 2 aukeamaa ed. filmillä | * 3 lehteä ed. filmillä;* 2 aukeamaa ed. filmillä;Alaviite on painettu vuoden 1656 sarakkeeseen.
+116;122;3;Jääsken;1658;alaviite;alaviite;* 2 aukeamaa ed. filmillä | * 3 lehteä ed. filmillä;* 3 lehteä ed. filmillä;Alaviite on painettu vuoden 1658 sarakkeeseen.
+132;140;4;Savon ylinen;1725;huom;huom;;"Sivu 2298 tai 2299 (tukkoinen painatus; Sonnet luki 2299).";
+38;42;1;Vehmaan;1742;huom;huom;;Vehmaan ja Maskun rivit on painettu kahdesti.;
+38;42;1;Vehmaan;1743;huom;huom;;Vehmaan ja Maskun rivit on painettu kahdesti.;
+38;42;1;Vehmaan;1744;huom;huom;;Vehmaan ja Maskun rivit on painettu kahdesti.;
+38;42;2;Vehmaan;1742;huom;huom;;Vehmaan ja Maskun rivit on painettu kahdesti.;
+38;42;2;Vehmaan;1744;huom;huom;;Vehmaan ja Maskun rivit on painettu kahdesti.;
+38;42;3;Maskun;1742;huom;huom;;Vehmaan ja Maskun rivit on painettu kahdesti.;
+38;42;3;Maskun;1743;huom;huom;;Vehmaan ja Maskun rivit on painettu kahdesti.;
+38;42;3;Maskun;1744;huom;huom;;Vehmaan ja Maskun rivit on painettu kahdesti.;
+38;42;4;Maskun;1742;huom;huom;;Vehmaan ja Maskun rivit on painettu kahdesti.;
+38;42;4;Maskun;1744;huom;huom;;Vehmaan ja Maskun rivit on painettu kahdesti.;
+18;22;3;Piikkiön;1676;tarkistettu;tarkistettu;kaksi lukua;kuva;niteen_no 7336 tarkistettu sivukuvasta
+30;34;1;Vehmaan;1712;tarkistettu;tarkistettu;kaksi lukua;kuva;sivu 705 tarkistettu sivukuvasta
+45;49;14;Naantali;1760;tarkistettu;tarkistettu;kaksi lukua;kuva;sivu 488 tarkistettu sivukuvasta
+58;62;1;Vehmaan;1801;tarkistettu;tarkistettu;kaksi lukua;kuva;niteen_no 7820 tarkistettu sivukuvasta
+58;62;2;Maskun;1801;tarkistettu;tarkistettu;kaksi lukua;kuva;niteen_no 7820 tarkistettu sivukuvasta
+60;64;2;Maskun;1807;tarkistettu;tarkistettu;kaksi lukua;kuva;niteen_no 7857 tarkistettu sivukuvasta
+65;70;1;Porvoon;1639;tarkistettu;tarkistettu;kaksi lukua;kuva;sivu 37 tarkistettu sivukuvasta
+69;74;2;Raaseporin;1651;tarkistettu;tarkistettu;kaksi lukua;kuva;niteen_no 7953 tarkistettu sivukuvasta
+73;78;1;Porvoon;1670;tarkistettu;tarkistettu;kaksi lukua;kuva;niteen_no 8002 tarkistettu sivukuvasta
+73;78;1;Porvoon;1670;tarkistettu;tarkistettu;kuva;kuva;sivu 417 tarkistettu sivukuvasta
+74;79;3;Hollolan ylinen;1671;tarkistettu;tarkistettu;kaksi lukua;kuva;niteen_no 8004 tarkistettu sivukuvasta
+81;86;3;Raaseporin länt.;1710;tarkistettu;tarkistettu;kaksi lukua;kuva;sivu 2570 tarkistettu sivukuvasta
+83;88;1;Porvoon;1726;tarkistettu;tarkistettu;kaksi lukua;kuva;sivu 1917 tarkistettu sivukuvasta
+95;100;9;Porvoo;1765;tarkistettu;tarkistettu;kaksi lukua;kuva;sivu 18 tarkistettu sivukuvasta
+105;110;2;Raaseporin it.;1796;tarkistettu;tarkistettu;kaksi lukua;kuva;niteen_no 8475 tarkistettu sivukuvasta
+106;111;5;Hollolan alinen;1801;tarkistettu;tarkistettu;kaksi lukua;kuva;sivu 1206 tarkistettu sivukuvasta
+106;111;10;Tammisaari;1801;tarkistettu;tarkistettu;kaksi lukua;kuva;sivu 688 tarkistettu sivukuvasta
+114;120;7;Savon keskinen;1651;tarkistettu;tarkistettu;kaksi lukua;kuva;niteen_no 8694 tarkistettu sivukuvasta
+114;120;10;Savonlinna;1651;tarkistettu;tarkistettu;kaksi lukua;kuva;niteen_no 8604 tarkistettu sivukuvasta
+118;124;1;Rannan;1666;tarkistettu;tarkistettu;kaksi lukua;kuva;sivu 715 tarkistettu sivukuvasta
+120;126;2;Lappeen;1675;tarkistettu;tarkistettu;kaksi lukua;kuva;sivu 156 tarkistettu sivukuvasta
+120;126;3;Jääsken;1675;tarkistettu;tarkistettu;kaksi lukua;kuva;sivu 258 tarkistettu sivukuvasta
+124;130;2;Lappeen;1699;tarkistettu;tarkistettu;kaksi lukua;kuva;sivu 945 tarkistettu sivukuvasta
+132;140;2;Jääsken;1725;tarkistettu;tarkistettu;kaksi lukua;kuva;sivu 1487 tarkistettu sivukuvasta
+132;140;3;Lappeen;1725;tarkistettu;tarkistettu;kaksi lukua;kuva;sivu 1815 tarkistettu sivukuvasta
+132;140;3;Lappeen;1726;tarkistettu;tarkistettu;kaksi lukua;kuva;sivu 1887 tarkistettu sivukuvasta
+134;142;8;Lappeenranta;1732;tarkistettu;tarkistettu;kaksi lukua;kuva;niteen_no 8798 tarkistettu sivukuvasta
+142;150;2;Savon ylinen;1758;tarkistettu;tarkistettu;kaksi lukua;kuva;niteen_no 8868 tarkistettu sivukuvasta
+144;152;3;Savon keskinen;1764;tarkistettu;tarkistettu;kaksi lukua;kuva;sivu 385 tarkistettu sivukuvasta
+162;172;2;Savon alinen;1799;tarkistettu;tarkistettu;kaksi lukua;kuva;sivu 2840 tarkistettu sivukuvasta
+237;254;2;Käkisalmen et.;1741;tarkistettu;tarkistettu;kaksi lukua;kuva;niteen_no 9929 tarkistettu sivukuvasta
+237;254;2;Käkisalmen et.;1741;tarkistettu;tarkistettu;kuva;kuva;sivu 59 tarkistettu sivukuvasta
+239;256;2;Käkisalmen et.;1747;tarkistettu;tarkistettu;kaksi lukua;kuva;sivu 559 tarkistettu sivukuvasta
+241;258;2;Käkisalmen et.;1753;tarkistettu;tarkistettu;kaksi lukua;kuva;sivu 261 tarkistettu sivukuvasta
+245;262;2;Käkisalmen et.;1765;tarkistettu;tarkistettu;kaksi lukua;kuva;sivu 335 tarkistettu sivukuvasta
+245;262;9;Lappeenranta;1765;tarkistettu;tarkistettu;kaksi lukua;kuva;sivu 306 tarkistettu sivukuvasta

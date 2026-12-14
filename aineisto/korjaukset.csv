@@ -1,0 +1,72 @@
+pdf_sivu;rivi;vuosi;kentta;vanha;uusi;tyyppi;peruste
+150;*;1776 1777;vuosi;1776 1777;1777;litterointi;Sarakeotsikossa 1776 1777: ylemmät rivit ovat vuodelta 1777, alemman lohkon rivit vuodelta 1776 (vrt. painetut s. 161 ja 167).
+122;1;*;kihlakunta;Rannan{?};Rannan;litterointi;Tarkistettu sivukuvasta.
+138;1;*;kihlakunta;Kymfh{?};Kymin;litterointi;Tarkistettu sivukuvasta (tukkoinen painatus).
+151;5;*;kihlakunta;Lovisa;Loviisa;litterointi;Tarkistettu sivukuvasta.
+24;8;1694;niteen_no;7379;7397;painovirhe;"Numerot vaihtaneet paikkaa; sarakkeen muut rivit 7397."
+27;8;1703;niteen_no;427;7427;painovirhe;"Ensimmäinen numero puuttuu; sarakkeen muut rivit 7427."
+43;14;1754;niteen_no;7548;7584;painovirhe;"Numerot vaihtaneet paikkaa; sarakkeen muut rivit 7584."
+47;14;1766;niteen_no;9640;7640;painovirhe;Sarakkeen muut rivit 7640.
+51;7;1779;niteen_no;7796;7706;painovirhe;Sarakkeen muut rivit 7706.
+64;7;1636;niteen_no;7879;7889 (todennäköinen);painovirhe;"Sarakkeen muut rivit 7889; 7879 on vuoden 1635 nide."
+90;11;1749;niteen_no;8273;8277 (todennäköinen);painovirhe;"Sarakkeen muut rivit 8277; Astiassa 8273 = Henkikirja 1748 ja 8277 = Henkikirja 1749."
+104;4;1795;niteen_no;9471;8471;painovirhe;Sarakkeen muut rivit 8471.
+107;4;1804;niteen_no;8510;8520 (todennäköinen);painovirhe;"Sarakkeen muut rivit 8520; 8510 on pienempi kuin edellisen vuoden 8513."
+114;7;1651;niteen_no;8694;8604;painovirhe;Sarakkeen muut rivit 8604.
+123;4;1688;niteen_no;9698;8698;painovirhe;Sarakkeen muut rivit 8698.
+173;6;1664;niteen_no;1946;9146;painovirhe;Sarakkeen muut rivit 9146.
+178;7;1681;niteen_no;1982;9182;painovirhe;Sarakkeen muut rivit 9182.
+194;9;1729;niteen_no;9193;9293;painovirhe;Sarakkeen muut rivit 9293.
+198;12;1740;niteen_no;8334;9334;painovirhe;Sarakkeen muut rivit 9334.
+200;3;1747;niteen_no;3964;9364;painovirhe;Sarakkeen muut rivit 9364.
+200;8;1747;niteen_no;9369;9364 (todennäköinen);painovirhe;"Sarakkeen muut rivit 9364; 9369 on vuoden 1748 nide."
+209;4;1773;niteen_no;9459;9469;painovirhe;Sarakkeen muut rivit 9469.
+218;5;1801;niteen_no;9568;9582;painovirhe;"Sarakkeen muut rivit 9582; 9568 on vuoden 1799 nide, sivu 448 sopii vuoden 1801 sarjaan."
+235;2;1735;niteen_no;9964;9864;painovirhe;"Sarakkeen muut rivit 9864; seuraavana vuonna 9874."
+97;*;1772;niteen_no;8373;8378;painovirhe;Vain Porvoon kihlakunnalla 8378, muilla vuoden 1771 nide 8373. Astiassa 8373 = Henkikirja 1771 ja 8378 = Henkikirja 1772 (Digihakemisto).
+108;*;1806;niteen_no;8521;8531 (todennäköinen);painovirhe;"Vain Porvoon kihlakunnalla 8531; sarja 8520 (1804), 8525 (1805), 8537 (1807). Sama virhetyyppi kuin painetulla s. 102 vuonna 1772. Tarkista Astiasta."
+214;1;*;kihlakunta;;Korsholman itäinen;painovirhe;"Kihlakunnan nimi puuttuu painetusta; sama rivi painetuilla s. 225–226 ja 230–232, alaviite x) Viitasaari, Saarijärvi, Laukaa, Kuivasmäki."
+183;7;*;kihlakunta;Uusikaarlwpyy;Uusikaarlepyy;painovirhe;Painettu Uusikaarlwpyy.
+187;4;*;kihlakunta;Korsholman ponj. voutik.;Korsholman pohj. voutik.;painovirhe;Painettu ponj.
+170;2;*;kihlakunta;Uudenkaarlepyyn vuotik.;Uudenkaarlepyyn voutik.;painovirhe;Painettu vuotik.
+201;1;*;kihlakunta;Kajaanin vuotik.;Kajaanin voutik.;painovirhe;Painettu vuotik.
+116;4;1656;alaviite;;* 2 aukeamaa ed. filmillä;alaviite;Alaviite on painettu vuoden 1656 sarakkeeseen.
+116;3;1658;alaviite;;* 3 lehteä ed. filmillä;alaviite;Alaviite on painettu vuoden 1658 sarakkeeseen.
+132;4;1725;huom;;"Sivu 2298 tai 2299 (tukkoinen painatus; Sonnet luki 2299).";huom;
+38;1|2|3|4;*;huom;;Vehmaan ja Maskun rivit on painettu kahdesti.;huom;
+18;3;1676;tarkistettu;;kuva;tarkistettu;niteen_no 7336 tarkistettu sivukuvasta
+30;1;1712;tarkistettu;;kuva;tarkistettu;sivu 705 tarkistettu sivukuvasta
+45;14;1760;tarkistettu;;kuva;tarkistettu;sivu 488 tarkistettu sivukuvasta
+58;1;1801;tarkistettu;;kuva;tarkistettu;niteen_no 7820 tarkistettu sivukuvasta
+58;2;1801;tarkistettu;;kuva;tarkistettu;niteen_no 7820 tarkistettu sivukuvasta
+60;2;1807;tarkistettu;;kuva;tarkistettu;niteen_no 7857 tarkistettu sivukuvasta
+65;1;1639;tarkistettu;;kuva;tarkistettu;sivu 37 tarkistettu sivukuvasta
+69;2;1651;tarkistettu;;kuva;tarkistettu;niteen_no 7953 tarkistettu sivukuvasta
+73;1;1670;tarkistettu;;kuva;tarkistettu;niteen_no 8002 tarkistettu sivukuvasta
+73;1;1670;tarkistettu;;kuva;tarkistettu;sivu 417 tarkistettu sivukuvasta
+74;3;1671;tarkistettu;;kuva;tarkistettu;niteen_no 8004 tarkistettu sivukuvasta
+81;3;1710;tarkistettu;;kuva;tarkistettu;sivu 2570 tarkistettu sivukuvasta
+83;1;1726;tarkistettu;;kuva;tarkistettu;sivu 1917 tarkistettu sivukuvasta
+95;9;1765;tarkistettu;;kuva;tarkistettu;sivu 18 tarkistettu sivukuvasta
+105;2;1796;tarkistettu;;kuva;tarkistettu;niteen_no 8475 tarkistettu sivukuvasta
+106;5;1801;tarkistettu;;kuva;tarkistettu;sivu 1206 tarkistettu sivukuvasta
+106;10;1801;tarkistettu;;kuva;tarkistettu;sivu 688 tarkistettu sivukuvasta
+114;7;1651;tarkistettu;;kuva;tarkistettu;niteen_no 8694 tarkistettu sivukuvasta
+114;10;1651;tarkistettu;;kuva;tarkistettu;niteen_no 8604 tarkistettu sivukuvasta
+118;1;1666;tarkistettu;;kuva;tarkistettu;sivu 715 tarkistettu sivukuvasta
+120;2;1675;tarkistettu;;kuva;tarkistettu;sivu 156 tarkistettu sivukuvasta
+120;3;1675;tarkistettu;;kuva;tarkistettu;sivu 258 tarkistettu sivukuvasta
+124;2;1699;tarkistettu;;kuva;tarkistettu;sivu 945 tarkistettu sivukuvasta
+132;2;1725;tarkistettu;;kuva;tarkistettu;sivu 1487 tarkistettu sivukuvasta
+132;3;1725;tarkistettu;;kuva;tarkistettu;sivu 1815 tarkistettu sivukuvasta
+132;3;1726;tarkistettu;;kuva;tarkistettu;sivu 1887 tarkistettu sivukuvasta
+134;8;1732;tarkistettu;;kuva;tarkistettu;niteen_no 8798 tarkistettu sivukuvasta
+142;2;1758;tarkistettu;;kuva;tarkistettu;niteen_no 8868 tarkistettu sivukuvasta
+144;3;1764;tarkistettu;;kuva;tarkistettu;sivu 385 tarkistettu sivukuvasta
+162;2;1799;tarkistettu;;kuva;tarkistettu;sivu 2840 tarkistettu sivukuvasta
+237;2;1741;tarkistettu;;kuva;tarkistettu;niteen_no 9929 tarkistettu sivukuvasta
+237;2;1741;tarkistettu;;kuva;tarkistettu;sivu 59 tarkistettu sivukuvasta
+239;2;1747;tarkistettu;;kuva;tarkistettu;sivu 559 tarkistettu sivukuvasta
+241;2;1753;tarkistettu;;kuva;tarkistettu;sivu 261 tarkistettu sivukuvasta
+245;2;1765;tarkistettu;;kuva;tarkistettu;sivu 335 tarkistettu sivukuvasta
+245;9;1765;tarkistettu;;kuva;tarkistettu;sivu 306 tarkistettu sivukuvasta

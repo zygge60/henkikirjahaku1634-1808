@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Henkikirjat 1634–1808 – haku kunnan tai kihlakunnan nimellä</title>
+<style>
+:root {
+  --paperi: #faf8f3; --pinta: #ffffff; --muste: #23211d; --harmaa: #6b665c; --viiva: #ddd6c8;
+  --korostus: #7a2e1f; --korostus-vaalea: #f3e6df; --linkki: #1f4e79; --aukko: #f1eee7;
+  --fontti: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paperi); color: var(--muste); font: 16px/1.5 var(--sans); }
+header { background: var(--pinta); border-bottom: 1px solid var(--viiva); }
+.sisalto { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+header .sisalto { padding-top: 28px; padding-bottom: 20px; }
+h1 { font-family: var(--fontti); font-weight: 600; font-size: 2rem; margin: 0 0 6px; letter-spacing: .01em; }
+h1 small { font-weight: 400; color: var(--harmaa); font-size: 1.1rem; margin-left: .4em; }
+.johdanto { margin: 0; max-width: 62em; color: #3c3832; }
+.tausta { margin: 0 0 12px; max-width: 62em; padding: 10px 14px; background: var(--paperi); border-left: 3px solid var(--korostus);
+  border-radius: 4px; font-size: .95rem; color: #3c3832; }
+form { display: grid; grid-template-columns: minmax(240px, 2.2fr) minmax(90px, .6fr) minmax(90px, .6fr) auto; gap: 12px 14px;
+  align-items: end; background: var(--pinta); border: 1px solid var(--viiva); border-radius: 8px; padding: 16px; margin: 22px 0 6px; }
+label { display: block; font-size: .82rem; color: var(--harmaa); margin-bottom: 4px; letter-spacing: .02em; }
+input[type=text], input[type=number] { width: 100%; font: inherit; padding: 9px 11px; border: 1px solid #c9c1b1; border-radius: 6px; background: #fff; }
+input:focus { outline: 2px solid var(--linkki); outline-offset: 1px; }
+button { font: inherit; font-weight: 600; padding: 9px 22px; border: 0; border-radius: 6px; background: var(--korostus); color: #fff; cursor: pointer; }
+button:hover { background: #5f2317; }
+button.toissijainen { background: transparent; color: var(--linkki); border: 1px solid #b9c7d6; font-weight: 500; padding: 6px 12px; font-size: .9rem; }
+.valinnat { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 4px 22px; font-size: .9rem; color: #3c3832; }
+.valinnat label { display: inline-flex; gap: 6px; align-items: center; margin: 0; color: inherit; font-size: inherit; }
+.nimikentta { position: relative; }
+#ehdotukset { position: absolute; z-index: 5; left: 0; right: 0; top: 100%; margin: 4px 0 0; padding: 4px 0; list-style: none;
+  background: #fff; border: 1px solid #c9c1b1; border-radius: 6px; box-shadow: 0 6px 18px rgba(0,0,0,.12); max-height: 22em; overflow-y: auto; }
+#ehdotukset:empty { display: none; }
+#ehdotukset li { padding: 6px 12px; cursor: pointer; display: flex; justify-content: space-between; gap: 12px; }
+#ehdotukset li[aria-selected=true], #ehdotukset li:hover { background: var(--korostus-vaalea); }
+#ehdotukset .selite { color: var(--harmaa); font-size: .88rem; }
+.vihje { font-size: .88rem; color: var(--harmaa); margin: 6px 2px 0; }
+#tulos { margin-top: 18px; }
+.kortti { background: var(--pinta); border: 1px solid var(--viiva); border-radius: 8px; padding: 18px 20px 14px; margin-bottom: 20px; }
+.kortti h2 { font-family: var(--fontti); font-weight: 600; font-size: 1.6rem; margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
+.kortti h2 .sv { font-family: var(--sans); font-size: .95rem; color: var(--harmaa); font-weight: 400; }
+.merkki { font-family: var(--sans); font-size: .75rem; font-weight: 600; text-transform: uppercase; letter-spacing: .05em;
+  background: var(--korostus-vaalea); color: var(--korostus); border-radius: 4px; padding: 2px 7px; }
+.alias { background: #eef3f8; border-left: 3px solid var(--linkki); padding: 8px 12px; margin: 0 0 14px; border-radius: 4px; }
+ul.kuvaus { margin: 10px 0 6px; padding-left: 1.2em; }
+ul.kuvaus li { margin: 2px 0; }
+.kirja { font-size: .88rem; color: var(--harmaa); margin: 6px 0 12px; }
+.kirja q { font-style: italic; }
+.yhteenveto { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin: 12px 0 8px; font-size: .92rem; }
+.taulu { overflow-x: auto; border: 1px solid var(--viiva); border-radius: 6px; }
+table { border-collapse: collapse; width: 100%; font-size: .92rem; background: #fff; }
+th { text-align: left; font-weight: 600; font-size: .8rem; letter-spacing: .03em; color: var(--harmaa); background: #f6f3ec;
+  border-bottom: 1px solid var(--viiva); padding: 7px 10px; position: sticky; top: 0; vertical-align: bottom; }
+th[title] { cursor: help; text-decoration: underline dotted; text-underline-offset: 3px; }
+td { padding: 7px 10px; border-bottom: 1px solid #eee9df; vertical-align: top; }
+tr:last-child td { border-bottom: 0; }
+td.vuosi { font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }
+td.nide { white-space: nowrap; font-variant-numeric: tabular-nums; font-weight: 600; }
+td.nide small, td small { font-weight: 400; color: var(--harmaa); }
+td.sivu { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.pieni { display: block; font-size: .8rem; color: var(--harmaa); }
+tr.aukko td { background: var(--aukko); color: var(--harmaa); font-style: italic; }
+tr.aukko td.vuosi { font-style: normal; font-weight: 500; }
+td.linkit a { white-space: nowrap; }
+td.linkit .osa { display: block; margin: 1px 0; }
+td.linkit .osa.osuu { font-weight: 600; }
+td.linkit .osa.osuu::before { content: "▸ "; color: var(--korostus); }
+a { color: var(--linkki); }
+.huom { font-size: .86rem; }
+.huom span { display: block; }
+.varoitus { color: var(--korostus); }
+.ei-tuloksia { color: var(--harmaa); font-style: italic; }
+section.ohje { margin: 34px 0 10px; }
+section.ohje h2 { font-family: var(--fontti); font-weight: 600; font-size: 1.35rem; margin: 0 0 8px; }
+details { background: var(--pinta); border: 1px solid var(--viiva); border-radius: 8px; padding: 10px 16px; margin: 8px 0; }
+summary { cursor: pointer; font-weight: 600; }
+details p, details li { max-width: 62em; }
+.tekija { margin: 26px 0 0; }
+.tekija h2 { font-family: var(--fontti); font-weight: 600; font-size: 1.2rem; margin: 0 0 4px; }
+.tekija p { margin: 0; }
+.tekija p.lisenssi { margin-top: 10px; font-size: .88rem; color: var(--harmaa); max-width: 62em; }
+footer { color: var(--harmaa); font-size: .85rem; padding: 18px 0 40px; }
+.selaa { margin: 8px 2px 0; font-size: .95rem; }
+.selaa a { font-weight: 600; }
+.kirjaimet { display: flex; flex-wrap: wrap; gap: 4px; margin: 10px 0 12px; }
+button.kirjain { background: #fff; color: var(--linkki); border: 1px solid #c9d4e0; padding: 2px 9px; font-weight: 500; font-size: .88rem; }
+button.kirjain:hover { background: #eef3f8; }
+td.kunta { font-weight: 600; white-space: nowrap; }
+td.kunta .pieni { font-weight: 400; }
+td.vuodet { font-variant-numeric: tabular-nums; }
+td.kk span { display: block; }
+td.kk span .pieni, td.kunnat .pieni { display: inline; }
+tr[id] td { scroll-margin-top: 12px; }
+.kortti h3 { font-family: var(--fontti); font-weight: 600; font-size: 1.15rem; margin: 20px 0 6px; }
+.filmi { display: none; }
+body.nayta-filmit .filmi { display: table-cell; }
+@media (max-width: 760px) {
+  form { grid-template-columns: 1fr 1fr; }
+  .nimikentta { grid-column: 1 / -1; }
+  h1 { font-size: 1.6rem; }
+  h1 small { display: block; margin: 2px 0 0; }
+}
+@media print {
+  header, form, section.ohje, .yhteenveto button, footer { display: none; }
+  body { background: #fff; }
+  .kortti { border: 0; padding: 0; }
+  .taulu { overflow: visible; border: 0; }
+  th { position: static; }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="sisalto">
+    <h1>Henkikirjat 1634–1808 <small>haku kunnan tai kihlakunnan nimellä</small></h1>
+    <p class="tausta">Hakusivu on tehty Kansallisarkiston (silloisen Valtionarkiston) vanhasta ohjekirjasta
+      <a class="pdflinkki" href="#"><i>Luettelo henkikirjamikrofilmien käyttökopioista 1634–1808</i></a> (2. painos 1989):
+      ohjekirjan taulukot ja kuntahakemisto on muutettu hakukoneeksi. Ohjekirja laadittiin aikanaan kertomaan,
+      miltä mikrofilmirullalta kunkin kaupungin ja kihlakunnan henkikirjat löytyvät. Se soveltuu kuitenkin
+      edelleen henkikirjojen etsimiseen Kansallisarkiston kokoelmista, sillä se kertoo myös läänintilien niteen
+      numeron ja sivun, jolta henkikirja alkaa. Niteet ovat nykyään digitoituina Astiassa.</p>
+    <p class="johdanto">Ruotsin vallan aikaiset henkikirjat on sidottu läänintilien niteisiin. Kirjoita kunnan nimi
+      vuoden 1939 kuntajaon mukaan (myös ruotsinkielinen nimi tai kaupunki käy), niin näet, missä kihlakunnassa ja
+      läänissä pitäjä kunakin vuonna oli, missä Kansallisarkiston niteessä kihlakunnan henkikirja on ja miltä
+      niteen sivulta se alkaa. Kihlakunnan tai voutikunnan nimellä haettaessa näet, mitkä kunnat siihen kuuluivat ja
+      minä vuosina, ja niteen numerolla haettaessa, minkä kihlakuntien ja kuntien henkikirjat niteessä on.</p>
+    <p class="johdanto" style="margin-top:8px"><b>Huomaa sivunumerot:</b> ohjekirjan sivunumero kertoo, miltä niteen
+      sivulta kihlakunnan henkikirja alkaa, ei kunnan tai pitäjän kohtaa, sillä pitäjät ovat henkikirjassa peräkkäin.
+      Digihakemistossa niteen sivunumerot eivät välttämättä pidä paikkaansa. Selaa siksi nidettä ohjekirjan
+      ilmoittamasta sivusta eteenpäin, kunnes löydät pitäjän otsikon.</p>
+  </div>
+</header>
+<main class="sisalto">
+  <form id="lomake" autocomplete="off">
+    <div class="nimikentta">
+      <label for="nimi">Kunta, kaupunki, kihlakunta tai niteen numero</label>
+      <input type="text" id="nimi" placeholder="esim. Valkeala, Borgå, Kymin kihlakunta, 8774" role="combobox" aria-autocomplete="list"
+             aria-controls="ehdotukset" aria-expanded="false">
+      <ul id="ehdotukset" role="listbox"></ul>
+    </div>
+    <div><label for="alku">Vuodesta</label><input type="number" id="alku" min="1634" max="1809" value="1634"></div>
+    <div><label for="loppu">Vuoteen</label><input type="number" id="loppu" min="1634" max="1809" value="1809"></div>
+    <div><button type="submit">Hae</button></div>
+    <div class="valinnat">
+      <label><input type="checkbox" id="aukot" checked> Näytä vuodet, joilta ohjekirjassa ei ole henkikirjaa</label>
+      <label><input type="checkbox" id="filmit"> Näytä mikrofilmien numerot</label>
+    </div>
+  </form>
+  <p class="selaa">Selaa luetteloita: <a href="#luettelo/kunnat">Kunnat</a> ·
+    <a href="#luettelo/kihlakunnat">Kihlakunnat ja voutikunnat</a></p>
+  <p class="vihje" id="vihje"></p>
+  <div id="tulos"></div>
+
+  <section class="ohje">
+    <h2>Ohjeet ja selitykset</h2>
+    <details open>
+      <summary>Mitä ohjekirjan henkikirjat ovat?</summary>
+      <p>Nykyään henkikirjalla tarkoitetaan yleensä 1800-luvun henkikirjoja, jotka laadittiin henkikirjoituksessa
+        henkiveron kantoa varten. Ohjekirjan henkikirjat ovat Ruotsin vallan ajalta 1634–1808, ja ne ovat
+        sisällöltään ja nimiltään kirjavampia. Sarja alkaa vuonna 1634 myllytullimanttaaliluetteloina
+        (<i>kvarntullsmantalslängd</i>), kun viljaa syöviltä ryhdyttiin kantamaan uutta vakinaista veroa, henkirahaa.
+        Myöhemmin nimitys lyheni manttaaliluetteloksi (<i>mantalslängd</i>), joka tunnetaan paremmin henkikirjana.
+        Henkikirjoihin merkittiin talot ja niiden asukkaat, ja maakirjojen mallin mukaan niissä on usein myös
+        verotettavia tiluksia, kuten myllyjä, sekä ratsutilat omana ryhmänään.</p>
+      <p>Ohjekirja käyttää koko sarjasta nimeä henkikirja, mutta itse asiakirjojen otsikoissa ja Astian ja
+        Digihakemiston niteiden nimissä samat luettelot ovat eri nimillä. Henkikirja on sidottu läänintilien
+        niteeseen muiden tilitositteiden joukkoon, ja niteen nimi voi olla esimerkiksi <i>Tositekirja</i>,
+        <i>Henkikirja</i>, <i>Läänintili-, maa- ja henkikirja</i> tai <i>Henkikirja ja karjaluettelo</i>. Siksi niteen
+        nimestä ei voi päätellä, onko henkikirja mukana: ohjekirjan niteen numero ja sivu kertovat sen. Ohjekirjaan on
+        otettu myös Vanhan Suomen väestöluettelot (ohjekirjan s. 269), joiden nimi Digihakemistossa on
+        <i>väestöluettelo</i> tai <i>maakirja ja väestöluettelo</i>; esimerkiksi vuoden 1722 väestöluettelon otsikko on
+        <i>Manthals Längd</i>.</p>
+    </details>
+    <details>
+      <summary>Näin löydät henkikirjan</summary>
+      <ol>
+        <li>Hae kunta. Tulos kertoo vuosittain, minkä kihlakunnan (Pohjanmaalla voutikunnan) ja läänin henkikirjassa pitäjä on.</li>
+        <li>Sarake <b>Nide</b> on Kansallisarkiston läänintilien niteen numero ja <b>Sivu</b> sen niteen sivu, jolta
+          kihlakunnan henkikirja alkaa. Sivu ei kerro, mistä kohtaa kunnan tai pitäjän tiedot alkavat.</li>
+        <li>Avaa nide linkistä <b>Astia</b> tai <b>Digihakemisto</b>. Sivunumerot on kirjoitettu niteen sivuille; etsi
+          oikea sivu selaamalla kuvia. Kuvan numero ei ole sama kuin niteen sivunumero. Digihakemiston
+          sisällysluetteloon merkityt sivunumerot eivät välttämättä pidä paikkaansa, koska monet niteet on kuvattu
+          uudelleen ja kuvien järjestys voi poiketa sivujärjestyksestä. Siirry ohjekirjan ilmoittaman sivun kohdalle ja
+          selaa siitä eteenpäin.</li>
+        <li>Henkikirjassa pitäjät ovat peräkkäin. Etsi kihlakunnan henkikirjasta pitäjäsi otsikko, esimerkiksi
+          <i>Mantals Längd öfwer … Sochn</i>. Jos kunta on muodostettu myöhemmin, sarake <b>Lisätietoja</b>
+          kertoo, minkä pitäjien otsikoiden alla kylät voivat olla.</li>
+      </ol>
+    </details>
+    <details>
+      <summary>Haku kihlakunnalla tai niteen numerolla ja luettelot</summary>
+      <p>Hakukenttään voi kirjoittaa myös kihlakunnan tai voutikunnan nimen, esimerkiksi <i>Kymin kihlakunta</i>,
+        ruotsiksi <i>Kymmene härad</i> tai ohjekirjan kirjoitusasulla <i>Pohjoinen khlk</i>. Tulos kertoo, mitkä vuoden
+        1939 kunnat kuuluivat henkikirjoissa kihlakuntaan ja minä vuosina. Vuodet ovat ohjekirjan kuntahakemiston mukaiset,
+        ja niihin sisältyvät myös vuodet, joilta ohjekirjassa ei ole henkikirjaa. Kunnan nimeä napsauttamalla pääset
+        kunnan henkikirjoihin. Vuosirajaus koskee myös tätä hakua.</p>
+      <p>Niteen numerolla (esim. <i>8774</i>, myös Digihakemiston osan tunnus kuten <i>7344a</i>) näet, minkä
+        kihlakuntien henkikirjat niteessä on ja millä sivuilla, sekä kunnat, jotka kuntahakemiston mukaan kuuluivat
+        kyseiseen kihlakuntaan sinä vuonna. Haku löytää niteen myös ohjekirjan painovirheellisellä numerolla. Kunnan
+        haun tuloksissa niteen numeroa napsauttamalla pääset niteen sisältöön. Vuosirajaus ei koske niteen hakua.</p>
+      <p>Linkit <b>Kunnat</b> ja <b>Kihlakunnat ja voutikunnat</b> avaavat aakkosellisen luettelon kaikista aineiston
+        kunnista ja kihlakunnista. Kuntaluettelossa näkyy, mihin kihlakuntiin kunta kuului ja minä vuosina;
+        kihlakuntaluettelossa läänit, henkikirjojen vuodet ja kuntien määrä.</p>
+    </details>
+    <details>
+      <summary>Sarakkeet ja merkinnät</summary>
+      <ul>
+        <li><b>Kihlakunta / voutikunta</b> – Kansallisarkiston käyttämä nimi. Sen alla on ruotsinkielinen nimi, jolla kihlakunta esiintyy itse henkikirjoissa (esim. <i>Övre Hollola härad</i>).</li>
+        <li><b>Lääni</b> – läänintilien arkisto, josta nide löytyy (esim. <i>Kymenkartanon läänin tilejä</i>).</li>
+        <li><b>Nide</b> – Kansallisarkiston läänintilien niteen numero. Numerosta pääset näkymään, joka kertoo, mitä
+          muita kihlakuntia ja kuntia niteessä on. Kun ohjekirjassa on painovirhe, näytetään korjattu numero ja
+          ohjekirjan numero suluissa. Kysymysmerkki (?) tarkoittaa todennäköistä korjausta, joka kannattaa tarkistaa.</li>
+        <li><b>Niteen sivu</b> – arkistossa olevan niteen sivu, jolta kihlakunnan henkikirja alkaa. Sivu ei kerro
+          kunnan tai pitäjän kohtaa: selaa nidettä siitä eteenpäin, kunnes löydät pitäjän otsikon.</li>
+        <li><b>Avaa nide</b> – nide Kansallisarkiston Astiassa ja Digihakemistossa.</li>
+        <li><b>Ohjekirjan sivu</b> – vuoden 1989 ohjekirjan sivu, josta tieto on otettu. Linkki avaa ohjekirjan
+          PDF:n tältä sivulta, joten voit tarkistaa tiedon alkuperäisestä.</li>
+        <li><b>Vain osa pitäjästä kuului tähän kihlakuntaan</b> – tarkista myös muut samana vuonna näkyvät kihlakunnat.</li>
+        <li><b>Kylät voivat olla henkikirjassa … otsikon alla</b> – kunta on muodostettu myöhemmin, eikä sillä ollut
+          henkikirjassa omaa otsikkoa. Etsi kylät mainittujen pitäjien otsikoiden alta.</li>
+        <li><b>vain mikrofilmi</b> – ohjekirjassa on henkikirjalle vain mikrofilmin numero (esim. Ruotsissa kuvatut
+          Pohjanmaan henkikirjat). Nidettä ei välttämättä ole Kansallisarkistossa.</li>
+        <li>Harmaat rivit – kihlakunta on tiedossa, mutta ohjekirjassa ei ole henkikirjaa näiltä vuosilta.</li>
+      </ul>
+    </details>
+    <details>
+      <summary>Kihlakunta, voutikunta ja lääni</summary>
+      <p>Henkikirjat laadittiin kihlakunnittain ja sidottiin läänin tilien tositteiksi. Pohjanmaalla (Pohjanmaan,
+        Vaasan ja Oulun lääni) verotuspiiri oli voutikunta, esimerkiksi <i>Pohjanmaan pohjoinen voutikunta (Österbottens
+        norra fögderi)</i>. Vanha Suomi tarkoittaa Venäjälle 1721 ja 1743 luovutettua aluetta, jonka tilit ovat arkistossa
+        <i>Vanhan Suomen tilejä</i>.</p>
+    </details>
+    <details>
+      <summary>Rajoitukset</summary>
+      <ul>
+        <li>Kuntahakemisto on tehty vuoden 1939 kuntajaon mukaan, eikä se kerro kaikkia pitäjien osia. Kylien siirrot
+          pitäjien välillä tekevät tarkan vastaavuuden mahdottomaksi.</li>
+        <li>Ohjekirja ei merkitse puuttuvia henkikirjoja; jos koko läänin henkikirjat puuttuvat, vuotta ei ole lainkaan.</li>
+        <li>Tornion seutu ja Lappi eivät ole ohjekirjan kuntahakemistossa; hae nimellä <i>Tornion seutu</i> tai <i>Lappi</i>.</li>
+        <li>Joidenkin vanhojen pitäjien (Tennilä, Uusikylä = Nyby, Mäskälä, Pellosniemi, Kaarlepyy, Salo) vastineet
+          on lisätty henkikirjojen otsikoiden perusteella; ne eivät ole ohjekirjasta.</li>
+        <li>Vanhan Suomen väestöluetteloiden (s. 269) pitäjät on yhdistetty samannimisiin vuoden 1939 kuntiin;
+          Koitsanlahti on Parikkalan vanha nimi. Kunnat, joita ohjekirjan kuntahakemistossa ei ole (Uukuniemi, Ruskeala,
+          Sortavalan mlk, Salmi, Hiitola, Kurkijoki, Jaakkima, Parikkala), on lisätty. Niistä myöhemmin erotetut kunnat
+          eivät ole mukana, koska ohjekirja ei kerro niiden emäpitäjiä. Väestöluetteloille ohjekirja ei anna sivunumeroita.</li>
+      </ul>
+    </details>
+    <details>
+      <summary>Lähteet</summary>
+      <p><i>Luettelo henkikirjamikrofilmien käyttökopioista 1634–1808.</i> Arkistolaitos (Valtionarkisto), 2. painos 1989
+        (<a class="pdflinkki" href="#">PDF</a>). Päätaulukot ja kuntahakemisto on litteroitu ja tarkistettu sivukuvista;
+        ohjekirjan painovirheet on korjattu ja merkitty. Niteiden linkit:
+        <a href="https://astia.narc.fi/">Astia</a> ja <a href="https://digihakemisto.net/">Digihakemisto</a>.
+        Kihlakuntien ja voutikuntien nimet Kansallisarkiston nidenimien mukaan. Henkikirjojen historia:
+        Kansallisarkiston aineisto-opas <a href="https://portti.kansallisarkisto.fi/fi/aineisto-oppaat/henkikirjat">Henkikirjat</a>.</p>
+    </details>
+    <div class="tekija">
+      <h2>Tekijä</h2>
+      <p>Jari Aro<br>jari.t.aro at gmail.com</p>
+      <p class="lisenssi">Ohjelmakoodi: <a href="https://opensource.org/license/mit">MIT-lisenssi</a>.
+        Aineisto ja ohjeet: <a href="https://creativecommons.org/licenses/by/4.0/deed.fi">CC BY 4.0</a>.
+        Mainitse lähteenä: Jari Aro: Henkikirjat 1634–1808 -hakukone; perustuu Valtionarkiston ohjekirjaan
+        <i>Luettelo henkikirjamikrofilmien käyttökopioista 1634–1808</i> (2. painos 1989).</p>
+    </div>
+  </section>
+</main>
+<footer><div class="sisalto" id="alatunniste"></div></footer>
+
+<script id="data" type="application/json">/*__DATA__*/null</script>
+<script>
+"use strict";
+const D = JSON.parse(document.getElementById("data").textContent);
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+const norm = s => String(s).toLocaleLowerCase("fi").normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/\s+/g, " ").trim();
+const ASTIA = id => "https://astia.narc.fi/uusiastia/kortti_aineisto.html?id=" + id;
+const DIGI = id => "https://digihakemisto.net/aineisto/" + id;
+const PDF = s => D.meta.pdf + "#page=" + s;
+
+const HAKU = D.haku.map((h, i) => ({i, nimi: h[0], selite: h[1], kunnat: h[2], ryhma: h[3], hk: -1, nide: null, vl: false,
+  n: norm(h[0]), muut: (h[4] || "").split(" ").filter(Boolean).map(norm)}));
+const fi = (a, b) => a.localeCompare(b, "fi");
+const nouseva = (a, b) => a - b;
+const lkm = (n, yksi, monta) => n + " " + (n === 1 ? yksi : monta);
+
+// ---------- kihlakunnat ja voutikunnat (käänteinen haku)
+// Kirjan hakemiston kirjoitusasut, joilla on sama selkonimi (Kemi/Kemin, Sääksmäen/Saaksmäen), yhdistetään.
+const KK = [], hkKK = [];
+D.hk.forEach((x, i) => {
+  let e = KK.find(y => y.s === x.s);
+  if (!e) { e = {i: KK.length, s: x.s, sv: x.sv, k: [], h: [], kunnat: new Map(), laanit: new Map(), rivit: new Set()}; KK.push(e); }
+  if (!e.k.includes(x.k)) e.k.push(x.k);
+  if (x.h && !e.h.includes(x.h)) e.h.push(x.h);
+  if (!e.sv && x.sv) e.sv = x.sv;
+  hkKK[i] = e.i;
+});
+D.kunnat.forEach((k, ki) => {
+  const merkitse = (v, hk, osa, rt) => {
+    const e = KK[hkKK[hk]];
+    let m = e.kunnat.get(ki); if (!m) e.kunnat.set(ki, m = new Map());
+    let t = m.get(v); if (!t) m.set(v, t = {osa: false, rt: new Set()});
+    t.osa = t.osa || !!osa; if (rt) t.rt.add(rt);
+  };
+  for (const [v, hk, osa, rt, ni] of k.r) {
+    merkitse(v, hk, osa, rt);
+    const e = KK[hkKK[hk]], rivi = D.rivit[D.nide[ni][0]];
+    if (!e.laanit.has(rivi.l)) e.laanit.set(rivi.l, new Set());
+    e.laanit.get(rivi.l).add(v); e.rivit.add(rivi.k);
+  }
+  for (const [ga, gb, hk, osa, rt] of k.g) for (let v = ga; v <= gb; v++) merkitse(v, hk, osa, rt);
+});
+KK.forEach(e => HAKU.push({i: HAKU.length, nimi: e.s, selite: "ohjekirjassa " + e.k.join(", "), kunnat: [], ryhma: -1, hk: e.i, nide: null, vl: false,
+  n: norm(e.s), muut: e.k.concat(e.sv || []).join(" ").split(" ").filter(Boolean).concat(e.k, e.sv || []).map(norm)}));
+
+function jaksot(vv) {
+  const out = []; let alku = null, edell = null;
+  for (const v of vv) {
+    if (alku === null) alku = edell = v;
+    else if (v === edell + 1) edell = v;
+    else { out.push([alku, edell]); alku = edell = v; }
+  }
+  if (alku !== null) out.push([alku, edell]);
+  return out;
+}
+const jaksoTeksti = vv => jaksot(vv).map(([x, y]) => x === y ? "" + x : x + "–" + y).join(", ");
+// ---------- niteet: haku niteen numerolla
+const NIDE = new Map(), PAINO = new Map(), RIVI_RYHMA = new Map();
+D.nide.forEach((n, ni) => {
+  if (!n[3]) return;
+  let e = NIDE.get(n[3]);
+  if (!e) NIDE.set(n[3], e = {nro: n[3], rivit: [], painettu: new Set(), epavarma: false});
+  e.rivit.push(ni);
+  if (!n[4]) e.epavarma = true;
+  if (n[2] && n[2] !== n[3]) {
+    e.painettu.add(n[2]);
+    if (!PAINO.has(n[2])) PAINO.set(n[2], new Set());
+    PAINO.get(n[2]).add(n[3]);
+  }
+});
+D.vl.forEach((v, i) => {
+  let e = NIDE.get(v[2]);
+  if (!e) NIDE.set(v[2], e = {nro: v[2], rivit: [], painettu: new Set(), epavarma: false});
+  (e.vl = e.vl || []).push(i);
+});
+D.ryhmat.forEach((g, gi) => g.r.forEach(ri => RIVI_RYHMA.set(ri, gi)));
+const numerojarj = (a, b) => a.localeCompare(b, "fi", {numeric: true});
+[...NIDE.keys()].sort(numerojarj).forEach(nro => {
+  const e = NIDE.get(nro);
+  const vv = [...new Set(e.rivit.map(ni => D.nide[ni][1]).concat((e.vl || []).map(i => D.vl[i][1])))].sort((a, b) => a - b);
+  const laanit = [...new Set(e.rivit.map(ni => D.laanit[D.rivit[D.nide[ni][0]].l].s))];
+  if (e.vl) laanit.push("Vanhan Suomen väestöluettelo");
+  const osat = (D.linkit[nro] || []).map(o => (o[1].match(/^(\d+[a-z]?)\s/) || [])[1]).filter(x => x && x !== nro);
+  HAKU.push({i: HAKU.length, nimi: "Nide " + nro, selite: jaksoTeksti(vv) + " · " + laanit.join(", "), kunnat: [], ryhma: -1,
+             hk: -1, nide: [nro], vl: false, n: norm(nro), muut: ["nide " + nro].concat(osat).map(norm)});
+});
+for (const [k, oikeat] of PAINO) if (!NIDE.has(k))
+  HAKU.push({i: HAKU.length, nimi: "Nide " + k, selite: "ohjekirjan painovirhe, oikea " + [...oikeat].join(", "), kunnat: [],
+             ryhma: -1, hk: -1, nide: [...oikeat], vl: false, painettu: k, n: norm(k), muut: [norm("nide " + k)]});
+
+// väestöluettelon pitäjännimet (Koitsanlahti, Sortavalan pit.) kunnan hakusanoiksi
+D.vl.forEach(v => {
+  const h = HAKU.find(x => x.kunnat.length === 1 && x.kunnat[0] === v[6] && x.nimi === D.kunnat[v[6]].n);
+  const w = norm(v[4].replace(/ pit\.$/, ""));
+  if (h && !h.n.startsWith(w) && !h.muut.includes(w)) {
+    h.muut.push(w);
+    if (!h.selite || h.selite.startsWith("vain")) h.selite = (h.selite ? h.selite + "; " : "") + "ohjekirjassa " + v[4];
+  }
+});
+HAKU.push({i: HAKU.length, nimi: "Vanhan Suomen väestöluettelot", selite: "ohjekirjan s. 269", kunnat: [], ryhma: -1,
+           hk: -1, nide: null, vl: true, n: norm("Vanhan Suomen väestöluettelot"),
+           muut: ["väestöluettelo", "väestöluettelot", "vanha suomi", "gamla finland"].map(norm)});
+
+// "Kylät voivat olla henkikirjassa X:n tai Y:n otsikon alla." -lauseet yhdistetään yhdeksi lauseeksi
+function yhdistaOtsikot(lauseet) {
+  const nimet = [];
+  for (const l of lauseet) {
+    const m = l.match(/^Kylät voivat olla henkikirjassa (.*) otsikon alla\.$/);
+    if (!m) return lauseet.join(" ");
+    for (const n of m[1].split(/, | tai /)) if (!nimet.includes(n)) nimet.push(n);
+  }
+  if (!nimet.length) return "";
+  const lista = nimet.length === 1 ? nimet[0] : nimet.slice(0, -1).join(", ") + " tai " + nimet[nimet.length - 1];
+  return "Kylät voivat olla henkikirjassa " + lista + " otsikon alla.";
+}
+const laji = s => /voutikunta/.test(s) ? "voutikunta" : /lääni/.test(s) ? "lääni" : "kihlakunta";
+const vuosiOsa = (a, b) => (a !== 1634 || b !== 1809 ? "/" + a + "-" + b : "");
+
+document.querySelectorAll("a.pdflinkki").forEach(a => { a.href = D.meta.pdf; a.target = "_blank"; a.rel = "noopener"; });
+$("#alatunniste").textContent = "Aineistossa " + D.kunnat.length + " kuntaa (ohjekirjan kuntahakemistossa " + D.meta.kuntia + ") ja " + D.meta.niteita +
+  " nidettä. Hakusivu luotu " + D.meta.luotu + ".";
+
+// ---------- haku ja ehdotukset
+function etsi(q) {
+  const n = norm(q);
+  if (!n) return [];
+  const tasan = [], alku = [], sisalla = [], muu = [];
+  for (const h of HAKU) {
+    if (h.n === n) tasan.push(h);
+    else if (h.n.startsWith(n)) alku.push(h);
+    else if (h.n.includes(n)) sisalla.push(h);
+    else if (h.muut.some(w => w.startsWith(n))) muu.push(h);
+  }
+  const jarj = (a, b) => a.nimi.localeCompare(b.nimi, "fi", {numeric: true});
+  return tasan.concat(alku.sort(jarj), sisalla.sort(jarj), muu.sort(jarj)).slice(0, 14);
+}
+let ehdotukset = [], valittu = -1;
+function piirraEhdotukset() {
+  const ul = $("#ehdotukset");
+  ul.innerHTML = ehdotukset.map((h, i) => `<li role="option" data-i="${i}" aria-selected="${i === valittu}">` +
+    `<span>${esc(h.nimi)}</span><span class="selite">${esc(h.selite)}</span></li>`).join("");
+  $("#nimi").setAttribute("aria-expanded", ehdotukset.length ? "true" : "false");
+}
+$("#nimi").addEventListener("input", e => { ehdotukset = etsi(e.target.value); valittu = ehdotukset.length ? 0 : -1; piirraEhdotukset(); });
+$("#nimi").addEventListener("keydown", e => {
+  if (!ehdotukset.length) return;
+  if (e.key === "ArrowDown") { valittu = (valittu + 1) % ehdotukset.length; piirraEhdotukset(); e.preventDefault(); }
+  else if (e.key === "ArrowUp") { valittu = (valittu - 1 + ehdotukset.length) % ehdotukset.length; piirraEhdotukset(); e.preventDefault(); }
+  else if (e.key === "Escape") { ehdotukset = []; piirraEhdotukset(); }
+});
+$("#ehdotukset").addEventListener("mousedown", e => {
+  const li = e.target.closest("li"); if (!li) return;
+  e.preventDefault(); valitse(ehdotukset[+li.dataset.i]);
+});
+$("#nimi").addEventListener("blur", () => setTimeout(() => { ehdotukset = []; piirraEhdotukset(); }, 150));
+$("#lomake").addEventListener("submit", e => {
+  e.preventDefault();
+  const q = $("#nimi").value;
+  const h = (valittu >= 0 && ehdotukset[valittu]) || etsi(q)[0];
+  if (h) valitse(h); else { $("#tulos").innerHTML = `<p class="ei-tuloksia">Haulla ”${esc(q)}” ei löytynyt kuntaa, kihlakuntaa eikä nidettä.</p>`; }
+});
+["alku", "loppu", "aukot"].forEach(id => $("#" + id).addEventListener("change", () => { if (nykyinen) nayta(nykyinen); }));
+$("#filmit").addEventListener("change", e => document.body.classList.toggle("nayta-filmit", e.target.checked));
+
+const KUNTA_CSV = ["haku", "vuosi", "kihlakunta", "ruotsiksi", "lääni", "arkisto", "nide", "nide ohjekirjassa", "niteen sivu", "filmi",
+                   "ohjekirjan sivu", "pitäjän otsikko henkikirjassa", "osa pitäjästä", "Astia", "Digihakemisto"];
+let nykyinen = null, csvRivit = [], csvOts = KUNTA_CSV, csvNimi = "haku";
+function valitse(h) {
+  $("#nimi").value = h.nimi; ehdotukset = []; piirraEhdotukset();
+  nayta(h);
+}
+function vuodet() {
+  let a = parseInt($("#alku").value, 10) || 1634, b = parseInt($("#loppu").value, 10) || 1809;
+  if (a > b) [a, b] = [b, a];
+  return [a, b];
+}
+
+// ---------- tulokset
+function nideTiedot(ni) {
+  const n = D.nide[ni], rivi = D.rivit[n[0]], laani = D.laanit[rivi.l];
+  return {n, rivi, laani, vuosi: n[1], kirjassa: n[2], nro: n[3], varma: n[4], sivu: n[5], filmi: n[6], alaviite: n[7],
+          luettS: n[8], pdfS: n[9]};
+}
+function osanVali(nimike) {
+  const m = nimike.match(/\b[fs]\.?\s*(\d+)\s*[–-]\s*(\d+)?/);
+  return m ? [+m[1], m[2] ? +m[2] : 1e6] : null;
+}
+function nideSolu(t) {
+  if (!t.nro) return "–";
+  let s = `<a href="#${encodeURIComponent("Nide " + t.nro)}" title="Näytä, mitä niteessä on">${esc(t.nro)}</a>` + (t.varma ? "" : "?");
+  if (t.kirjassa && t.kirjassa !== t.nro) s += ` <small>(ohjekirjassa ${esc(t.kirjassa)})</small>`;
+  return s;
+}
+function linkkiSolu(t) {
+  const osat = (t.nro && D.linkit[t.nro]) || [];
+  if (!osat.length) return t.nro ? '<span class="pieni">ei linkkiä</span>' : "";
+  const sivu = /^\d+$/.test(t.sivu) ? +t.sivu : null;
+  return osat.map(o => {
+    let nimi = "", luokka = "osa";
+    if (/todennäköinen/.test(o[2] || "")) {
+      const m = o[1].match(/^(\d+[a-z]?)\s/);
+      nimi = (m ? m[1] : "") + (/ei digitoitu/.test(o[2]) ? " (ei digitoitu)" : "") + ": ";
+    }
+    if (osat.length > 1) {
+      const m = o[1].match(/^(\d+[a-z]?)\s/); nimi = (m ? m[1] : "osa") + ": ";
+      const v = osanVali(o[1]); if (v && sivu !== null && sivu >= v[0] && sivu <= v[1]) luokka += " osuu";
+    }
+    return `<span class="${luokka}" title="${esc(o[1])}">${esc(nimi)}<a href="${ASTIA(o[0])}" target="_blank" rel="noopener">Astia</a> · ` +
+           `<a href="${DIGI(o[0])}" target="_blank" rel="noopener">Digihakemisto</a></span>`;
+  }).join("");
+}
+function lisatiedot(t, osa, reitti) {
+  const r = [];
+  if (osa) r.push("Vain osa pitäjästä kuului tähän kihlakuntaan.");
+  if (reitti) r.push(esc(reitti));
+  if (t && t.nro && t.kirjassa && t.kirjassa !== t.nro)
+    r.push(t.varma ? "ohjekirjan painovirhe korjattu" : '<span class="varoitus">todennäköinen korjaus, tarkista Astiasta</span>');
+  if (t && !t.nro) r.push("vain mikrofilmi" + (t.filmi ? " " + esc(t.filmi) : "") + "; ei niteen numeroa");
+  const vastine = t && t.nro && (D.linkit[t.nro] || []).find(o => /todennäköinen/.test(o[2] || ""));
+  if (vastine) r.push(KONTTORI_SELITYS(t.nro, vastine));
+  if (t && t.alaviite) r.push("ohjekirjan alaviite: " + esc(t.alaviite.replace(/^[*+x)]+\s*/, "")));
+  return r.map(x => `<span>${x}</span>`).join("");
+}
+// Ohjekirjan viite "ULH konttori Gae 2/3": Uudenmaan lääninhallituksen konttorin arkisto, ei läänintilien nide
+const KONTTORI_SELITYS = (nro, o) => {
+  const uusi = (o[1].match(/^(\d+[a-z]?)\s/) || [])[1] || "";
+  return `Ohjekirja viittaa tässä Uudenmaan lääninhallituksen konttorin arkistoon (${esc(nro)}), ei läänintilien
+    niteeseen. Henkikirja on todennäköisesti nykyään läänintilien niteessä ${esc(uusi)}` +
+    (/ei digitoitu/.test(o[2]) ? `, jota ei ole digitoitu; sitä säilytetään Kansallisarkiston Hämeenlinnan
+    toimipaikassa.` : ".");
+};
+function luetteloSolu(t) { return t.luettS ? `<a href="${PDF(t.pdfS)}" target="_blank" rel="noopener" title="Avaa ohjekirjan PDF tältä sivulta">s. ${t.luettS}</a>` : ""; }
+
+const OTSIKKOSELITE = {
+  "Nide": "Kansallisarkiston läänintilien niteen numero",
+  "Niteen sivu": "Arkistossa olevan niteen sivu, jolta kihlakunnan henkikirja alkaa. Selaa siitä eteenpäin pitäjän otsikkoon.",
+  "Avaa nide": "Nide Kansallisarkiston Astiassa ja Digihakemistossa",
+  "Ohjekirjan sivu": "Vuoden 1989 ohjekirjan sivu, josta tieto on otettu; linkki avaa ohjekirjan PDF:n",
+  "Lääni": "Läänintilien arkisto, jossa nide on"};
+const th = o => `<th${OTSIKKOSELITE[o] ? ` title="${esc(OTSIKKOSELITE[o])}"` : ""}>${o}</th>`;
+const OTSIKOT = ["Vuosi", "Kihlakunta / voutikunta", "Lääni", "Nide", "Niteen sivu", "Avaa nide", "Ohjekirjan sivu", "Lisätietoja"];
+function taulukko(rivit, ekaOtsikko) {
+  const ots = OTSIKOT.slice(); if (ekaOtsikko) ots[1] = ekaOtsikko;
+  return `<div class="taulu"><table><thead><tr>${ots.map(th).join("")}<th class="filmi">Filmi</th></tr></thead>` +
+         `<tbody>${rivit.join("")}</tbody></table></div>`;
+}
+function kuntaHtml(k, a, b, alias) {
+  const naytaAukot = $("#aukot").checked;
+  const merkinnat = [];
+  for (const [v, hkI, osa, rt, ni] of k.r) {
+    if (v < a || v > b) continue;
+    const t = nideTiedot(ni), hk = D.hk[hkI], reitti = D.reitit[rt];
+    merkinnat.push({v, j: 0, html:
+      `<tr><td class="vuosi">${v}</td><td title="${esc("ohjekirjan hakemistossa: " + hk.k)}">${esc(hk.s)}${hk.sv ? `<span class="pieni">${esc(hk.sv)}</span>` : ""}</td>` +
+      `<td>${esc(t.laani.s)}</td><td class="nide">${nideSolu(t)}</td><td class="sivu">${esc(t.sivu)}</td>` +
+      `<td class="linkit">${linkkiSolu(t)}</td><td>${luetteloSolu(t)}</td><td class="huom">${lisatiedot(t, osa, reitti)}</td>` +
+      `<td class="filmi">${esc(t.filmi)}</td></tr>`,
+      csv: [k.n, v, hk.s, hk.sv, t.laani.s, t.laani.a, t.nro, t.kirjassa, t.sivu, t.filmi, t.luettS, reitti, osa ? "osa" : "",
+            ((t.nro && D.linkit[t.nro]) || []).map(o => ASTIA(o[0])).join(" "),
+            ((t.nro && D.linkit[t.nro]) || []).map(o => DIGI(o[0])).join(" ")]});
+  }
+  if (naytaAukot) for (const [ga, gb, hkI, osa, rt] of k.g) {
+    const x = Math.max(ga, a), y = Math.min(gb, b); if (x > y) continue;
+    const hk = D.hk[hkI], reitti = D.reitit[rt];
+    merkinnat.push({v: x, j: 1, html:
+      `<tr class="aukko"><td class="vuosi">${x === y ? x : x + "–" + y}</td><td>${esc(hk.s)}</td>` +
+      `<td colspan="5">Ohjekirjassa ei henkikirjaa ${x === y ? "tältä vuodelta" : "näiltä vuosilta"}</td>` +
+      `<td class="huom">${lisatiedot(null, osa, reitti)}</td><td class="filmi"></td></tr>`});
+  }
+  merkinnat.sort((p, q) => p.v - q.v || p.j - q.j);
+  const loydetyt = merkinnat.filter(m => m.csv);
+  csvRivit.push(...loydetyt.map(m => m.csv));
+  const vlRivit = (k.v || []).filter(i => D.vl[i][1] >= a && D.vl[i][1] <= b);
+  const vainVl = k.l === "väestöluettelo";
+  let s = `<article class="kortti"><h2>${esc(k.n)}` +
+    (k.sv.length ? `<span class="sv">ruots. ${esc(k.sv.join(", "))}</span>` : "") +
+    (k.l === "lisätty" ? `<span class="merkki">vanha pitäjä</span>` : "") +
+    (vainVl ? `<span class="merkki">vain väestöluettelo</span>` : "") + `</h2>`;
+  if (alias) s += `<p class="alias">${alias}</p>`;
+  if (k.l === "lisätty") s += `<p class="kirja">Vanha pitäjä, jota ei ole ohjekirjan kuntahakemistossa. Kihlakunnat on päätelty henkikirjojen otsikoista.</p>`;
+  if (vainVl) s += `<p class="kirja">Kunta ei ole ohjekirjan kuntahakemistossa eikä henkikirjataulukoissa, koska alue kuului
+    Vanhaan Suomeen. Ohjekirjan sivulla 269 on sen alueelta Vanhan Suomen väestöluettelo.</p>`;
+  if (k.d.length) s += `<ul class="kuvaus">${k.d.map(x => `<li>${esc(x)}</li>`).join("")}</ul>`;
+  if (k.ps) s += `<p class="kirja">Ohjekirjan kuntahakemistossa (s. ${k.ps}): <q>${esc(k.b)}</q> – ` +
+    `<a href="${PDF(k.pdf)}" target="_blank" rel="noopener">avaa sivu</a></p>`;
+  if (!vainVl) {
+    s += `<div class="yhteenveto"><span>${lkm(loydetyt.length, "henkikirja", "henkikirjaa")} vuosilta ${a}–${b}</span></div>`;
+    s += merkinnat.length ? taulukko(merkinnat.map(m => m.html)) :
+         `<p class="ei-tuloksia">Valituilta vuosilta ei ole henkikirjoja.</p>`;
+  }
+  if (vlRivit.length) s += `<h3>Vanhan Suomen väestöluettelot</h3><p class="kirja">${VL_SELITYS}</p>` + vlTaulukko(vlRivit, true);
+  else if (vainVl) s += `<p class="ei-tuloksia">Valituilta vuosilta ei ole väestöluetteloita.</p>`;
+  return s + `</article>`;
+}
+function ryhmaHtml(g, a, b) {
+  const rivit = [];
+  const riviJoukko = new Set(g.r);
+  D.nide.forEach((n, ni) => {
+    if (!riviJoukko.has(n[0]) || n[1] < a || n[1] > b) return;
+    const t = nideTiedot(ni);
+    rivit.push({v: t.vuosi, html:
+      `<tr><td class="vuosi">${t.vuosi}</td><td title="${esc("ohjekirjassa: " + t.rivi.k)}">${esc(t.rivi.s)}${t.rivi.sv ? `<span class="pieni">${esc(t.rivi.sv)}</span>` : ""}</td><td>${esc(t.laani.s)}</td>` +
+      `<td class="nide">${nideSolu(t)}</td><td class="sivu">${esc(t.sivu)}</td><td class="linkit">${linkkiSolu(t)}</td>` +
+      `<td>${luetteloSolu(t)}</td><td class="huom">${lisatiedot(t, 0, "")}</td><td class="filmi">${esc(t.filmi)}</td></tr>`,
+      csv: [g.n, t.vuosi, t.rivi.s, t.rivi.sv, t.laani.s, t.laani.a, t.nro, t.kirjassa, t.sivu, t.filmi, t.luettS, "", "",
+            ((t.nro && D.linkit[t.nro]) || []).map(o => ASTIA(o[0])).join(" "),
+            ((t.nro && D.linkit[t.nro]) || []).map(o => DIGI(o[0])).join(" ")]});
+  });
+  rivit.sort((p, q) => p.v - q.v);
+  csvRivit.push(...rivit.map(r => r.csv));
+  let s = `<article class="kortti"><h2>${esc(g.n)}${g.sv ? `<span class="sv">ruots. ${esc(g.sv)}</span>` : ""}` +
+          `<span class="merkki">ohjekirjan rivit</span></h2><p class="kirja">${esc(g.d)}</p>`;
+  s += `<div class="yhteenveto"><span>${lkm(rivit.length, "henkikirja", "henkikirjaa")} vuosilta ${a}–${b}</span></div>`;
+  s += rivit.length ? taulukko(rivit.map(r => r.html), "Rivi ohjekirjassa") :
+       `<p class="ei-tuloksia">Valituilta vuosilta ei ole henkikirjoja.</p>`;
+  return s + `</article>`;
+}
+function kihlakuntaHtml(e, a, b) {
+  const rivit = [];
+  for (const [ki, m] of e.kunnat) {
+    const vv = [...m.keys()].filter(v => v >= a && v <= b).sort(nouseva);
+    if (!vv.length) continue;
+    const k = D.kunnat[ki], ryhm = new Map();
+    for (const v of vv) {
+      const t = m.get(v), avain = (t.osa ? 1 : 0) + "|" + [...t.rt].sort(nouseva).join(",");
+      if (!ryhm.has(avain)) ryhm.set(avain, []);
+      ryhm.get(avain).push(v);
+    }
+    const huom = [];
+    for (const [avain, vs] of ryhm) {
+      const [osa, rts] = avain.split("|"), tekstit = [];
+      if (osa === "1") tekstit.push("Vain osa pitäjästä kuului tähän " + (laji(e.s) === "voutikunta" ? "voutikuntaan." : "kihlakuntaan."));
+      if (rts) tekstit.push(yhdistaOtsikot(rts.split(",").map(r => D.reitit[+r])));
+      if (tekstit.length) huom.push((ryhm.size > 1 ? jaksoTeksti(vs) + ": " : "") + tekstit.join(" "));
+    }
+    const kaikki = jaksoTeksti(vv);
+    rivit.push({n: k.n, csv: [e.s, k.n, kaikki, huom.join(" ")], html:
+      `<tr><td class="kunta"><a href="#${encodeURIComponent(k.n)}${vuosiOsa(a, b)}">${esc(k.n)}</a>` +
+      (k.l === "lisätty" ? ` <span class="pieni">vanha pitäjä</span>` : "") + `</td>` +
+      `<td class="vuodet">${kaikki}</td><td class="huom">${huom.map(x => `<span>${esc(x)}</span>`).join("")}</td></tr>`});
+  }
+  rivit.sort((p, q) => fi(p.n, q.n));
+  csvOts = ["kihlakunta", "kunta", "vuodet", "lisätietoja"]; csvRivit.push(...rivit.map(r => r.csv));
+  const d = ["Nimi ohjekirjan kuntahakemistossa: " + e.k.join(", ")].concat(e.h);
+  if (e.rivit.size) d.push("Rivit ohjekirjan taulukoissa: " + [...e.rivit].sort(fi).join(", "));
+  const laanit = [...e.laanit].map(([l, vs]) => ({l, vv: [...vs].sort(nouseva)})).sort((p, q) => p.vv[0] - q.vv[0]);
+  if (laanit.length) d.push("Henkikirjat ohjekirjassa: " + laanit.map(x => D.laanit[x.l].s + " " + jaksoTeksti(x.vv)).join("; "));
+  let s = `<article class="kortti"><h2>${esc(e.s)}${e.sv ? `<span class="sv">ruots. ${esc(e.sv)}</span>` : ""}` +
+          `<span class="merkki">${laji(e.s)}</span></h2><ul class="kuvaus">${d.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` +
+          `<p class="kirja">Taulukossa ovat vuoden 1939 kunnat, jotka ohjekirjan kuntahakemiston mukaan kuuluivat tähän
+           ${laji(e.s) === "voutikunta" ? "voutikuntaan" : laji(e.s) === "lääni" ? "lääniin" : "kihlakuntaan"}. Vuosiin
+           sisältyvät myös vuodet, joilta ohjekirjassa ei ole henkikirjaa. Napsauta kunnan nimeä nähdäksesi sen henkikirjat.</p>`;
+  s += `<div class="yhteenveto"><span>${lkm(rivit.length, "kunta", "kuntaa")} vuosilta ${a}–${b}</span></div>`;
+  s += rivit.length ? `<div class="taulu"><table><thead><tr><th>Kunta</th><th>Vuodet</th><th>Lisätietoja</th></tr></thead>` +
+                      `<tbody>${rivit.map(r => r.html).join("")}</tbody></table></div>` :
+                      `<p class="ei-tuloksia">Valituilta vuosilta ei ole kuntia.</p>`;
+  return s + `</article>`;
+}
+function nideHtml(nro, painettu) {
+  const e = NIDE.get(nro);
+  if (!e) return `<p class="ei-tuloksia">Nidettä ${esc(nro)} ei ole ohjekirjassa.</p>`;
+  if (!e.rivit.length && e.vl) {
+    csvOts = KUNTA_CSV;
+    const osat = D.linkit[nro] || [];
+    const vv = [...new Set(e.vl.map(i => D.vl[i][1]))].sort(nouseva);
+    return `<article class="kortti"><h2>Nide ${esc(nro)}<span class="merkki">Vanhan Suomen väestöluettelo</span></h2>` +
+      `<ul class="kuvaus"><li>Arkisto: Vanhan Suomen tilejä</li><li>Vuodet: ${jaksoTeksti(vv)}</li>` +
+      (osat.length ? `<li>Nimi Digihakemistossa: ${osat.map(o => esc(o[1].replace(/\s*\(\d{4}-\d{4}\)$/, ""))).join("; ")}</li>` : "") +
+      `</ul><p class="kirja">${VL_SELITYS}</p>` + vlTaulukko(e.vl, false) + `</article>`;
+  }
+  const ryhm = new Map();
+  for (const ni of e.rivit) ryhm.set(ni, {nis: [ni], kunnat: new Map()});
+  D.kunnat.forEach((k, ki) => {
+    for (const [v, hk, osa, rt, ni, muut] of k.r) {
+      if (D.nide[ni][3] !== nro) continue;
+      for (const x of [ni].concat(muut || [])) {
+        const g = ryhm.get(x); if (!g) continue;
+        g.kunnat.set(ki, g.kunnat.has(ki) ? g.kunnat.get(ki) && !!osa : !!osa);
+      }
+    }
+  });
+  // Taulukkorivit, joilla on sama vuosi, sivu ja kuntalista (esim. Pien-Savo 1635), yhdistetään yhdeksi riviksi.
+  const yhd = new Map();
+  for (const [ni, g] of ryhm) {
+    const n = D.nide[ni];
+    const a = g.kunnat.size ? [n[1], n[5], n[8], [...g.kunnat].map(([k, o]) => k + (o ? "o" : "")).sort().join(",")].join("|") : "rivi" + ni;
+    if (yhd.has(a)) yhd.get(a).nis.push(ni); else yhd.set(a, g);
+  }
+  ryhm.clear(); for (const g of yhd.values()) ryhm.set(g.nis[0], g);
+  const laanit = [...new Set(e.rivit.map(ni => D.rivit[D.nide[ni][0]].l))];
+  const sivuNro = t => /^\d+/.test(t.sivu) ? parseInt(t.sivu, 10) : 1e9;
+  const ryhmat = [...ryhm.values()].map(g => ({g, t: nideTiedot(g.nis[0])}))
+    .sort((p, q) => p.t.vuosi - q.t.vuosi || sivuNro(p.t) - sivuNro(q.t) || p.g.nis[0] - q.g.nis[0]);
+  let kuntia = new Set();
+  const rivit = ryhmat.map(({g, t}) => {
+    const taulu = [...new Set(g.nis.map(ni => D.nide[ni][0]))];
+    const nimet = taulu.map(ri => { const r = D.rivit[ri]; return `<span>${esc(r.s)}${r.sv ? ` <span class="pieni">${esc(r.sv)}</span>` : ""}</span>`; });
+    if (laanit.length > 1) nimet.push(`<span class="pieni">${esc(t.laani.s)}</span>`);
+    if (t.kirjassa && t.kirjassa !== t.nro) nimet.push(`<span class="pieni">ohjekirjassa painettu ${esc(t.kirjassa)}</span>`);
+    if (t.alaviite) nimet.push(`<span class="pieni">ohjekirjan alaviite: ${esc(t.alaviite.replace(/^[*+x)]+\s*/, ""))}</span>`);
+    const vuosi = `/${t.vuosi}-${t.vuosi}`;
+    const kunnat = [...g.kunnat].map(([ki, osa]) => ({n: D.kunnat[ki].n, osa})).sort((p, q) => fi(p.n, q.n));
+    kunnat.forEach(k => kuntia.add(k.n));
+    const ryh = [...new Set(taulu.map(ri => RIVI_RYHMA.get(ri)).filter(x => x !== undefined))].map(gi => D.ryhmat[gi].n);
+    const linkit = ryh.map(n => `<a href="#${encodeURIComponent(n)}${vuosi}">${esc(n)}</a> <span class="pieni">(ohjekirjan rivit)</span>`)
+      .concat(kunnat.map(k => `<a href="#${encodeURIComponent(k.n)}${vuosi}">${esc(k.n)}</a>${k.osa ? ' <span class="pieni">(osa)</span>' : ""}`));
+    csvRivit.push([nro, t.vuosi, taulu.map(ri => D.rivit[ri].s).join(", "), t.laani.s, t.sivu, t.luettS,
+                   ryh.concat(kunnat.map(k => k.n + (k.osa ? " (osa)" : ""))).join(", ")]);
+    const osat = D.linkit[nro] || [], sivu = /^\d+/.test(t.sivu) ? parseInt(t.sivu, 10) : null;
+    const osa = osat.length > 1 && sivu !== null ? osat.find(o => { const v = osanVali(o[1]); return v && sivu >= v[0] && sivu <= v[1]; }) : null;
+    const osaTeksti = osa ? `<span class="pieni">osassa ${esc((o => (o.match(/^(\d+[a-z]?)\s/) || [])[1] || "")(osa[1]))}</span>` : "";
+    return `<tr><td class="vuosi">${t.vuosi}</td><td class="kk">${nimet.join("")}</td><td class="sivu">${esc(t.sivu)}${osaTeksti}</td>` +
+           `<td>${luetteloSolu(t)}</td><td class="kunnat">${linkit.join(", ") || "–"}</td></tr>`;
+  });
+  csvOts = ["nide", "vuosi", "rivi ohjekirjassa", "lääni", "niteen sivu", "ohjekirjan sivu", "kunnat"];
+  const d = [];
+  d.push("Arkisto: " + [...new Set(laanit.map(l => D.laanit[l].a || D.laanit[l].s))].join(", "));
+  d.push("Vuodet: " + jaksoTeksti([...new Set(e.rivit.map(ni => D.nide[ni][1]))].sort(nouseva)));
+  if (e.painettu.size) d.push("Ohjekirjassa on tämän niteen kohdalla painovirhe: painettu " + [...e.painettu].join(", ") + ".");
+  if (e.epavarma) d.push("Osa tämän niteen numeroista on ohjekirjan painovirheen todennäköisiä korjauksia; tarkista Astiasta.");
+  let muut = "";
+  if (PAINO.has(nro)) muut = `<li>Numero ${esc(nro)} on ohjekirjassa painovirheenä myös niteen ` +
+    [...PAINO.get(nro)].map(x => `<a href="#${encodeURIComponent("Nide " + x)}">${esc(x)}</a>`).join(", ") + " kohdalla.</li>";
+  const osat = D.linkit[nro] || [];
+  const vastine = osat.find(o => /todennäköinen/.test(o[2] || ""));
+  const avaa = (vastine ? `<li>${KONTTORI_SELITYS(nro, vastine)}</li>` : "") +
+    (osat.length ? `<li>Avaa nide: ${osat.map(o => (osat.length > 1 || vastine ? esc(o[1].replace(/\s*\(\d{4}-\d{4}\)$/, "")) +
+      (/ei digitoitu/.test(o[2] || "") ? " (ei digitoitu)" : "") + ": " : "") +
+      `<a href="${ASTIA(o[0])}" target="_blank" rel="noopener">Astia</a> · <a href="${DIGI(o[0])}" target="_blank" rel="noopener">Digihakemisto</a>`).join("; ")}</li>` :
+    `<li>Nidettä ei löytynyt Digihakemiston niteluetteloista, joten linkkiä ei ole.</li>`);
+  let s = `<article class="kortti"><h2>Nide ${esc(nro)}<span class="merkki">nide</span></h2>`;
+  if (painettu) s += `<p class="alias">Ohjekirjassa on painettu ${esc(painettu)}; oikea niteen numero on ${esc(nro)}.</p>`;
+  s += `<ul class="kuvaus">${d.map(x => `<li>${esc(x)}</li>`).join("")}${muut}${avaa}</ul>`;
+  s += `<p class="kirja">Taulukossa ovat ohjekirjan rivit, joiden henkikirja on tässä niteessä, sekä kunnat, jotka ohjekirjan
+    kuntahakemiston mukaan kuuluivat kyseiseen kihlakuntaan sinä vuonna. Myöhemmin muodostettujen kuntien kylät ovat
+    henkikirjassa vanhan pitäjän otsikon alla; kunnan nimestä näet tarkemmin.</p>`;
+  s += `<div class="yhteenveto"><span>${lkm(e.rivit.length, "henkikirja", "henkikirjaa")}, ${lkm(kuntia.size, "kunta", "kuntaa")}</span></div>`;
+  s += `<div class="taulu"><table><thead><tr><th>Vuosi</th><th>Kihlakunta / rivi ohjekirjassa</th>${th("Niteen sivu")}${th("Ohjekirjan sivu")}` +
+       `<th>Kunnat</th></tr></thead><tbody>${rivit.join("")}</tbody></table></div>`;
+  return s + `</article>`;
+}
+// Vanhan Suomen väestöluettelot: rivi per luettelon ryhmä (vuosi, nide, filmi); kunnan kortissa vain kunnan pitäjät
+const VL_PDF = () => D.vl.length ? D.vl[0][9] : 0;
+function vlTaulukko(indeksit, kunnanKortti) {
+  const ryhm = new Map();
+  for (const i of indeksit) {
+    const v = D.vl[i];
+    if (!ryhm.has(v[0])) ryhm.set(v[0], []);
+    ryhm.get(v[0]).push(i);
+  }
+  const rivit = [...ryhm.values()].map(ii => {
+    const v0 = D.vl[ii[0]], t = {nro: v0[2], sivu: ""};
+    const pitajat = ii.map(i => {
+      const v = D.vl[i], k = D.kunnat[v[6]];
+      const nimi = esc(v[4]) + (v[5] ? ' <span class="pieni">(osa)</span>' : "");
+      if (kunnanKortti) return nimi;
+      const kunta = norm(k.n) === norm(v[4].replace(/n pit\.$/, "")) ? "" : ` <span class="pieni">→ ${esc(k.n)}</span>`;
+      return `<a href="#${encodeURIComponent(k.n)}">${nimi}</a>${kunta}`;
+    });
+    const huom = [...new Set(ii.map(i => D.vl[i][7]).filter(Boolean))];
+    if ((D.linkit[v0[2]] || []).length > 1) huom.push("Nide on Astiassa osissa; ohjekirja ei kerro, kummassa osassa pitäjä on.");
+    csvRivit.push([kunnanKortti ? D.kunnat[D.vl[ii[0]][6]].n : "", v0[1], "Vanhan Suomen väestöluettelo",
+                   ii.map(i => D.vl[i][4] + (D.vl[i][5] ? " (osa)" : "")).join(", "), "Vanha Suomi", "Vanhan Suomen tilejä",
+                   v0[2], v0[2], "", v0[3], v0[8], huom.join(" "), "",
+                   (D.linkit[v0[2]] || []).map(o => ASTIA(o[0])).join(" "), (D.linkit[v0[2]] || []).map(o => DIGI(o[0])).join(" ")]);
+    return `<tr><td class="vuosi">${v0[1]}</td><td class="kunnat">${pitajat.join(", ")}</td>` +
+      `<td class="nide"><a href="#${encodeURIComponent("Nide " + v0[2])}" title="Näytä, mitä niteessä on">${esc(v0[2])}</a></td>` +
+      `<td class="linkit">${linkkiSolu(t)}</td><td><a href="${PDF(v0[9])}" target="_blank" rel="noopener">s. ${v0[8]}</a></td>` +
+      `<td class="huom">${huom.map(x => `<span>${esc(x)}</span>`).join("")}</td><td class="filmi">${esc(v0[3])}</td></tr>`;
+  });
+  return `<div class="taulu"><table><thead><tr><th>Vuosi</th><th>${kunnanKortti ? "Pitäjä ohjekirjassa" : "Pitäjät ohjekirjassa"}</th>` +
+    `${th("Nide")}${th("Avaa nide")}${th("Ohjekirjan sivu")}<th>Lisätietoja</th><th class="filmi">Filmi</th></tr></thead>` +
+    `<tbody>${rivit.join("")}</tbody></table></div>`;
+}
+const VL_SELITYS = `Ohjekirja ottaa mukaan Vanhan Suomen väestöluettelot, joihin on merkitty henkilöiden nimet.
+  Ne ovat omana osanaan ohjekirjan sivulla 269. Ohjekirja kertoo niistä vuoden, niteen, mikrofilmin ja pitäjät,
+  mutta ei sivunumeroita: etsi pitäjän otsikko niteestä selaamalla.`;
+function vlKaikkiHtml() {
+  csvOts = KUNTA_CSV; csvRivit = [];
+  return `<article class="kortti"><h2>Vanhan Suomen väestöluettelot<span class="merkki">ohjekirjan s. 269</span></h2>` +
+    `<p class="kirja">${VL_SELITYS} Pitäjän nimestä pääset vuoden 1939 kuntaan; nuoli kertoo kunnan, jos nimi on eri.</p>` +
+    vlTaulukko(D.vl.map((v, i) => i), false) + `</article>`;
+}
+function kirjainNav(kirjaimet) {
+  return `<div class="kirjaimet">${kirjaimet.map((k, i) => `<button type="button" class="kirjain" data-i="${i}">${esc(k)}</button>`).join("")}</div>`;
+}
+function naytaLuettelo(html, nimi) {
+  nykyinen = null; $("#nimi").value = ""; $("#vihje").textContent = "";
+  csvNimi = nimi;
+  $("#tulos").innerHTML = html + `<p><button type="button" class="toissijainen" id="lataa">Lataa luettelo CSV-tiedostona</button></p>`;
+  $("#lataa").addEventListener("click", lataaCsv);
+  document.querySelectorAll("button.kirjain").forEach(b => b.addEventListener("click", () =>
+    document.getElementById("kirjain-" + b.dataset.i).scrollIntoView({behavior: "smooth", block: "start"})));
+}
+function luetteloKunnat() {
+  const kirjaimet = [], rivit = [];
+  csvRivit = []; csvOts = ["kunta", "ruotsiksi", "kihlakunnat ja voutikunnat"];
+  D.kunnat.map((k, ki) => ({k, ki})).sort((p, q) => fi(p.k.n, q.k.n)).forEach(({k}) => {
+    const per = new Map();
+    const lisaa = (hk, v) => { const e = hkKK[hk]; if (!per.has(e)) per.set(e, new Set()); per.get(e).add(v); };
+    for (const [v, hk] of k.r) lisaa(hk, v);
+    for (const [ga, gb, hk] of k.g) for (let v = ga; v <= gb; v++) lisaa(hk, v);
+    const kk = [...per].map(([e, vs]) => ({e: KK[e], vv: [...vs].sort(nouseva)}))
+                       .sort((p, q) => p.vv[0] - q.vv[0] || fi(p.e.s, q.e.s));
+    const alku = k.n[0].toLocaleUpperCase("fi");
+    let id = "";
+    if (alku !== kirjaimet[kirjaimet.length - 1]) { kirjaimet.push(alku); id = ` id="kirjain-${kirjaimet.length - 1}"`; }
+    const vlv = [...new Set((k.v || []).map(i => D.vl[i][1]))].sort(nouseva);
+    const vlTeksti = vlv.length ? `<span><a href="#${encodeURIComponent("Vanhan Suomen väestöluettelot")}">Vanhan Suomen väestöluettelo</a> ${jaksoTeksti(vlv)}</span>` : "";
+    rivit.push(`<tr${id}><td class="kunta"><a href="#${encodeURIComponent(k.n)}">${esc(k.n)}</a>` +
+      (k.l === "lisätty" ? ` <span class="pieni">vanha pitäjä</span>` : "") + `</td><td>${esc(k.sv.join(", "))}</td>` +
+      `<td class="kk">${kk.map(x => `<span><a href="#${encodeURIComponent(x.e.s)}">${esc(x.e.s)}</a> ${jaksoTeksti(x.vv)}</span>`).join("")}${vlTeksti}</td></tr>`);
+    csvRivit.push([k.n, k.sv.join(", "), kk.map(x => x.e.s + " " + jaksoTeksti(x.vv))
+      .concat(vlv.length ? ["Vanhan Suomen väestöluettelo " + jaksoTeksti(vlv)] : []).join("; ")]);
+  });
+  naytaLuettelo(`<article class="kortti"><h2>Kunnat</h2><p class="kirja">Aineiston ${rivit.length} kuntaa vuoden 1939
+    kuntajaon mukaan (ohjekirjan kuntahakemisto) sekä lisätyt vanhat pitäjät ja Vanhan Suomen väestöluetteloiden
+    kunnat. Vuodet ovat kuntahakemiston mukaiset, ja niihin
+    sisältyvät myös vuodet, joilta ohjekirjassa ei ole henkikirjaa. Kaupungeilla on lisäksi omat rivinsä ohjekirjan
+    taulukoissa; ne näkyvät kunnan haussa.</p>${kirjainNav(kirjaimet)}<div class="taulu"><table><thead><tr><th>Kunta</th>` +
+    `<th>Ruotsiksi</th><th>Kihlakunnat ja voutikunnat henkikirjoissa</th></tr></thead><tbody>${rivit.join("")}</tbody></table></div></article>`,
+    "kunnat");
+}
+function luetteloKihlakunnat() {
+  const kirjaimet = [], rivit = [];
+  csvRivit = []; csvOts = ["kihlakunta tai voutikunta", "ruotsiksi", "nimi ohjekirjan kuntahakemistossa", "henkikirjat ohjekirjassa", "kuntia"];
+  KK.slice().sort((p, q) => fi(p.s, q.s)).forEach(e => {
+    const laanit = [...e.laanit].map(([l, vs]) => ({l, vv: [...vs].sort(nouseva)})).sort((p, q) => p.vv[0] - q.vv[0])
+      .map(x => D.laanit[x.l].s + " " + x.vv[0] + (x.vv.length > 1 ? "–" + x.vv[x.vv.length - 1] : ""));
+    const alku = e.s[0].toLocaleUpperCase("fi");
+    let id = "";
+    if (alku !== kirjaimet[kirjaimet.length - 1]) { kirjaimet.push(alku); id = ` id="kirjain-${kirjaimet.length - 1}"`; }
+    rivit.push(`<tr${id}><td class="kunta"><a href="#${encodeURIComponent(e.s)}">${esc(e.s)}</a></td><td>${esc(e.sv)}</td>` +
+      `<td>${esc(e.k.join(", "))}</td><td class="kk">${laanit.map(x => `<span>${esc(x)}</span>`).join("")}</td>` +
+      `<td class="vuodet">${e.kunnat.size}</td></tr>`);
+    csvRivit.push([e.s, e.sv, e.k.join(", "), laanit.join("; "), e.kunnat.size]);
+  });
+  naytaLuettelo(`<article class="kortti"><h2>Kihlakunnat ja voutikunnat</h2><p class="kirja">Ohjekirjan kuntahakemiston
+    ${rivit.length} kihlakuntaa ja voutikuntaa Kansallisarkiston käyttämillä nimillä. Pohjanmaalla henkikirjat laadittiin
+    voutikunnittain. Henkikirjojen vuosiväli kertoo ohjekirjan ensimmäisen ja viimeisen henkikirjan vuoden läänin tileissä;
+    välissä voi olla puuttuvia vuosia. <a href="#Tornion%20seutu">Tornion seutu</a> ja
+    <a href="#Kemin%20ja%20Tornion%20Lappi">Kemin ja Tornion Lappi</a> eivät ole kuntahakemistossa, joten ne puuttuvat
+    tästä luettelosta.</p>${kirjainNav(kirjaimet)}<div class="taulu"><table><thead><tr><th>Kihlakunta / voutikunta</th>` +
+    `<th>Ruotsiksi</th><th>Nimi ohjekirjan hakemistossa</th><th>Henkikirjat ohjekirjassa</th><th>Kuntia</th></tr></thead>` +
+    `<tbody>${rivit.join("")}</tbody></table></div></article>`, "kihlakunnat");
+}
+function nayta(h) {
+  nykyinen = h; csvRivit = []; csvOts = KUNTA_CSV; csvNimi = h.nimi;
+  const [a, b] = vuodet();
+  const alias = h.selite.startsWith("=") ? `${esc(h.nimi)} ${esc(h.selite)} (ohjekirjan nimitaulukko kuntien ruotsinkielisistä nimistä)` : "";
+  const osat = [];
+  h.kunnat.forEach((ki, j) => osat.push(kuntaHtml(D.kunnat[ki], a, b, j === 0 ? alias : "")));
+  if (h.hk >= 0) osat.push(kihlakuntaHtml(KK[h.hk], a, b));
+  if (h.nide) h.nide.forEach(nro => osat.push(nideHtml(nro, h.painettu)));
+  if (h.vl) osat.push(vlKaikkiHtml());
+  if (h.ryhma >= 0) osat.push(ryhmaHtml(D.ryhmat[h.ryhma], a, b));
+  if (!osat.length) osat.push(`<p class="alias">${alias || esc(h.nimi)}</p><p class="ei-tuloksia">Tätä kuntaa ei ole ohjekirjan kuntahakemistossa eikä sen taulukoissa.</p>`);
+  const lataa = csvRivit.length ? `<p><button type="button" class="toissijainen" id="lataa">Lataa tulos CSV-tiedostona</button></p>` : "";
+  $("#tulos").innerHTML = osat.join("") + lataa;
+  if (csvRivit.length) $("#lataa").addEventListener("click", lataaCsv);
+  $("#vihje").textContent = "";
+  history.replaceState(null, "", "#" + encodeURIComponent(h.nimi) + (h.nide || h.vl ? "" : vuosiOsa(a, b)));
+}
+function lataaCsv() {
+  const ots = csvOts;
+  const q = v => { v = v == null ? "" : String(v); return /[;"\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
+  const teksti = "﻿" + [ots].concat(csvRivit).map(r => r.map(q).join(";")).join("\r\n");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([teksti], {type: "text/csv;charset=utf-8"}));
+  a.download = "henkikirjat_" + csvNimi.replace(/[^\wåäöÅÄÖ-]+/g, "_") + ".csv";
+  document.body.appendChild(a); a.click(); a.remove();
+}
+// ---------- osoiterivi: #Valkeala/1720-1730, #Kymin%20kihlakunta, #luettelo/kunnat, #luettelo/kihlakunnat
+function lueOsoite() {
+  const osoite = decodeURIComponent(location.hash.slice(1));
+  if (osoite === "luettelo/kunnat") return luetteloKunnat();
+  if (osoite === "luettelo/kihlakunnat") return luetteloKihlakunnat();
+  const m = osoite.match(/^([^/]+)(?:\/(\d{4})-(\d{4}))?$/);
+  if (!m) {
+    nykyinen = null; $("#tulos").innerHTML = "";
+    $("#vihje").textContent = "Vinkki: kirjoita kunnan tai kihlakunnan nimen alkua ja valitse ehdotus. Haun voi rajata vuosiin.";
+    return;
+  }
+  if (m[2]) { $("#alku").value = m[2]; $("#loppu").value = m[3]; }
+  const h = HAKU.find(x => x.nimi === m[1]) || etsi(m[1])[0];
+  if (h) valitse(h);
+}
+window.addEventListener("hashchange", lueOsoite);
+lueOsoite();
+</script>
+</body>
+</html>

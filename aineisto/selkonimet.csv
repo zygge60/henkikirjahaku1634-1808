@@ -1,0 +1,216 @@
+laji;kirjan_nimi;selkonimi;ruotsiksi;arkisto_tai_laani;vuodet;huom;lahde
+lääni;Turun ja Porin lääni;Turun ja Porin lääni;Åbo och Björneborgs län;Turun ja Porin läänin tilejä;1634–1809;;KA:n arkisto
+lääni;Uudenmaan ja Hämeen lääni;Uudenmaan ja Hämeen lääni;Nylands och Tavastehus län;Uudenmaan ja Hämeen läänin tilejä;1634–1809;;KA:n arkisto
+lääni;Viipurin ja Savonlinnan lääni;Viipurin ja Savonlinnan lääni;Viborgs och Nyslotts län;Viipurin ja Savonlinnan läänin tilejä;1635–1712;;KA:n arkisto
+lääni;Savonlinnan ja Kyminkartanon lääni;Savonlinnan ja Kymenkartanon lääni;Nyslotts och Kymmenegårds län;Savonlinnan ja Kymenkartanon läänin tilejä;1722–1775;Vuodesta 1747 Kymenkartanon ja Savon lääni (Kymmenegårds och Savolax län).;"KA:n arkisto; Digihakemisto, henkikirjojen ja tilien kuvaukset"
+lääni;Kyminkartanon lääni;Kymenkartanon lääni;Kymmenegårds län;Kymenkartanon läänin tilejä;1776–1809;Kirjassa kirjoitusasu Kyminkartanon.;KA:n arkisto
+lääni;Savon ja Karjalan lääni;Savon ja Karjalan lääni;Savolax och Karelens län;Savon ja Karjalan läänin tilejä;1794–1808;;KA:n arkisto
+lääni;Pohjanmaan lääni;Pohjanmaan lääni;Österbottens län;Pohjanmaan läänin tilejä;1635–1775;Jaettiin 1775 Vaasan ja Oulun lääneiksi.;KA:n arkisto
+lääni;Vaasan lääni;Vaasan lääni;Vasa län;Vaasan läänin tilejä;1776–1808;;KA:n arkisto
+lääni;Oulun lääni;Oulun lääni;Uleåborgs län;Oulun läänin tilejä;1776–1808;;KA:n arkisto
+lääni;Vanha-Suomi;Vanha Suomi;;Vanhan Suomen tilejä;1728–1782;Venäjälle 1721 ja 1743 luovutettu alue. KA:n nidenimissä Viipurin, Kymenkartanon ja Käkisalmen provinssi.;"KA:n arkisto; KA:n nidenimi"
+hakemiston kihlakunta;Ahvenanmaan khlk;Ahvenanmaan kihlakunta;Ålands härad;;1634–1808;;"KA:n nidenimi ""Ahvenanmaan kihlakunnan"""
+hakemiston kihlakunta;Ala-Satakunnan alinen khlk;Ala-Satakunnan alinen kihlakunta;;;1643–1646;Taulukoissa jakamattomana (Ala-Satakunnan kihlakunta).;johdettu
+hakemiston kihlakunta;Ala-Satakunnan khlk;Ala-Satakunnan kihlakunta;Nedre Satakunta härad;;1634–1808;;"KA:n nidenimi ""Ala-Satakunnan kihlakunnan"""
+hakemiston kihlakunta;Ala-Satakunnan ylinen khlk;Ala-Satakunnan ylinen kihlakunta;;;1643–1646;Taulukoissa jakamattomana (Ala-Satakunnan kihlakunta).;johdettu
+hakemiston kihlakunta;Eteläinen khlk;Pohjanmaan eteläinen voutikunta;Österbottens södra fögderi;;1634–1690;Voutikunta (verotuspiiri), ei kihlakunta.;"KA:n nidenimi ""Pohjanmaan eteläisen voutikunnan"""
+hakemiston kihlakunta;Halikon khlk;Halikon kihlakunta;Halikko härad;;1634–1808;;"KA:n nidenimi ""Halikon kihlakunnan"""
+hakemiston kihlakunta;Hattulan khlk;Hattulan kihlakunta;Hattula härad;;1634–1684;;"KA:n nidenimi ""Hattulan kihlakunnan"""
+hakemiston kihlakunta;Hollolan alinen khlk;Hollolan alinen kihlakunta;Nedre Hollola härad;;1645–1808;;"KA:n nidenimi ""Hollolan alisen kihlakunnan"""
+hakemiston kihlakunta;Hollolan khlk;Hollolan kihlakunta;Hollola härad;;1634–1644;;"KA:n nidenimi ""Hollolan kihlakunnan"""
+hakemiston kihlakunta;Hollolan ylinen khlk;Hollolan ylinen kihlakunta;Övre Hollola härad;;1645–1808;;"KA:n nidenimi ""Hollolan ylisen kihlakunnan"""
+hakemiston kihlakunta;Jääsken khlk;Jääsken kihlakunta;Jäskis härad;;1634–1782;;"KA:n nidenimi ""Jääsken kihlakunnan"""
+hakemiston kihlakunta;Kajaanin khlk;Kajaanin voutikunta;Kajana fögderi;;1651–1808;KA:n nidenimissä myös Kajaanin lääni.;"KA:n nidenimi ""Kajaanin läänin""; Digihakemisto, henkikirjojen ja tilien kuvaukset"
+hakemiston kihlakunta;Karjalan alinen khlk;Karjalan alinen kihlakunta;;;1805–1808;;johdettu
+hakemiston kihlakunta;Karjalan ylinen khlk;Karjalan ylinen kihlakunta;;;1805–1808;;johdettu
+hakemiston kihlakunta;Kemi khlk;Kemin voutikunta;Kemi fögderi;;1776–1808;Hakemistossa kahtena kirjoitusasuna (Kemi, Kemin).;Digihakemisto, henkikirjojen ja tilien kuvaukset
+hakemiston kihlakunta;Kemin khlk;Kemin voutikunta;Kemi fögderi;;1776–1808;;Digihakemisto, henkikirjojen ja tilien kuvaukset
+hakemiston kihlakunta;Keskinen khlk;Pohjanmaan keskinen voutikunta;Österbottens mellersta fögderi;;1675–1690;Voutikunta (verotuspiiri), ei kihlakunta.;Digihakemisto, henkikirjojen ja tilien kuvaukset
+hakemiston kihlakunta;Kokkolan khlk;Kokkolan voutikunta;Gamlakarleby fögderi;;1642–1652;;Digihakemisto, henkikirjojen ja tilien kuvaukset
+hakemiston kihlakunta;Korsholman eteläinen khlk;Korsholman eteläinen voutikunta;Korsholms södra fögderi;;1691–1808;;"KA:n nidenimi ""Korsholman eteläisen voutikunnan"""
+hakemiston kihlakunta;Korsholman itäinen khlk;Korsholman itäinen voutikunta;Korsholms östra fögderi;;1776–1808;;Digihakemisto, henkikirjojen ja tilien kuvaukset
+hakemiston kihlakunta;Korsholman keskinen khlk;Korsholman keskinen voutikunta;Korsholms medlersta fögderi;;1776–1808;;Digihakemisto, henkikirjojen ja tilien kuvaukset
+hakemiston kihlakunta;Korsholman pohjoinen khlk;Korsholman pohjoinen voutikunta;Korsholms norra fögderi;;1683–1808;;"KA:n nidenimi ""Korsholman pohjoisen ja eteläisen voutikunnan"""
+hakemiston kihlakunta;Kymin khlk;Kymin kihlakunta;Kymmene härad;;1634–1808;1638–1712 taulukoissa nimellä Kyminkartanon.;Digihakemisto, henkikirjojen ja tilien kuvaukset
+hakemiston kihlakunta;Käkisalmen eteläinen khlk;Käkisalmen eteläinen kihlakunta;;;1728–1780;Vanha Suomi. KA:n nidenimissä Viipurin ja Käkisalmen eteläinen lääni.;"KA:n nidenimi ""Viipurin ja Käkisalmen eteläisen läänin"""
+hakemiston kihlakunta;Lappeen alinen khlk;Lappeen alinen kihlakunta;Lappvesi nedre härad;;1634–1650;Taulukoissa jakamattomana (Lappeen kihlakunta).;Digihakemisto, henkikirjojen ja tilien kuvaukset
+hakemiston kihlakunta;Lappeen khlk;Lappeen kihlakunta;Lappvesi härad;;1634–1782;;"KA:n nidenimi ""Lappeen kihlakunnan"""
+hakemiston kihlakunta;Lappeen ylinen khlk;Lappeen ylinen kihlakunta;Lappvesi övre härad;;1639–1650;Taulukoissa jakamattomana (Lappeen kihlakunta).;Digihakemisto, henkikirjojen ja tilien kuvaukset
+hakemiston kihlakunta;Maskun khlk;Maskun kihlakunta;Masku härad;;1634–1808;;"KA:n nidenimi ""Maskun kihlakunnan"""
+hakemiston kihlakunta;Mynämäen khlk;Mynämäen kihlakunta;Virmo härad;;1690–1808;;"KA:n nidenimi ""Mynämäen kihlakunnan"""
+hakemiston kihlakunta;Oulun eteläinen khlk;Oulun eteläinen voutikunta;Uleåborgs södra fögderi;;1691–1775;;"KA:n nidenimi ""Oulun eteläisen voutikunnan"""
+hakemiston kihlakunta;Oulun khlk;Oulun voutikunta;Uleå fögderi;;1642–1808;;Digihakemisto, henkikirjojen ja tilien kuvaukset
+hakemiston kihlakunta;Oulun pohjoinen khlk;Oulun pohjoinen voutikunta;Uleåborgs norra fögderi;;1691–1808;;"KA:n nidenimi ""Oulun pohjoisen ja eteläisen voutikunnan"""
+hakemiston kihlakunta;Pien-Savon alinen khlk;Pien-Savon alinen kihlakunta;;;1641–1650;Taulukoissa Savon alinen kihlakunta.;johdettu
+hakemiston kihlakunta;Pien-Savon keskinen khlk;Pien-Savon keskinen kihlakunta;;;1642–1650;Taulukoissa Savon keskinen kihlakunta.;johdettu
+hakemiston kihlakunta;Pien-Savon khlk;Pien-Savon kihlakunta;;;1634–1642;Taulukoissa Savon ylinen, keskinen ja alinen kihlakunta.;johdettu
+hakemiston kihlakunta;Pien-Savon ylinen khlk;Pien-Savon ylinen kihlakunta;;;1643–1650;Taulukoissa Savon ylinen kihlakunta.;johdettu
+hakemiston kihlakunta;Piikkiön khlk;Piikkiön kihlakunta;Piikkis härad;;1634–1808;;"KA:n nidenimi ""Piikkiön kihlakunnan"""
+hakemiston kihlakunta;Pohjoinen khlk;Pohjanmaan pohjoinen voutikunta;Österbottens norra fögderi;;1634–1775;Voutikunta (verotuspiiri), ei kihlakunta.;"KA:n nidenimi ""Pohjanmaan pohjoisen voutikunnan"""
+hakemiston kihlakunta;Pohjois-Karjalan khlk;Pohjois-Karjalan voutikunta;Karelens norra fögderi;;1772–1772;;Digihakemisto, henkikirjojen ja tilien kuvaukset
+hakemiston kihlakunta;Porvoon khlk;Porvoon kihlakunta;Borgå härad;;1634–1808;KA:n nidenimissä 1635–1639 Porvoon lääni.;"KA:n nidenimi ""Porvoon kihlakunnan"""
+hakemiston kihlakunta;Raaseporin itäinen khlk;Raaseporin itäinen kihlakunta;Raseborgs östra härad;;1685–1808;;"KA:n nidenimi ""Raaseporin itäisen kihlakunnan"""
+hakemiston kihlakunta;Raaseporin khlk;Raaseporin kihlakunta;Raseborgs härad;;1634–1684;KA:n nidenimissä Raaseporin lääni.;"KA:n nidenimi ""Raaseporin läänin"""
+hakemiston kihlakunta;Raaseporin läntinen khlk;Raaseporin läntinen kihlakunta;Raseborgs västra härad;;1685–1808;;"KA:n nidenimi ""Raaseporin läntisen kihlakunnan"""
+hakemiston kihlakunta;Rannan khlk;Rannan kihlakunta;Stranda härad;;1634–1706;;"KA:n nidenimi ""Rannan kihlakunnan"""
+hakemiston kihlakunta;Saaksmäen ylinen khlk;Sääksmäen ylinen kihlakunta;Övre Säxmäki härad;;1640–1808;Hakemistossa painovirhe Saaksmäen.;"KA:n nidenimi ""Sääksmäen ylisen kihlakunnan"""
+hakemiston kihlakunta;Salon khlk;Salon voutikunta;;;1776–1808;;johdettu
+hakemiston kihlakunta;Satakunnan khlk;Satakunnan kihlakunta;Satakunta härad;;1776–1808;Uudenmaan ja Hämeen läänin kihlakunta vuodesta 1776.;"KA:n nidenimi ""Satakunnan kihlakunnan"""
+hakemiston kihlakunta;Savon alinen khlk;Savon alinen kihlakunta;Savolax nedre härad;;1649–1808;;"KA:n nidenimi ""Savon alisen kihlakunnan"""
+hakemiston kihlakunta;Savon keskinen khlk;Savon keskinen kihlakunta;Savolax medle härad;;1649–1775;;Digihakemisto, henkikirjojen ja tilien kuvaukset
+hakemiston kihlakunta;Savon ylinen ja keskinen khlk;Savon ylinen ja keskinen kihlakunta;;;1651–1665;;johdettu
+hakemiston kihlakunta;Savon ylinen khlk;Savon ylinen kihlakunta;Savolax övre härad;;1649–1808;;"KA:n nidenimi ""Savon ylisen kihlakunnan"""
+hakemiston kihlakunta;Suur-Savon khlk;Suur-Savon kihlakunta;Stor-Savolax härad;;1634–1650;Taulukoissa Savon ylinen, keskinen ja alinen kihlakunta.;Digihakemisto, henkikirjojen ja tilien kuvaukset
+hakemiston kihlakunta;Sääksmäen alinen khlk;Sääksmäen alinen kihlakunta;Nedre Säxmäki härad;;1640–1808;;"KA:n nidenimi ""Sääksmäen alisen kihlakunnan"""
+hakemiston kihlakunta;Sääksmäen khlk;Sääksmäen kihlakunta;Säxmäki härad;;1634–1639;;"KA:n nidenimi ""Sääksmäen kihlakunnan"""
+hakemiston kihlakunta;Sääksmäen ylinen khlk;Sääksmäen ylinen kihlakunta;Övre Säxmäki härad;;1634–1808;;"KA:n nidenimi ""Sääksmäen ylisen kihlakunnan"""
+hakemiston kihlakunta;Uudenkaarlepyyn khlk;Uudenkaarlepyyn voutikunta;Nykarleby fögderi;;1642–1652;;Digihakemisto, henkikirjojen ja tilien kuvaukset
+hakemiston kihlakunta;Vaasan khlk;Vaasan voutikunta;Vasa fögderi;;1642–1652;;Digihakemisto, henkikirjojen ja tilien kuvaukset
+hakemiston kihlakunta;Vehmaan khlk;Vehmaan kihlakunta;Vemo härad;;1634–1808;;"KA:n nidenimi ""Vehmaan kihlakunnan"""
+hakemiston kihlakunta;Viipurin lääni;Viipurin lääni;Viborgs län;;1728–1780;Vanha Suomi. KA:n nidenimissä myös Viipurin provinssi.;"KA:n nidenimi ""Viipurin läänin"", ""Viipurin provinssin"""
+hakemiston kihlakunta;Ylä-Satakunnan alinen khlk;Ylä-Satakunnan alinen kihlakunta;Övre Satakunta nedre härad;;1634–1808;;Digihakemisto, henkikirjojen ja tilien kuvaukset
+hakemiston kihlakunta;Ylä-Satakunnan khlk;Ylä-Satakunnan kihlakunta;Övre Satakunta härad;;1634–1640;;"KA:n nidenimi ""Ylä-Satakunnan kihlakunnan"""
+hakemiston kihlakunta;Ylä-Satakunnan ylinen khlk;Ylä-Satakunnan ylinen kihlakunta;Övre Satakunta övre härad;;1634–1808;;"KA:n nidenimi ""Ylä-Satakunnan ylisen kihlakunnan"""
+hakemiston kihlakunta;Äyräpään khlk;Äyräpään kihlakunta;Äyräpää härad;;1634–1706;;Digihakemisto, henkikirjojen ja tilien kuvaukset
+taulukon rivi;Hollolan ylinen;Hollolan ylinen kihlakunta;Övre Hollola härad;Kyminkartanon lääni;1776–1809;;hakemiston kihlakunnan mukaan (Hollolan ylinen khlk)
+taulukon rivi;Kymin;Kymin kihlakunta;Kymmene härad;Kyminkartanon lääni;1776–1809;;hakemiston kihlakunnan mukaan (Kymin khlk)
+taulukon rivi;Loviisa;Loviisa (kaupunki);Lovisa;Kyminkartanon lääni;1776–1809;;johdettu
+taulukon rivi;Porvoo;Porvoo (kaupunki);Borgå;Kyminkartanon lääni;1776–1809;;johdettu
+taulukon rivi;Savon alinen;Pien-Savon alinen kihlakunta;;Kyminkartanon lääni;1776–1809;;hakemiston kihlakunnan mukaan (Pien-Savon alinen khlk, Pien-Savon khlk, Savon alinen khlk, Suur-Savon khlk)
+taulukon rivi;Savon ylinen;Pien-Savon kihlakunta;;Kyminkartanon lääni;1776–1809;;hakemiston kihlakunnan mukaan (Pien-Savon khlk, Pien-Savon ylinen khlk, Savon ylinen ja keskinen khlk, Savon ylinen khlk, Suur-Savon khlk)
+taulukon rivi;Ali- ja Yli-Tornio;Alatornio ja Ylitornio;Nedertorneå och Övertorneå;Oulun lääni;1806–1806;;johdettu
+taulukon rivi;Kajaani;Kajaani (kaupunki);Kajana;Oulun lääni;1776–1808;;johdettu
+taulukon rivi;Kajaanin voutikunta;Kajaanin voutikunta;Kajana fögderi;Oulun lääni;1776–1808;;hakemiston kihlakunnan mukaan (Kajaanin khlk)
+taulukon rivi;Kemin voutikunta;Kemin voutikunta;Kemi fögderi;Oulun lääni;1776–1808;;hakemiston kihlakunnan mukaan (Kemi khlk, Kemin khlk)
+taulukon rivi;Oulu;Oulu (kaupunki);Uleåborg;Oulun lääni;1776–1808;;johdettu
+taulukon rivi;Oulun voutikunta;Oulun voutikunta;Uleå fögderi;Oulun lääni;1776–1808;;hakemiston kihlakunnan mukaan (Oulun khlk)
+taulukon rivi;Raahe;Raahe (kaupunki);Brahestad;Oulun lääni;1776–1808;;johdettu
+taulukon rivi;Salo;Salo (kaupunki);Salo;Oulun lääni;1779–1780;;johdettu
+taulukon rivi;Salon voutikunta;Salon voutikunta;;Oulun lääni;1776–1808;;hakemiston kihlakunnan mukaan (Salon khlk)
+taulukon rivi;Tornio;Tornio (kaupunki);Torneå;Oulun lääni;1806–1806;;johdettu
+taulukon rivi;Ala-Tornio;Alatornio;Nedertorneå;Pohjanmaan lääni;1723–1726;;johdettu
+taulukon rivi;Ali- ja Yli Tornio;Alatornio ja Ylitornio;Nedertorneå och Övertorneå;Pohjanmaan lääni;1701–1701;;johdettu
+taulukon rivi;Ali- ja Yli-Tornio;Alatornio ja Ylitornio;Nedertorneå och Övertorneå;Pohjanmaan lääni;1643–1719;;johdettu
+taulukon rivi;Eteläinen (Kokkolan) voutik.;Pohjanmaan eteläinen voutikunta;Österbottens södra fögderi;Pohjanmaan lääni;1635–1642;;hakemiston kihlakunnan mukaan (Eteläinen khlk)
+taulukon rivi;Eteläinen voutik.;Pohjanmaan eteläinen voutikunta;Österbottens södra fögderi;Pohjanmaan lääni;1654–1690;;hakemiston kihlakunnan mukaan (Eteläinen khlk)
+taulukon rivi;Kajaani;Kajaani (kaupunki);Kajana;Pohjanmaan lääni;1654–1774;;johdettu
+taulukon rivi;Kajaanin pit.;Kajaanin voutikunta;Kajana fögderi;Pohjanmaan lääni;1650–1650;;johdettu
+taulukon rivi;Kajaanin voutik.;Kajaanin voutikunta;Kajana fögderi;Pohjanmaan lääni;1672–1774;;hakemiston kihlakunnan mukaan (Kajaanin khlk)
+taulukon rivi;Kemin ja Tornion Lappi;Kemin ja Tornion Lappi;Kemi och Torneå lappmark;Pohjanmaan lääni;1667–1694;;johdettu
+taulukon rivi;Keskinen voutik.;Pohjanmaan keskinen voutikunta;Österbottens mellersta fögderi;Pohjanmaan lääni;1674–1690;;hakemiston kihlakunnan mukaan (Keskinen khlk)
+taulukon rivi;Kokkola;Kokkola (kaupunki);Gamlakarleby;Pohjanmaan lääni;1641–1774;;johdettu
+taulukon rivi;Kokkolan voutik.;Kokkolan voutikunta;Gamlakarleby fögderi;Pohjanmaan lääni;1647–1653;;hakemiston kihlakunnan mukaan (Kokkolan khlk)
+taulukon rivi;Korsholman etel. voutik.;Korsholman eteläinen voutikunta;Korsholms södra fögderi;Pohjanmaan lääni;1691–1774;;hakemiston kihlakunnan mukaan (Korsholman eteläinen khlk)
+taulukon rivi;Korsholman pohj. voutik.;Korsholman pohjoinen voutikunta;Korsholms norra fögderi;Pohjanmaan lääni;1691–1774;;hakemiston kihlakunnan mukaan (Korsholman pohjoinen khlk)
+taulukon rivi;Korsholman pohj.voutik.;Korsholman pohjoinen voutikunta;Korsholms norra fögderi;Pohjanmaan lääni;1739–1741;;hakemiston kihlakunnan mukaan (Korsholman pohjoinen khlk)
+taulukon rivi;Kristiina;Kristiina (kaupunki);Kristinestad;Pohjanmaan lääni;1654–1774;;johdettu
+taulukon rivi;Oulu;Oulu (kaupunki);Uleåborg;Pohjanmaan lääni;1635–1774;;johdettu
+taulukon rivi;Oulun etel.;Oulun eteläinen voutikunta;Uleåborgs södra fögderi;Pohjanmaan lääni;1713–1723;;hakemiston kihlakunnan mukaan (Oulun eteläinen khlk)
+taulukon rivi;Oulun etel. voutik.;Oulun eteläinen voutikunta;Uleåborgs södra fögderi;Pohjanmaan lääni;1698–1774;;hakemiston kihlakunnan mukaan (Oulun eteläinen khlk)
+taulukon rivi;Oulun eteläinen voutik.;Oulun eteläinen voutikunta;Uleåborgs södra fögderi;Pohjanmaan lääni;1691–1697;;hakemiston kihlakunnan mukaan (Oulun eteläinen khlk)
+taulukon rivi;Oulun pohj. voutik.;Oulun pohjoinen voutikunta;Uleåborgs norra fögderi;Pohjanmaan lääni;1698–1775;;hakemiston kihlakunnan mukaan (Oulun pohjoinen khlk)
+taulukon rivi;Oulun pohjoinen voutik.;Oulun pohjoinen voutikunta;Uleåborgs norra fögderi;Pohjanmaan lääni;1691–1697;;hakemiston kihlakunnan mukaan (Oulun pohjoinen khlk)
+taulukon rivi;Oulun voutik.;Oulun voutikunta;Uleå fögderi;Pohjanmaan lääni;1645–1651;;hakemiston kihlakunnan mukaan (Oulun khlk)
+taulukon rivi;Pietarsaari;Pietarsaari (kaupunki);Jakobstad;Pohjanmaan lääni;1654–1774;;johdettu
+taulukon rivi;Pohjoinen (Oulun) voutik.;Pohjanmaan pohjoinen voutikunta;Österbottens norra fögderi;Pohjanmaan lääni;1641–1644;;hakemiston kihlakunnan mukaan (Pohjoinen khlk)
+taulukon rivi;Pohjoinen voutik.;Pohjanmaan pohjoinen voutikunta;Österbottens norra fögderi;Pohjanmaan lääni;1654–1690;;hakemiston kihlakunnan mukaan (Pohjoinen khlk)
+taulukon rivi;Raahe;Raahe (kaupunki);Brahestad;Pohjanmaan lääni;1654–1774;;johdettu
+taulukon rivi;Tornio;Tornio (kaupunki);Torneå;Pohjanmaan lääni;1643–1719;;johdettu
+taulukon rivi;Tornio Ali- ja Yli-Tornio;Tornio, Alatornio ja Ylitornio;;Pohjanmaan lääni;1680–1682;;johdettu
+taulukon rivi;Tornio, Ali- ja Yli- Tornio;Tornio, Alatornio ja Ylitornio;;Pohjanmaan lääni;1690–1690;;johdettu
+taulukon rivi;Tornio, Ali- ja Yli-Tornio;Tornio, Alatornio ja Ylitornio;;Pohjanmaan lääni;1674–1732;;johdettu
+taulukon rivi;Tornion Lappi;Tornion Lappi;Torneå lappmark;Pohjanmaan lääni;1643–1644;;johdettu
+taulukon rivi;Uudenkaarlepyyn voutik.;Uudenkaarlepyyn voutikunta;Nykarleby fögderi;Pohjanmaan lääni;1643–1651;;hakemiston kihlakunnan mukaan (Uudenkaarlepyyn khlk)
+taulukon rivi;Uusikaarlepyy;Uusikaarlepyy (kaupunki);Nykarleby;Pohjanmaan lääni;1635–1774;;johdettu
+taulukon rivi;Vaasa;Vaasa (kaupunki);Vasa;Pohjanmaan lääni;1635–1774;;johdettu
+taulukon rivi;Vaasan voutik.;Vaasan voutikunta;Vasa fögderi;Pohjanmaan lääni;1643–1653;;hakemiston kihlakunnan mukaan (Vaasan khlk)
+taulukon rivi;Karjalan alinen;Karjalan alinen kihlakunta;;Savon ja Karjalan lääni;1805–1808;;hakemiston kihlakunnan mukaan (Karjalan alinen khlk)
+taulukon rivi;Karjalan ylinen;Karjalan ylinen kihlakunta;;Savon ja Karjalan lääni;1805–1808;;hakemiston kihlakunnan mukaan (Karjalan ylinen khlk)
+taulukon rivi;Kuopio;Kuopio (kaupunki);Kuopio;Savon ja Karjalan lääni;1794–1808;;johdettu
+taulukon rivi;Savon alinen;Pien-Savon alinen kihlakunta;;Savon ja Karjalan lääni;1794–1808;;hakemiston kihlakunnan mukaan (Pien-Savon alinen khlk, Pien-Savon khlk, Savon alinen khlk, Suur-Savon khlk)
+taulukon rivi;Savon ylinen;Pien-Savon kihlakunta;;Savon ja Karjalan lääni;1794–1808;;hakemiston kihlakunnan mukaan (Pien-Savon khlk, Pien-Savon ylinen khlk, Savon ylinen ja keskinen khlk, Savon ylinen khlk, Suur-Savon khlk)
+taulukon rivi;Hamina;Hamina (kaupunki);Fredrikshamn;Savonlinnan ja Kyminkartanon lääni;1722–1739;;johdettu
+taulukon rivi;Jääsken;Jääsken kihlakunta;Jäskis härad;Savonlinnan ja Kyminkartanon lääni;1722–1743;;hakemiston kihlakunnan mukaan (Jääsken khlk)
+taulukon rivi;Kymin;Kymin kihlakunta;Kymmene härad;Savonlinnan ja Kyminkartanon lääni;1722–1775;;hakemiston kihlakunnan mukaan (Kymin khlk)
+taulukon rivi;Lappeen;Lappeen alinen kihlakunta;Lappvesi nedre härad;Savonlinnan ja Kyminkartanon lääni;1722–1743;;hakemiston kihlakunnan mukaan (Lappeen alinen khlk, Lappeen khlk, Lappeen ylinen khlk)
+taulukon rivi;Lappeenranta;Lappeenranta (kaupunki);Villmanstrand;Savonlinnan ja Kyminkartanon lääni;1722–1739;;johdettu
+taulukon rivi;Loviisa;Loviisa (kaupunki);Lovisa;Savonlinnan ja Kyminkartanon lääni;1747–1775;;johdettu
+taulukon rivi;Pohjois-Karjala;Pohjois-Karjalan voutikunta;Karelens norra fögderi;Savonlinnan ja Kyminkartanon lääni;1772–1772;;hakemiston kihlakunnan mukaan (Pohjois-Karjalan khlk)
+taulukon rivi;Savon alinen;Pien-Savon alinen kihlakunta;;Savonlinnan ja Kyminkartanon lääni;1722–1775;;hakemiston kihlakunnan mukaan (Pien-Savon alinen khlk, Pien-Savon khlk, Savon alinen khlk, Suur-Savon khlk)
+taulukon rivi;Savon keskinen;Pien-Savon keskinen kihlakunta;;Savonlinnan ja Kyminkartanon lääni;1722–1775;;hakemiston kihlakunnan mukaan (Pien-Savon keskinen khlk, Pien-Savon khlk, Savon keskinen khlk, Savon ylinen ja keskinen khlk, Suur-Savon khlk)
+taulukon rivi;Savon ylinen;Pien-Savon kihlakunta;;Savonlinnan ja Kyminkartanon lääni;1722–1775;;hakemiston kihlakunnan mukaan (Pien-Savon khlk, Pien-Savon ylinen khlk, Savon ylinen ja keskinen khlk, Savon ylinen khlk, Suur-Savon khlk)
+taulukon rivi;Savonlinna;Savonlinna (kaupunki);Nyslott;Savonlinnan ja Kyminkartanon lääni;1726–1743;;johdettu
+taulukon rivi;Ahvenanmaa;Ahvenanmaan kihlakunta;Ålands härad;Turun ja Porin lääni;1635–1806;;hakemiston kihlakunnan mukaan (Ahvenanmaan khlk)
+taulukon rivi;Ala-Satakunnan;Ala-Satakunnan alinen kihlakunta;;Turun ja Porin lääni;1634–1808;;hakemiston kihlakunnan mukaan (Ala-Satakunnan alinen khlk, Ala-Satakunnan khlk, Ala-Satakunnan ylinen khlk)
+taulukon rivi;Halikon;Halikon kihlakunta;Halikko härad;Turun ja Porin lääni;1634–1808;;hakemiston kihlakunnan mukaan (Halikon khlk)
+taulukon rivi;Maskun;Maskun kihlakunta;Masku härad;Turun ja Porin lääni;1634–1808;;hakemiston kihlakunnan mukaan (Maskun khlk)
+taulukon rivi;Mynämäen;Mynämäen kihlakunta;Virmo härad;Turun ja Porin lääni;1690–1808;;hakemiston kihlakunnan mukaan (Mynämäen khlk)
+taulukon rivi;Naantali;Naantali (kaupunki);Nådendal;Turun ja Porin lääni;1634–1808;;johdettu
+taulukon rivi;Piikkiön;Piikkiön kihlakunta;Piikkis härad;Turun ja Porin lääni;1634–1808;;hakemiston kihlakunnan mukaan (Piikkiön khlk)
+taulukon rivi;Pori;Pori (kaupunki);Björneborg;Turun ja Porin lääni;1634–1808;;johdettu
+taulukon rivi;Rauma;Rauma (kaupunki);Raumo;Turun ja Porin lääni;1634–1808;;johdettu
+taulukon rivi;Tampere;Tampere (kaupunki);Tammerfors;Turun ja Porin lääni;1805–1808;;johdettu
+taulukon rivi;Turku;Turku (kaupunki);Åbo;Turun ja Porin lääni;1635–1808;;johdettu
+taulukon rivi;Turun akatemia;Turun akatemia;Kungliga Akademien i Åbo;Turun ja Porin lääni;1805–1805;;johdettu
+taulukon rivi;Uusikaupunki;Uusikaupunki (kaupunki);Nystad;Turun ja Porin lääni;1634–1808;;johdettu
+taulukon rivi;Vehmaan;Vehmaan kihlakunta;Vemo härad;Turun ja Porin lääni;1634–1808;;hakemiston kihlakunnan mukaan (Vehmaan khlk)
+taulukon rivi;Ylä-Satakunnan;Ylä-Satakunnan kihlakunta;Övre Satakunta härad;Turun ja Porin lääni;1634–1642;;hakemiston kihlakunnan mukaan (Ylä-Satakunnan khlk)
+taulukon rivi;Ylä-Satakunnan alinen;Ylä-Satakunnan alinen kihlakunta;Övre Satakunta nedre härad;Turun ja Porin lääni;1643–1808;;hakemiston kihlakunnan mukaan (Ylä-Satakunnan alinen khlk)
+taulukon rivi;Ylä-Satakunnan ylinen;Ylä-Satakunnan ylinen kihlakunta;Övre Satakunta övre härad;Turun ja Porin lääni;1643–1808;;hakemiston kihlakunnan mukaan (Ylä-Satakunnan ylinen khlk)
+taulukon rivi;Hattulan;Hattulan kihlakunta;Hattula härad;Uudenmaan ja Hämeen lääni;1634–1682;;hakemiston kihlakunnan mukaan (Hattulan khlk)
+taulukon rivi;Helsinki;Helsinki (kaupunki);Helsingfors;Uudenmaan ja Hämeen lääni;1634–1808;;johdettu
+taulukon rivi;Hollolan;Hollolan kihlakunta;Hollola härad;Uudenmaan ja Hämeen lääni;1634–1656;;hakemiston kihlakunnan mukaan (Hollolan khlk)
+taulukon rivi;Hollolan alinen;Hollolan alinen kihlakunta;Nedre Hollola härad;Uudenmaan ja Hämeen lääni;1646–1808;;hakemiston kihlakunnan mukaan (Hollolan alinen khlk)
+taulukon rivi;Hollolan ylinen;Hollolan ylinen kihlakunta;Övre Hollola härad;Uudenmaan ja Hämeen lääni;1645–1808;;hakemiston kihlakunnan mukaan (Hollolan ylinen khlk)
+taulukon rivi;Hämeenlinna;Hämeenlinna (kaupunki);Tavastehus;Uudenmaan ja Hämeen lääni;1667–1808;;johdettu
+taulukon rivi;Porvoo;Porvoo (kaupunki);Borgå;Uudenmaan ja Hämeen lääni;1634–1776;;johdettu
+taulukon rivi;Porvoon;Porvoon kihlakunta;Borgå härad;Uudenmaan ja Hämeen lääni;1634–1808;;hakemiston kihlakunnan mukaan (Porvoon khlk)
+taulukon rivi;Raaseporin;Raaseporin kihlakunta;Raseborgs härad;Uudenmaan ja Hämeen lääni;1634–1683;;hakemiston kihlakunnan mukaan (Raaseporin khlk)
+taulukon rivi;Raaseporin it.;Raaseporin itäinen kihlakunta;Raseborgs östra härad;Uudenmaan ja Hämeen lääni;1693–1808;;hakemiston kihlakunnan mukaan (Raaseporin itäinen khlk)
+taulukon rivi;Raaseporin itäinen;Raaseporin itäinen kihlakunta;Raseborgs östra härad;Uudenmaan ja Hämeen lääni;1687–1691;;hakemiston kihlakunnan mukaan (Raaseporin itäinen khlk)
+taulukon rivi;Raaseporin länt.;Raaseporin läntinen kihlakunta;Raseborgs västra härad;Uudenmaan ja Hämeen lääni;1693–1808;;hakemiston kihlakunnan mukaan (Raaseporin läntinen khlk)
+taulukon rivi;Raaseporin läntinen;Raaseporin läntinen kihlakunta;Raseborgs västra härad;Uudenmaan ja Hämeen lääni;1687–1691;;hakemiston kihlakunnan mukaan (Raaseporin läntinen khlk)
+taulukon rivi;Rykmentit;Rykmentit;;Uudenmaan ja Hämeen lääni;1678–1678;;johdettu
+taulukon rivi;Satakunnan;Satakunnan kihlakunta;Satakunta härad;Uudenmaan ja Hämeen lääni;1776–1808;;hakemiston kihlakunnan mukaan (Satakunnan khlk)
+taulukon rivi;Sääksmäen;Sääksmäen kihlakunta;Säxmäki härad;Uudenmaan ja Hämeen lääni;1634–1656;;hakemiston kihlakunnan mukaan (Sääksmäen khlk)
+taulukon rivi;Sääksmäen alinen;Sääksmäen alinen kihlakunta;Nedre Säxmäki härad;Uudenmaan ja Hämeen lääni;1643–1808;;hakemiston kihlakunnan mukaan (Sääksmäen alinen khlk)
+taulukon rivi;Sääksmäen ylinen;Sääksmäen ylinen kihlakunta;Övre Säxmäki härad;Uudenmaan ja Hämeen lääni;1643–1808;;hakemiston kihlakunnan mukaan (Saaksmäen ylinen khlk, Sääksmäen ylinen khlk)
+taulukon rivi;Tammisaari;Tammisaari (kaupunki);Ekenäs;Uudenmaan ja Hämeen lääni;1634–1808;;johdettu
+taulukon rivi;Viapori;Viaporin linnoitus;Sveaborg;Uudenmaan ja Hämeen lääni;1776–1807;;johdettu
+taulukon rivi;Kaskinen;Kaskinen (kaupunki);Kaskö;Vaasan lääni;1791–1808;;johdettu
+taulukon rivi;Kokkola;Kokkola (kaupunki);Gamlakarleby;Vaasan lääni;1791–1808;;johdettu
+taulukon rivi;Korsholman et.;Korsholman eteläinen voutikunta;Korsholms södra fögderi;Vaasan lääni;1807–1808;;hakemiston kihlakunnan mukaan (Korsholman eteläinen khlk)
+taulukon rivi;Korsholman eteläinen;Korsholman eteläinen voutikunta;Korsholms södra fögderi;Vaasan lääni;1791–1805;;hakemiston kihlakunnan mukaan (Korsholman eteläinen khlk)
+taulukon rivi;Korsholman it.;Korsholman itäinen voutikunta;Korsholms östra fögderi;Vaasan lääni;1807–1808;;hakemiston kihlakunnan mukaan (Korsholman itäinen khlk)
+taulukon rivi;Korsholman itäinen;Korsholman itäinen voutikunta;Korsholms östra fögderi;Vaasan lääni;1776–1806;;hakemiston kihlakunnan mukaan (Korsholman itäinen khlk)
+taulukon rivi;Korsholman kesk.;Korsholman keskinen voutikunta;Korsholms medlersta fögderi;Vaasan lääni;1807–1808;;hakemiston kihlakunnan mukaan (Korsholman keskinen khlk)
+taulukon rivi;Korsholman keskinen;Korsholman keskinen voutikunta;Korsholms medlersta fögderi;Vaasan lääni;1791–1805;;hakemiston kihlakunnan mukaan (Korsholman keskinen khlk)
+taulukon rivi;Korsholman pohj.;Korsholman pohjoinen voutikunta;Korsholms norra fögderi;Vaasan lääni;1807–1808;;hakemiston kihlakunnan mukaan (Korsholman pohjoinen khlk)
+taulukon rivi;Korsholman pohjoinen;Korsholman pohjoinen voutikunta;Korsholms norra fögderi;Vaasan lääni;1791–1805;;hakemiston kihlakunnan mukaan (Korsholman pohjoinen khlk)
+taulukon rivi;Kristiina;Kristiina (kaupunki);Kristinestad;Vaasan lääni;1791–1808;;johdettu
+taulukon rivi;Pietarsaari;Pietarsaari (kaupunki);Jakobstad;Vaasan lääni;1791–1808;;johdettu
+taulukon rivi;Uusikaarlepyy;Uusikaarlepyy (kaupunki);Nykarleby;Vaasan lääni;1791–1808;;johdettu
+taulukon rivi;Vaasa;Vaasa (kaupunki);Vasa;Vaasan lääni;1791–1808;;johdettu
+taulukon rivi;Hamina;Hamina (kaupunki);Fredrikshamn;Vanha-Suomi;1751–1782;;johdettu
+taulukon rivi;Jääsken;Jääsken kihlakunta;Jäskis härad;Vanha-Suomi;1743–1782;;hakemiston kihlakunnan mukaan (Jääsken khlk)
+taulukon rivi;Kymin;Kymin kihlakunta;Kymmene härad;Vanha-Suomi;1743–1782;;hakemiston kihlakunnan mukaan (Kymin khlk)
+taulukon rivi;Käkisalmen et.;Käkisalmen eteläinen kihlakunta;;Vanha-Suomi;1733–1780;;hakemiston kihlakunnan mukaan (Käkisalmen eteläinen khlk)
+taulukon rivi;Käkisalmen eteläinen;Käkisalmen eteläinen kihlakunta;;Vanha-Suomi;1731–1732;;hakemiston kihlakunnan mukaan (Käkisalmen eteläinen khlk)
+taulukon rivi;Käkisalmi;Käkisalmi (kaupunki);Kexholm;Vanha-Suomi;1731–1780;;johdettu
+taulukon rivi;Lappeen;Lappeen alinen kihlakunta;Lappvesi nedre härad;Vanha-Suomi;1743–1782;;hakemiston kihlakunnan mukaan (Lappeen alinen khlk, Lappeen khlk, Lappeen ylinen khlk)
+taulukon rivi;Lappeenranta;Lappeenranta (kaupunki);Villmanstrand;Vanha-Suomi;1751–1782;;johdettu
+taulukon rivi;Savonlinna;Savonlinna (kaupunki);Nyslott;Vanha-Suomi;1743–1782;;johdettu
+taulukon rivi;Viipuri;Viipuri (kaupunki);Viborg;Vanha-Suomi;1746–1780;;johdettu
+taulukon rivi;Viipurin l.;Viipurin lääni;Viborgs län;Vanha-Suomi;1728–1780;;hakemiston kihlakunnan mukaan (Viipurin lääni)
+taulukon rivi;Hamina;Hamina (kaupunki);Fredrikshamn;Viipurin ja Savonlinnan lääni;1666–1712;;johdettu
+taulukon rivi;Jääsken;Jääsken kihlakunta;Jäskis härad;Viipurin ja Savonlinnan lääni;1635–1711;;hakemiston kihlakunnan mukaan (Jääsken khlk)
+taulukon rivi;Kyminkartanon;Kymin kihlakunta (Kyminkartano);Kymmenegårds härad;Viipurin ja Savonlinnan lääni;1638–1712;;johdettu
+taulukon rivi;Lappeen;Lappeen alinen kihlakunta;Lappvesi nedre härad;Viipurin ja Savonlinnan lääni;1635–1712;;hakemiston kihlakunnan mukaan (Lappeen alinen khlk, Lappeen khlk, Lappeen ylinen khlk)
+taulukon rivi;Lappeenranta;Lappeenranta (kaupunki);Villmanstrand;Viipurin ja Savonlinnan lääni;1665–1708;;johdettu
+taulukon rivi;Rannan;Rannan kihlakunta;Stranda härad;Viipurin ja Savonlinnan lääni;1635–1706;;hakemiston kihlakunnan mukaan (Rannan khlk)
+taulukon rivi;Savon alinen;Pien-Savon alinen kihlakunta;;Viipurin ja Savonlinnan lääni;1635–1712;;hakemiston kihlakunnan mukaan (Pien-Savon alinen khlk, Pien-Savon khlk, Savon alinen khlk, Suur-Savon khlk)
+taulukon rivi;Savon keskinen;Pien-Savon keskinen kihlakunta;;Viipurin ja Savonlinnan lääni;1635–1712;;hakemiston kihlakunnan mukaan (Pien-Savon keskinen khlk, Pien-Savon khlk, Savon keskinen khlk, Savon ylinen ja keskinen khlk, Suur-Savon khlk)
+taulukon rivi;Savon ylinen;Pien-Savon kihlakunta;;Viipurin ja Savonlinnan lääni;1635–1712;;hakemiston kihlakunnan mukaan (Pien-Savon khlk, Pien-Savon ylinen khlk, Savon ylinen ja keskinen khlk, Savon ylinen khlk, Suur-Savon khlk)
+taulukon rivi;Savonlinna;Savonlinna (kaupunki);Nyslott;Viipurin ja Savonlinnan lääni;1638–1712;;johdettu
+taulukon rivi;Viipuri;Viipuri (kaupunki);Viborg;Viipurin ja Savonlinnan lääni;1638–1708;;johdettu
+taulukon rivi;Äyräpään;Äyräpään kihlakunta;Äyräpää härad;Viipurin ja Savonlinnan lääni;1635–1708;;hakemiston kihlakunnan mukaan (Äyräpään khlk)
