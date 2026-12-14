@@ -93,7 +93,7 @@ python3 ohjelmat/hae.py Valkeala --csv valkeala.csv
 - *Luettelo henkikirjamikrofilmien käyttökopioista 1634–1808.* Valtionarkisto, 2. painos 1989.
   Kansallisarkisto, [PDF](https://portti.kansallisarkisto.fi/__attachments/a_af677dd0b59493e43f36402f9814a32821aa077dd927064efa2d2d90e809d297/henkikirjamikrofilmien_kaytt%C3%B6kopiot-compressed.pdf?cb=de046ff8a55d09a07933e5471d3f4bc1).
 - Kansallisarkisto: [Astia](https://astia.narc.fi/) ja aineisto-opas
-  [Henkikirjat](https://portti.kansallisarkisto.fi/fi/aineisto-oppaat/henkikirjat).
+  [Henkikirjat](https://portti.kansallisarkisto.fi/arkistojen-portti/henkikirjat).
 - [Digihakemisto](https://digihakemisto.net/).
 
 ## Lisenssi
