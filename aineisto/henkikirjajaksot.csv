@@ -1,0 +1,105 @@
+niteen_no;vuosi;kihlakunta;jakso_alku;jakso_loppu;sivu_alku;sivu_loppu;nimi;nimi_niteessa;kunta_1939;osa;huom
+9953;1743;Kymin;384;387;720;727;Kymi;Kymmene Sochn;Kymi;;
+9953;1743;Kymin;387;390;726;733;Pyhtää;Pyttis Sochn;Pyhtää;;
+9953;1743;Kymin;391;393;734;739;Lapinjärvi;Lappträsk;Lappträsk;;
+9953;1743;Kymin;393;399;738;751;Elimäki;Elimä Sochn;Elimäki;;
+9953;1743;Kymin;399;402;750;757;Valkeala;Walkeala Sochn;Valkeala;;
+9953;1743;Kymin;402;406;756;765;Vehkalahti;Weckelax Sochn;Vehkalahti;;
+9953;1743;Kymin;406;408;764;769;Virolahti;Vederlax Sochn;Virolahti;;
+9953;1743;Lappeen;424;430;796;809;Taipalsaari;Taipalsari Sokn;Taipalsaari;;
+9953;1743;Lappeen;430;435;808;819;Mäntyharju;Menduhariu Sokn;Mäntyharju;;Mukana myös Hämeen puoleinen osa (Tafwastehus dehl) ja Savon puoleinen osa (Safvolax andehl).
+9953;1743;Lappeen;436;441;820;831;Savitaipale;Safwitaipal Sokn;Savitaipale;;Savitaipale ja Suomenniemi.
+9953;1743;Lappeen;441;443;830;835;Joutseno;Joutzenus Sokn;Joutseno;;
+9953;1743;Lappeen;443;446;834;841;Lappee;Lappwesi Sokn;Lappee;;Jaksossa 446 myös Viipurin kirkkopitäjän Hiivaniemi (Hifanemi).
+9953;1743;Lappeen;446;446;840;841;Valkealan kirkkopitäjän kylät;Walkiala Kyrckiogield;Valkeala;osa;Hefwosoja, Ingerola, Kinansari, Pötsiälä, Parola.
+9953;1743;Lappeen;447;447;842;843;Luumäki;Lumäki Sokn;Luumäki;;
+9953;1743;Lappeen;448;450;844;849;Säkkijärvi;Säckjerfwi Sokn;Säkkijärvi;;
+9953;1743;Lappeen;450;450;848;849;Lapveden kirkkopitäjän kylät;Lappwesi k.gield;Lappee;osa;Kälfwiälä, Månola (Säkkijärven jälkeen).
+9953;1743;Jääsken;459;465;865;877;Jääski;Jäskis Sochn;Jääski;;
+9953;1743;Jääsken;465;466;876;879;Joutsenon kirkkopitäjä;Joutzenus Kyrckiogield;Joutseno;osa;Ruokolahden henkikirjan alussa.
+9953;1743;Jääsken;465;475;876;897;Ruokolahti;Ruokolax Sochn;Ruokolahti;;Alussa Joutsenon kirkkopitäjän osa.
+9953;1743;Savon ylinen;488;493;920;931;Ristiina;Christina Sochn;Ristiina;;
+9953;1743;Savon ylinen;493;505;930;955;Mikkeli;St: Michels Sochn;Mikkeli;;
+9953;1743;Savon ylinen;505;508;954;961;Kangasniemi;Kangasniemi Sochn;Kangasniemi;;
+9953;1743;Savon ylinen;508;515;960;975;Pieksämäki;Piexämäki Sochn;Pieksämäki;;
+9953;1743;Savon keskinen;529;536;1000;1015;Iisalmi;Idensalmj Sochn;Iisalmi;;
+9953;1743;Savon keskinen;537;544;1016;1031;Kuopio;Cuopio Sochn;Kuopio;;
+9953;1743;Savon keskinen;545;548;1032;1039;Leppävirta;Läppäwirda Sochn;Leppävirta;;
+9953;1743;Savon keskinen;549;552;1040;1047;Joroinen;Jårois Sochn;Joroinen;;
+9953;1743;Savon keskinen;553;562;1048;1067;Rantasalmi;Randasallmj Sochn;Rantasalmi;;
+9953;1743;Savon alinen;569;574;1080;1091;Sääminki;Säminge Sochn;Sääminki;;Lopussa Savonlinnan asukkaat (jakso 574). Digihakemistossa on Säämingin henkikirja mainittu myös jaksossa 595 (s. 1132–1133).
+9953;1743;Savonlinna;574;574;1090;1091;Savonlinnan asukkaat;Invånarena på Nyslott;Savonlinna;;Säämingin henkikirjan lopussa.
+9953;1743;Savon alinen;575;579;1092;1101;Kerimäki;Kärimäki Sochn;Kerimäki;;
+9953;1743;Savon alinen;580;583;1102;1109;Sulkava;Sulkawa Sochn;Sulkava;;
+9953;1743;Savon alinen;583;586;1108;1115;Puumala;Pumala Sochn;Puumala;;
+9953;1743;Savon alinen;587;594;1116;1131;Juva;Jockas Sochn;Juva;;
+9991;1746;Jääsken;60;66;863;876;Jääski;Jäskis Sokn;Jääski;;
+9991;1746;Jääsken;66;76;875;896;Ruokolahti;Ruokolax Sokn;Ruokolahti;;
+9991;1746;Jääsken;76;80;895;904;Sääminki;Säminge Sokn;Sääminki;;
+9991;1746;Jääsken;80;82;903;908;Kerimäki;Kärimäki Sokn;Kerimäki;;
+9991;1746;Hamina;169;171;1079;1084;Hamina;Mantalslängd över Fredrikshamns stad för år 1746;Hamina;;
+9991;1746;Lappeenranta;172;173;1085;1088;Lappeenranta;Mantalslängd över Villmanstrands stad för år 1746;Lappeenranta;;
+9991;1746;Kymin;540;542;341;346;Kymi;Kymmene Sochn;Kymi;;Niteen jälkimmäisen osan sivunumerointi alkaa alusta.
+9991;1746;Kymin;542;544;345;350;Pyhtää;Pyttis Sochn;Pyhtää;;
+9991;1746;Kymin;544;547;349;356;Valkeala;Walkeala Sochn;Valkeala;;
+9991;1746;Kymin;547;551;355;364;Vehkalahti;Weckelax Sochn;Vehkalahti;;
+9991;1746;Kymin;551;553;363;368;Virolahti;Wederlax Sochn;Virolahti;;
+9991;1746;Lappeen;677;683;615;628;Taipalsaari;Taipalsaari Sochn;Taipalsaari;;
+9991;1746;Lappeen;683;684;627;630;Mäntyharju;Menduhariu Sochn;Mäntyharju;osa;
+9991;1746;Lappeen;685;689;631;640;Savitaipale;Safwitaipal;Savitaipale;;Savitaipale ja Suomenniemi.
+9991;1746;Lappeen;689;691;639;644;Joutseno;Joutsenus Sochn;Joutseno;;
+9991;1746;Lappeen;691;695;643;652;Lappee;Lapwesi Sochn;Lappee;;Jaksossa 696 myös Viipurin kirkkopitäjän Hiivaniemi (Hifwaniemi).
+9991;1746;Lappeen;696;696;653;654;Valkealan kirkkopitäjän kylät;Walkeala kyrkiogeld;Valkeala;osa;Haikola, Hefwosoja, Ingerola, Käpälä, Kinansarj, Lipiälä, Pitziälä, Parola, Pärjälä, Puhtonsarj, Sårsala, Tuohikota.
+9991;1746;Lappeen;697;699;655;660;Luumäki;Lumäki Sochn;Luumäki;;
+9991;1746;Lappeen;699;703;659;668;Säkkijärvi;Säckjärfwi Sochn;Säkkijärvi;;
+9991;1746;Lappeen;702;702;665;666;Lapveden kirkkopitäjän kylät;Lapwesi k.gield;Lappee;osa;Kälfwiälä, Månåla, Suoantia (Säkkijärven jälkeen).
+9991;1746;Lappeen;702;703;665;668;Virolahden kirkkopitäjän kylät;Wederlax k.gield;Virolahti;osa;Murikala, Yliurpala.
+10075;1753;Kymin;125;130;244;255;Virolahti;Wederlax Sochn;Virolahti;;
+10075;1753;Kymin;130;140;254;275;Vehkalahti;Weckelax Sochn;Vehkalahti;;
+10075;1753;Kymin;140;146;274;287;Valkeala;Walkeala Sochn;Valkeala;;
+10075;1753;Kymin;147;151;288;297;Kymi;Kymmene Sochn;Kymi;;
+10075;1753;Kymin;152;155;298;305;Pyhtää;Pyttis Sochn;Pyhtää;;
+10075;1753;Jääsken;259;267;552;580;Jääski;Jäskis sokn;Jääski;;Digihakemiston sivunumerot ovat tässä kohdassa epäjärjestyksessä.
+10075;1753;Jääsken;267;268;579;582;Joutsenon kirkkopitäjä;Joutseno K.gield;Joutseno;osa;Ruokolahden henkikirjan alussa.
+10075;1753;Jääsken;267;280;579;606;Ruokolahti;Ruokolax Sochn;Ruokolahti;;Alussa Joutsenon kirkkopitäjän osa.
+10075;1753;Jääsken;281;289;607;624;Sääminki;Säminge Sochn;Sääminki;;
+10075;1753;Jääsken;289;296;623;638;Kerimäki;Kerimäki Sokn;Kerimäki;;
+10075;1753;Jääsken;296;297;637;640;Rantasalmi;Randasalmi Sochn;Rantasalmi;osa;Joutsenmäki, Parkumäki.
+10075;1753;Jääsken;298;298;641;642;Sulkava;Sulkawa Sochn;Sulkava;osa;
+10075;1753;Jääsken;299;300;643;646;Puumala;Pumala Sochn;Puumala;osa;
+10075;1753;Hamina;301;305;647;656;Hamina;Friedrichshams Stad;Hamina;;
+10075;1753;Lappeenranta;306;308;657;662;Lappeenranta;Willmanstrands Stad;Lappeenranta;;
+10075;1753;Lappeen;410;419;864;883;Taipalsaari;Taipalsari Sochn;Taipalsaari;;
+10075;1753;Lappeen;419;425;882;897;Savitaipale;Safwitaipal Sochn;Savitaipale;;
+10075;1753;Lappeen;425;427;896;901;Mäntyharju;Menduharju Sochn;Mäntyharju;osa;
+10075;1753;Lappeen;428;431;902;909;Joutseno;Joutzeno Sochn;Joutseno;;
+10075;1753;Lappeen;431;439;908;925;Lappee;Lapwesi Sochn;Lappee;;Lopussa Viipurin kirkkopitäjän Hiivaniemi (Hifwanemj).
+10075;1753;Lappeen;439;440;924;927;Valkealan kirkkopitäjän kylät;Walkeala k.gield;Valkeala;osa;
+10075;1753;Lappeen;441;445;928;937;Luumäki;Lumäki Sochn;Luumäki;;
+10075;1753;Lappeen;445;450;936;947;Säkkijärvi;Säckjärwi Sochn;Säkkijärvi;;
+10075;1753;Lappeen;450;450;946;947;Lapveden kirkkopitäjän kylät;Lapwesi Kyrckiogield;Lappee;osa;Säkkijärven jälkeen.
+10075;1753;Lappeen;451;452;948;951;Virolahden kirkkopitäjän kylät;Wederlax kyrckiogield;Virolahti;osa;Murikala, Yliurpala.
+10100;1755;Kymin;2;6;1;5;Virolahti;Wederlax Sokn;Virolahti;;
+10100;1755;Kymin;7;17;6;16;Vehkalahti;Weckelax Sokn;Vehkalahti;;
+10100;1755;Kymin;17;24;16;23;Valkeala;Walkeala Sokn;Valkeala;;
+10100;1755;Kymin;24;28;23;27;Kymi;Kymmene Sochn;Kymi;;
+10100;1755;Kymin;28;31;27;30;Pyhtää;Pyttis Sokn;Pyhtää;;
+10100;1755;Lappeen;32;40;31;39;Taipalsaari;Taipalsari Sochn;Taipalsaari;;
+10100;1755;Lappeen;40;43;39;42;Mäntyharju;Menduharju;Mäntyharju;osa;
+10100;1755;Lappeen;43;49;42;48;Savitaipale;Safwitaipal Sockn;Savitaipale;;
+10100;1755;Lappeen;49;51;48;50;Joutseno;Joutseno Sokn;Joutseno;;
+10100;1755;Lappeen;52;60;51;59;Lappee;Lapwesi Sochn;Lappee;;Lopussa Viipurin kirkkopitäjän osa.
+10100;1755;Lappeen;60;62;59;61;Valkealan kirkkopitäjän kylät;Walkeala Kyrckiogd;Valkeala;osa;
+10100;1755;Lappeen;62;66;61;65;Luumäki;Lumäki Sokn;Luumäki;;
+10100;1755;Lappeen;67;71;66;70;Säkkijärvi;Säckjärfwi Sochn;Säkkijärvi;;
+10100;1755;Lappeen;71;71;70;70;Lapveden kirkkopitäjän kylät;Lapvesi kyrckiogield;Lappee;osa;Kälfwiälä, Månåla, Suoantila (Säkkijärven jälkeen).
+10100;1755;Lappeen;72;73;71;72;Virolahden kirkkopitäjän kylät;Wederlax Kyrckiogield;Virolahti;osa;
+10100;1755;Jääsken;74;81;73;80;Jääski;Jäskis Sochn;Jääski;;
+10100;1755;Jääsken;82;93;81;92;Ruokolahti;Ruokolax Sokn;Ruokolahti;;
+10100;1755;Jääsken;93;102;92;101;Sääminki;Säminge Sokn;Sääminki;;
+10100;1755;Jääsken;103;109;102;108;Kerimäki;Kerimäki Sochn;Kerimäki;;
+10100;1755;Jääsken;110;110;109;109;Rantasalmi;Randasalmi Sochn;Rantasalmi;osa;
+10100;1755;Jääsken;111;111;110;110;Sulkava;Sulkawa Sochn;Sulkava;osa;
+10100;1755;Jääsken;112;113;111;112;Puumala;Pumala Sochn;Puumala;osa;
+10100;1755;Hamina;114;118;113;117;Hamina;Fredrikshamns stad;Hamina;;
+10100;1755;Lappeenranta;119;121;118;120;Lappeenranta;Willmanstrands stad;Lappeenranta;;
