@@ -48,6 +48,7 @@ niteestä ja mitä tulosten merkinnät tarkoittavat.
 | `aineisto/hakemisto.csv` | Kuntahakemisto jäsennettynä suhteiksi (kihlakunta, emäpitäjä, aiempi nimi). |
 | `aineisto/nimet_sv_fi.csv` | Ohjekirjan taulukko kuntien ruotsinkielisistä nimistä ja niiden suomenkielisistä vastineista. |
 | `aineisto/vaestoluettelot.csv` | Ohjekirjan Vanhan Suomen väestöluettelot (s. 269) pitäjittäin. |
+| `aineisto/henkikirjajaksot.csv` | Pitäjien henkikirjojen jaksot niteissä 9953, 9991, 10075 ja 10100 Digihakemiston jaksoluettelon mukaan (ei ohjekirjasta). |
 | `aineisto/korjaukset.csv`, `aineisto/korjausloki.csv` | Tekstintunnistuksen jälkeen tehdyt korjaukset perusteineen. |
 | `aineisto/` muut CSV-tiedostot | Tietokannan apuaineistot: kihlakuntien vastaavuudet, Kansallisarkiston käyttämät selkeät nimet (selkonimet), vanhojen pitäjien vastineet sekä niteiden linkit Astiaan ja Digihakemistoon. |
 | `aineisto/henkikirjat.sqlite` | SQLite-tietokanta, josta hakusivu on rakennettu. Näkymä `v_haku` yhdistää kunnan, vuoden, kihlakunnan ja niteen. |
@@ -82,6 +83,11 @@ python3 ohjelmat/hae.py Valkeala --csv valkeala.csv
 - Ohjekirjan painovirheet on korjattu ja merkitty; alkuperäinen painettu arvo on säilytetty.
   Todennäköiset, Astiasta varmistamattomat korjaukset on merkitty kysymysmerkillä.
 - Niteiden linkit Astiaan ja Digihakemistoon on koottu Digihakemiston niteluetteloista 13.–14.12.2026.
+- Vanhan Suomen niteistä 9953 (1743), 9991 (1746), 10075 (1753) ja 10100 (1755) on koottu pitäjien
+  jaksot Digihakemiston jaksoluetteloista 15.12.2026. Niiden perusteella on lisätty kuntia, joita
+  ohjekirjan kuntahakemisto ei liitä kyseiseen kihlakuntaan (esim. Mäntyharjun, Rantasalmen, Sulkavan ja
+  Puumalan Venäjän puoleiset osat), sekä Haminan ja Lappeenrannan henkikirjat 1746, jotka puuttuvat
+  ohjekirjasta. Lisäykset on merkitty hakutuloksiin.
 - Kihlakuntien, voutikuntien ja läänien nimet esitetään Kansallisarkiston arkisto- ja nidenimien
   mukaisina, ja ohjekirjan oma nimimuoto näkyy rinnalla.
 - Ohjekirjan kuntahakemisto on tehty vuoden 1939 kuntajaon mukaan eikä kerro kaikkia pitäjien osia;
