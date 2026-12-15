@@ -32,6 +32,11 @@ LAANI_LYH = {"Hl": "Uudenmaan ja Hämeen lääni", "Ml": "Kymenkartanon lääni"
 TORNIO = {"Ali- ja Yli-Tornio", "Ala-Tornio", "Ali- ja Yli Tornio", "Tornio Ali- ja Yli-Tornio",
           "Tornio, Ali- ja Yli- Tornio", "Tornio, Ali- ja Yli-Tornio"}
 LAPPI = {"Kemin ja Tornion Lappi", "Tornion Lappi"}
+# Digihakemiston jaksoluettelon perusteella lisätyt tiedot (henkikirjajaksot.csv)
+DH_LAUSE = ("Ohjekirjan kuntahakemistossa pitäjää ei mainita tämän kihlakunnan kohdalla. Tieto on lisätty "
+            "Digihakemiston jaksoluettelon perusteella.")
+DH_NIDE = ("Henkikirjaa ei ole ohjekirjassa. Tieto on lisätty Digihakemiston jaksoluettelon perusteella; niteen sivu on "
+           "Digihakemiston numeroinnin mukainen.")
 
 
 # Pitäjien genetiivit lisätietoon "Kylät voivat olla henkikirjassa X:n otsikon alla".
@@ -105,15 +110,32 @@ def main():
         rivit.append({"l": laani_idx[r["laani"]], "k": r["taulukon_nimi"], "t": r["tyyppi"],
                       "s": s["selkonimi"] if s else r["taulukon_nimi"], "sv": s["ruotsiksi"] if s else ""})
 
-    # --- niteet
+    # --- lisätietotekstit (Digihakemiston jaksot ym.), viitataan indeksillä
+    huomiot, huomio_idx = [], {}
+
+    def huomio_i(t):
+        if t not in huomio_idx:
+            huomio_idx[t] = len(huomiot)
+            huomiot.append(t)
+        return huomio_idx[t]
+
+    # --- niteet: [rivi, vuosi, nro kirjassa, nro tulkittu, varma, sivu, filmi, alaviite, ohjekirjan sivu, pdf-sivu,
+    #     (sivu ohjekirjassa, jos korjattu), (lisätieto-indeksi)]
     nide, nide_idx, sama_nide, ensimmainen = [], {}, {}, {}
     for r in db.execute("SELECT * FROM nide ORDER BY id"):
         tunnus = (r["vuosi"], r["niteen_no_tulkittu"] or "", r["sivu"] or "", r["filmin_no"] or "", r["alaviite"] or "")
         sama_nide[r["id"]] = ensimmainen.setdefault(tunnus, r["id"])
         nide_idx[r["id"]] = len(nide)
-        nide.append([rivi_idx[(r["laani"], r["kihlakunta_tulkittu"])], r["vuosi"], r["niteen_no"] or "",
-                     r["niteen_no_tulkittu"] or "", r["niteen_no_varma"], r["sivu"] or "", r["filmin_no"] or "",
-                     r["alaviite"] or "", r["painettu_sivu"] or 0, r["pdf_sivu"]])
+        rivi = [rivi_idx[(r["laani"], r["kihlakunta_tulkittu"])], r["vuosi"], r["niteen_no"] or "",
+                r["niteen_no_tulkittu"] or "", r["niteen_no_varma"], r["sivu"] or "", r["filmin_no"] or "",
+                r["alaviite"] or "", r["painettu_sivu"] or 0, r["pdf_sivu"]]
+        lisa = ([DH_NIDE] if (r["lahde"] or "").startswith("Digihakemisto") else []) + \
+            ([r["digihakemisto"]] if r["digihakemisto"] else [])
+        if r["sivu_ohjekirjassa"] or lisa:
+            rivi.append(r["sivu_ohjekirjassa"] or "")
+        if lisa:
+            rivi.append(huomio_i("\n".join(lisa)))
+        nide.append(rivi)
     linkit = {}
     for r in db.execute("SELECT * FROM astia_nide ORDER BY niteen_no, nimike"):
         linkit.setdefault(r["niteen_no"], []).append([r["aineistoId"], r["nimike"], r["kytkenta"]])
@@ -191,7 +213,12 @@ def main():
         for r in db.execute("SELECT * FROM kunta_nide WHERE kunta_jarjestys=? ORDER BY vuosi, nide_id",
                             (k["jarjestys"],)):
             avain = (r["vuosi"], r["hakemiston_kihlakunta"], sama_nide.get(r["nide_id"], r["nide_id"]))
-            g = ryhmat.setdefault(avain, {"osa": False, "oma": False, "reitit": [], "nide": r["nide_id"], "muut": []})
+            g = ryhmat.setdefault(avain, {"osa": False, "oma": False, "reitit": [], "nide": r["nide_id"], "muut": [],
+                                          "dh": None, "dj": []})
+            g["dh"] = g["dh"] in (None, True) and r["peruste"] == "Digihakemisto"
+            for x in (r["digihakemisto"] or "").replace("Digihakemisto: ", "").split(", "):
+                if x and x not in g["dj"]:
+                    g["dj"].append(x)
             if r["nide_id"] is not None and r["nide_id"] != g["nide"] and r["nide_id"] not in g["muut"]:
                 g["muut"].append(r["nide_id"])
             osat = r["reitti"].split(" → ")
@@ -204,13 +231,19 @@ def main():
             g["osa"] = g["osa"] or bool(r["osa"])
         rows, aukot = [], {}
         for (vuosi, hk, nid), g in sorted(ryhmat.items(), key=lambda x: (x[0][0], x[0][1])):
-            rt = "" if g["oma"] else otsikkolause(g["reitit"])
+            rt = DH_LAUSE if g["dh"] else "" if g["oma"] else otsikkolause(g["reitit"])
             if nid is None:
                 aukot.setdefault((hk_i(hk), int(g["osa"]), reitti_i(rt)), []).append(vuosi)
             else:
-                # 6. kenttä: kunnan muut taulukkorivit samassa niteessä ja sivulla (niteen näkymää varten)
-                rows.append([vuosi, hk_i(hk), int(g["osa"]), reitti_i(rt), nide_idx[g["nide"]]] +
-                            ([[nide_idx[x] for x in g["muut"]]] if g["muut"] else []))
+                # 6. kenttä: kunnan muut taulukkorivit samassa niteessä ja sivulla (niteen näkymää varten), 0 = ei muita;
+                # 7. kenttä: Digihakemiston jaksot (lisätieto-indeksi)
+                rivi = [vuosi, hk_i(hk), int(g["osa"]), reitti_i(rt), nide_idx[g["nide"]]]
+                muut = [nide_idx[x] for x in g["muut"]]
+                if muut or g["dj"]:
+                    rivi.append(muut or 0)
+                if g["dj"]:
+                    rivi.append(huomio_i("Digihakemisto: " + ", ".join(g["dj"])))
+                rows.append(rivi)
         aukkorivit = []
         for (h, o, rt), vv in aukot.items():
             vv.sort()
@@ -251,6 +284,18 @@ def main():
         kunnat[ki]["v"].append(len(vl))
         vl.append([r["ryhma"], r["vuosi"], r["niteen_no"], r["filmin_no"], r["pitaja_kirjassa"], 1 if r["osa"] else 0,
                    ki, r["huom"] or "", r["painettu_sivu"], r["pdf_sivu"]])
+
+    # --- Digihakemiston jaksot niteittäin (niteen näkymää varten):
+    # [vuosi, nide, rivi, nimi, nimi niteessä, jakso alku, jakso loppu, sivu alku, sivu loppu, osa, huom, kunta-indeksi,
+    #  kaupungin nimi, lisätty (1 = kunnan yhteys, 2 = niterivi)]
+    dj = []
+    if db.execute("SELECT 1 FROM sqlite_master WHERE name='henkikirjajakso'").fetchone():
+        for r in db.execute("SELECT h.*, n.laani AS nlaani FROM henkikirjajakso h LEFT JOIN nide n ON n.id = h.nide_id "
+                            "ORDER BY h.niteen_no, h.vuosi, h.jakso_alku, h.id"):
+            ki = jarj_idx.get(r["kunta_jarjestys"], -1) if r["kunta_jarjestys"] else -1
+            dj.append([r["vuosi"], r["niteen_no"], rivi_idx[(r["nlaani"], r["kihlakunta"])], r["nimi"], r["nimi_niteessa"],
+                       r["jakso_alku"], r["jakso_loppu"], r["sivu_alku"], r["sivu_loppu"], 1 if r["osa"] else 0,
+                       r["huom"] or "", ki, r["kunta_1939"] if ki < 0 else "", r["lisatty"]])
 
     # --- rivikokonaisuudet: kaupungit ja muut rivit, joita haetaan nimellä
     ryhmat, ryhma_idx = [], {}
@@ -299,9 +344,10 @@ def main():
     nyt = datetime.date.today()
     data = {
         "meta": {"luotu": "%d.%d.%d" % (nyt.day, nyt.month, nyt.year), "pdf": PDF_URL,
-                 "niteita": len({n[3] for n in nide if n[3]}), "kuntia": sum(1 for k in kunnat if k["l"] == "hakemisto")},
+                 "niteita": len({n[3] for n in nide if n[3]}), "kuntia": sum(1 for k in kunnat if k["l"] == "hakemisto"),
+                 "dh": reitti_idx.get(DH_LAUSE, -1)},
         "laanit": laanit, "rivit": rivit, "nide": nide, "linkit": linkit, "hk": hk_lista, "reitit": reitit,
-        "kunnat": kunnat, "ryhmat": ryhmat, "haku": haku, "vl": vl,
+        "kunnat": kunnat, "ryhmat": ryhmat, "haku": haku, "vl": vl, "huom": huomiot, "dj": dj,
     }
     js = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     pohja = open(POHJA, encoding="utf-8").read()

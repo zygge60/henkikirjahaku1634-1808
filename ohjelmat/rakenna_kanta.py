@@ -22,6 +22,8 @@ Lähteet:
                                      Digihakemiston läänintilien Asiakirjat-luetteloista)
   aineisto/vaestoluettelot.csv       kirjan s. 269 Vanhan Suomen väestöluettelot: pitäjä kirjassa -> vuoden 1939
                                      kunta; kunnat, joita hakemistossa ei ole, lisätään (lahde 'väestöluettelo')
+  aineisto/henkikirjajaksot.csv      pitäjien henkikirjat niteissä Digihakemiston jaksoluettelon mukaan (niteet
+                                     9953, 9991, 10075 ja 10100); vapaaehtoinen
 
 Taulut:
   nide                  päätaulukoiden rivit; tulkitut arvot (korjaukset huomioitu) omissa sarakkeissaan
@@ -32,6 +34,9 @@ Taulut:
                         kihlakunta on tiedossa mutta luettelossa ei ole sille nidettä sinä vuonna.
   kunta_huomautus       esim. viittaukset pitäjiin, joita hakemistossa ei ole
   vaestoluettelo        Vanhan Suomen väestöluettelot (s. 269) pitäjittäin ja kunnittain
+  henkikirjajakso       Digihakemiston jaksot pitäjittäin (henkikirjajaksot.csv); kunta_jarjestys ja nide_id
+                        kertovat, mihin kuntaan ja ohjekirjan riviin jakso liittyy; lisatty = 1, jos kunnan yhteys
+                        kihlakuntaan lisättiin, 2, jos ohjekirjasta puuttuva niterivi lisättiin
 Näkymä v_haku yhdistää kunta_nide-, kunta- ja nide-taulut.
 
 Kunnan kihlakunnat vuosittain:
@@ -43,9 +48,15 @@ Kunnan kihlakunnat vuosittain:
      (Kaarlela, Outokumpu), saa tiedot aiemman nimen kautta.
   3. Läänin rajaus: Hl = Uudenmaan ja Hämeen, Ml = Kyminkartanon, Kl = Kyminkartanon (1776-1793) tai
      Savon ja Karjalan lääni (1794-); 'Vanha-Suomi 1743-1782' ja '1776-1808 Ml' rajaavat vain mainitut
-     vuodet, '1776-1808 myös Ml' lisää läänin. Ilman rajausta Vanhan Suomen niteitä käytetään vain, jos
-     kihlakunnalla ei ole sinä vuonna muuta taulukkoa (vuosiväli taulukkonimet.csv:stä).
+     vuodet, '1776-1808 myös Ml' lisää läänin. Ml- ja Kl-rajaus koskee vain vuosia 1776-, sillä läänit
+     perustettiin 1776 (Juva: 'Savon alinen khlk Ml 1686-1808'). Ilman rajausta Vanhan Suomen niteitä
+     käytetään vain, jos kihlakunnalla ei ole sinä vuonna muuta taulukkoa (vuosiväli taulukkonimet.csv:stä).
   4. Hakemiston jaksot päättyvät 1808; vuoden 1809 niteet (Kyminkartanon lääni) liitetään niihin.
+  5. Digihakemiston jaksot (henkikirjajaksot.csv): jos kunta on niteen jaksoluettelossa kihlakunnan kohdalla,
+     mutta hakemisto ei liitä sitä tähän kihlakuntaan sinä vuonna, yhteys lisätään (kunta_nide.peruste =
+     'Digihakemisto'). Jos ohjekirjassa ei ole riviä lainkaan (Haminan ja Lappeenrannan henkikirjat 1746),
+     lisätään niterivi (nide.lahde 'Digihakemisto (ei ohjekirjassa)'). Kunnan rivin sarakkeeseen
+     digihakemisto kirjataan jaksot, joissa kunnan tai sen emäpitäjän henkikirja on.
 Kaupunkien omat rivit (Turku, Oulu, Helsinki ...) haetaan suoraan nide-taulusta (hae.py).
 
 Ajo projektin juuresta:
@@ -105,6 +116,8 @@ def vuosivali(a, l):
 
 def laanit_lyhenteesta(lyh, vuosi):
     """Hakemiston lääninlyhenne -> taulukoiden lääni(t) vuonna vuosi."""
+    if lyh in ("Ml", "Kl") and vuosi < 1776:   # läänit perustettiin 1776: aiemmin ei rajausta
+        return set()
     if lyh == "Kl":   # Kuopion lääni: 1776-1793 Kymenkartanon ja Savon lääni, 1794- Savon ja Karjalan lääni
         return {"Kyminkartanon lääni"} if vuosi < 1794 else {"Savon ja Karjalan lääni"}
     return {LAANIT[lyh]}
@@ -138,6 +151,8 @@ def sallitut_laanit(rajat, vuosi):
             laanit = set()
             for x in lyhenteet:
                 laanit |= laanit_lyhenteesta(x, vuosi)
+            if not laanit:
+                continue
             if lisaava:
                 lisa |= laanit
             else:
@@ -224,6 +239,101 @@ class Hakemisto:
 
 # ------------------------------------------------------------------ pääohjelma
 
+def jaksoteksti(osat):
+    """[(nimi, alku, loppu)] -> 'Digihakemisto: Lappee jaksoissa 443–446, Lapveden kirkkopitäjän kylät jaksossa 450'"""
+    return "Digihakemisto: " + ", ".join(
+        "%s jaksossa %d" % (n, a) if a == b else "%s jaksoissa %d–%d" % (n, a, b) for n, a, b in osat)
+
+
+def digihakemiston_jaksot(c, hak, kn_rivit, taulukoksi):
+    """Lukee henkikirjajaksot.csv:n, lisää puuttuvat kunta–nide-yhteydet ja niterivit sekä kirjaa kunnan
+    riveille jaksot. kn_rivit: kunta_nide-rivit listoina [j, vuosi, hk, osa, reitti, raja, nide_id, peruste,
+    digihakemisto]; lista päivitetään paikallaan."""
+    polku = os.path.join(TULOKSET, "henkikirjajaksot.csv")
+    if not os.path.exists(polku):
+        return None
+    jaksot = lue(polku)
+    kunta_nimella = {}
+    for j, k in hak.kunnat.items():
+        kunta_nimella.setdefault(k["kunta"], []).append(j)
+    nide_laani = dict(c.execute("SELECT id, laani FROM nide"))
+    tilasto = {"jaksoja": len(jaksot), "niteet": [], "lisatyt": [], "uudet_niteet": []}
+    for i, r in enumerate(jaksot, 1):
+        vuosi, kihl, nro = int(r["vuosi"]), r["kihlakunta"], r["niteen_no"]
+        if nro not in tilasto["niteet"]:
+            tilasto["niteet"].append(nro)
+        ids = [x[0] for x in c.execute("SELECT id FROM nide WHERE vuosi=? AND niteen_no_tulkittu=? AND "
+                                       "kihlakunta_tulkittu=? ORDER BY id", (vuosi, nro, kihl))]
+        lisatty = 0
+        if not ids:
+            # Ohjekirjassa ei ole riviä (esim. Haminan henkikirja 1746): lisätään niterivi saman niteen
+            # muiden rivien taulukkoon. Niteen sivu on Digihakemiston numeroinnin mukainen.
+            laani = c.execute("SELECT laani FROM nide WHERE vuosi=? AND niteen_no_tulkittu=? ORDER BY id",
+                              (vuosi, nro)).fetchone()
+            if not laani or not c.execute("SELECT 1 FROM taulukkonimi WHERE laani=? AND taulukon_nimi=?",
+                                          (laani[0], kihl)).fetchone():
+                sys.exit("henkikirjajaksot.csv rivi %d: riviä %r ei voi lisätä niteelle %s" % (i + 1, kihl, nro))
+            nid = c.execute("SELECT MAX(id) FROM nide").fetchone()[0] + 1
+            c.execute("INSERT INTO nide VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)", (
+                nid, laani[0], kihl, kihl, vuosi, nro, nro, 1, r["sivu_alku"], "", "",
+                "Digihakemisto (ei ohjekirjassa)", "", "", "", "", None, None, None, "", ""))
+            nide_laani[nid] = laani[0]
+            ids = [nid]
+            lisatty = 2
+            tilasto["uudet_niteet"].append("%s %d (%s)" % (kihl, vuosi, nro))
+        j, nide_id = None, ids[0]
+        kaupunki = r["kunta_1939"] == kihl
+        if r["kunta_1939"] and not kaupunki:
+            ehdokkaat = kunta_nimella.get(r["kunta_1939"], [])
+            if len(ehdokkaat) != 1:
+                sys.exit("henkikirjajaksot.csv rivi %d: kuntaa %r ei löydy yksiselitteisesti" % (i + 1, r["kunta_1939"]))
+            j = ehdokkaat[0]
+            omat = [x for x in kn_rivit if x[0] == j and x[1] == vuosi]
+            loytyi = [x[6] for x in omat if x[6] in ids]
+            if loytyi:
+                nide_id = loytyi[0]
+            else:
+                hk = kihl + " khlk"
+                if hk not in taulukoksi:
+                    sys.exit("henkikirjajaksot.csv rivi %d: kihlakunnalle %r ei ole hakemiston nimeä" % (i + 1, kihl))
+                # sama taulukko kuin kunnan muilla riveillä sinä vuonna, muuten Vanha Suomi
+                laanit = {nide_laani.get(x[6]) for x in omat if x[6]}
+                nide_id = next((x for x in ids if nide_laani[x] in laanit), None) or \
+                    next((x for x in ids if nide_laani[x] == VS), ids[0])
+                kn_rivit[:] = [x for x in kn_rivit if not (x[0] == j and x[1] == vuosi and x[2] == hk and x[6] is None)]
+                kn_rivit.append([j, vuosi, hk, "osa" if r["osa"] else "", hak.kunnat[j]["kunta"], "", nide_id,
+                                 "Digihakemisto", ""])
+                lisatty = 1
+                tilasto["lisatyt"].append("%s %d (%s)" % (r["kunta_1939"], vuosi, r["kihlakunta"]))
+        c.execute("INSERT INTO henkikirjajakso VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)", (
+            i, nro, vuosi, kihl, int(r["jakso_alku"]), int(r["jakso_loppu"]), r["sivu_alku"], r["sivu_loppu"],
+            r["nimi"], r["nimi_niteessa"], r["kunta_1939"], r["osa"], r["huom"], j, nide_id, lisatty))
+
+    # Jaksot kunnan riveille: kunnan omat ja reitin (emäpitäjien) pitäjät saman niteen samassa kihlakunnassa
+    per = {}
+    for r in c.execute("SELECT * FROM henkikirjajakso ORDER BY jakso_alku, id").fetchall():
+        per.setdefault((r[2], r[1], r[3]), []).append(r)   # (vuosi, nide, kihlakunta)
+    tiedot = {r[0]: (r[1], r[2], r[3]) for r in c.execute("SELECT id, vuosi, niteen_no_tulkittu, kihlakunta_tulkittu "
+                                                           "FROM nide")}
+    for x in kn_rivit:
+        if x[6] is None:
+            continue
+        osat = per.get(tiedot[x[6]], [])
+        if not osat:
+            continue
+        nimet = {re.sub(r" \(.*\)$", "", n) for n in x[4].split(" → ")}
+        osumat = [(r[8], r[4], r[5]) for r in osat if r[10] in nimet]
+        if osumat:
+            x[8] = jaksoteksti(osumat)
+    # Kaupungit: jaksot niterivin sarakkeeseen digihakemisto
+    for (vuosi, nro, kihl), osat in per.items():
+        kaup = [(r[8], r[4], r[5]) for r in osat if r[10] == kihl]
+        if kaup:
+            c.execute("UPDATE nide SET digihakemisto=? WHERE vuosi=? AND niteen_no_tulkittu=? AND kihlakunta_tulkittu=?",
+                      (jaksoteksti(kaup), vuosi, nro, kihl))
+    return tilasto
+
+
 def main():
     tarvittavat = ["aineisto/nide.csv", "aineisto/hakemisto_teksti.csv", "aineisto/hakemisto.csv",
                    "aineisto/kihlakunta_vastaavuus.csv", "aineisto/taulukkonimet.csv"]
@@ -272,7 +382,7 @@ def main():
     CREATE TABLE nide (id INTEGER PRIMARY KEY, laani TEXT, kihlakunta TEXT, kihlakunta_tulkittu TEXT,
         vuosi INTEGER, niteen_no TEXT, niteen_no_tulkittu TEXT, niteen_no_varma INTEGER, sivu TEXT,
         filmin_no TEXT, filmisarja TEXT, lahde TEXT, korjaus TEXT, alaviite TEXT, huom TEXT, tarkistettu TEXT,
-        painettu_sivu INTEGER, pdf_sivu INTEGER, rivi INTEGER);
+        painettu_sivu INTEGER, pdf_sivu INTEGER, rivi INTEGER, sivu_ohjekirjassa TEXT, digihakemisto TEXT);
     CREATE TABLE kunta (jarjestys INTEGER PRIMARY KEY, kunta TEXT, emapitaja_teksti TEXT, kihlakunta_teksti TEXT,
         painettu_sivu INTEGER, pdf_sivu INTEGER, huom TEXT, lahde TEXT);
     CREATE TABLE hakemisto (jarjestys INTEGER, kunta TEXT, suhde TEXT, kohde TEXT, alkuvuosi INTEGER,
@@ -284,7 +394,10 @@ def main():
     CREATE TABLE astia_nide (niteen_no TEXT, aineistoId TEXT, digihakemisto_url TEXT, astia_url TEXT, arkisto TEXT,
         nimike TEXT, kytkenta TEXT, lahde TEXT);
     CREATE TABLE kunta_nide (kunta_jarjestys INTEGER, vuosi INTEGER, hakemiston_kihlakunta TEXT, osa TEXT,
-        reitti TEXT, laanirajaus TEXT, nide_id INTEGER);
+        reitti TEXT, laanirajaus TEXT, nide_id INTEGER, peruste TEXT, digihakemisto TEXT);
+    CREATE TABLE henkikirjajakso (id INTEGER PRIMARY KEY, niteen_no TEXT, vuosi INTEGER, kihlakunta TEXT,
+        jakso_alku INTEGER, jakso_loppu INTEGER, sivu_alku TEXT, sivu_loppu TEXT, nimi TEXT, nimi_niteessa TEXT,
+        kunta_1939 TEXT, osa TEXT, huom TEXT, kunta_jarjestys INTEGER, nide_id INTEGER, lisatty INTEGER);
     CREATE TABLE kunta_huomautus (kunta_jarjestys INTEGER, teksti TEXT);
     CREATE TABLE nimi_sv_fi (ruotsiksi TEXT, suomeksi TEXT, hakemiston_kunta TEXT, painettu_sivu INTEGER,
         pdf_sivu INTEGER, huom TEXT);
@@ -298,13 +411,14 @@ def main():
     for i, r in enumerate(nide, 1):
         kihl, _ = korjattu(r["korjaus"], "kihlakunta")
         nro, varma = korjattu(r["korjaus"], "niteen_no")
-        c.execute("INSERT INTO nide VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)", (
+        sivu, _ = korjattu(r["korjaus"], "sivu")   # ohjekirjan sivunumeron painovirhe (korjausloki.csv)
+        c.execute("INSERT INTO nide VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)", (
             i, r["laani"], r["kihlakunta"], kihl or r["kihlakunta"], int(r["vuosi"]), r["niteen_no"],
-            nro or r["niteen_no"], 1 if (varma is None or varma) else 0, r["sivu"], r["filmin_no"],
+            nro or r["niteen_no"], 1 if (varma is None or varma) else 0, sivu or r["sivu"], r["filmin_no"],
             filmisarja(r["filmin_no"]),
             "Kansallisarkisto, läänintilit" if r["niteen_no"] else "vain filmi (ei niteen numeroa)",
             r["korjaus"], r["alaviite"], r["huom"], r["tarkistettu"], int(r["painettu_sivu"] or 0),
-            int(r["pdf_sivu"]), int(r["rivi"])))
+            int(r["pdf_sivu"]), int(r["rivi"]), r["sivu"] if sivu else "", ""))
     for k in kunnat:
         c.execute("INSERT INTO kunta VALUES (?,?,?,?,?,?,?,?)", (k["jarjestys"], k["kunta"], k["emapitaja"],
                   k["kihlakunta"], int(k["painettu_sivu"]) if k["painettu_sivu"] else None,
@@ -394,8 +508,9 @@ def main():
         avain = (r[0], r[1], r[6], r[4])
         if avain not in nahty:
             nahty.add(avain)
-            uniikit.append(r)
-    c.executemany("INSERT INTO kunta_nide VALUES (?,?,?,?,?,?,?)", uniikit)
+            uniikit.append(list(r) + ["", ""])   # peruste, digihakemisto
+    hj_tilasto = digihakemiston_jaksot(c, hak, uniikit, taulukoksi)
+    c.executemany("INSERT INTO kunta_nide VALUES (?,?,?,?,?,?,?,?,?)", uniikit)
     for j, tekstit in hak.huomautukset.items():
         for t in sorted(tekstit):
             c.execute("INSERT INTO kunta_huomautus VALUES (?,?)", (j, t))
@@ -407,10 +522,13 @@ def main():
       SELECT k.kunta, kn.vuosi, kn.hakemiston_kihlakunta, kn.osa, kn.reitti, kn.laanirajaus,
              n.laani, n.kihlakunta_tulkittu AS taulukon_rivi, n.niteen_no, n.niteen_no_tulkittu, n.niteen_no_varma,
              n.sivu, n.filmin_no, n.lahde, n.korjaus, n.alaviite, n.huom, n.painettu_sivu, n.pdf_sivu,
+             n.sivu_ohjekirjassa, kn.peruste, kn.digihakemisto,
              (SELECT group_concat(a.digihakemisto_url, ' ') FROM astia_nide a
                WHERE a.niteen_no = n.niteen_no_tulkittu) AS digihakemisto_url,
              (SELECT group_concat(a.astia_url, ' ') FROM astia_nide a
-               WHERE a.niteen_no = n.niteen_no_tulkittu) AS astia_url
+               WHERE a.niteen_no = n.niteen_no_tulkittu) AS astia_url,
+             (SELECT group_concat(a.nimike, '; ') FROM astia_nide a
+               WHERE a.niteen_no = n.niteen_no_tulkittu) AS niteen_nimi
       FROM kunta_nide kn JOIN kunta k ON k.jarjestys = kn.kunta_jarjestys LEFT JOIN nide n ON n.id = kn.nide_id;
     CREATE INDEX i_astia ON astia_nide(niteen_no);
     """)
@@ -462,6 +580,12 @@ def main():
                       "niteen_no_tulkittu NOT IN (SELECT niteen_no FROM astia_nide)").fetchone()[0]
     kaikki = c.execute("SELECT COUNT(DISTINCT niteen_no_tulkittu) FROM nide WHERE niteen_no_tulkittu != ''").fetchone()[0]
     print("  niteitä, joille on Digihakemiston linkki: %d / %d" % (kaikki - ilman, kaikki))
+    if hj_tilasto:
+        print("  Digihakemiston henkikirjajaksoja %d (niteet %s); lisätyt yhteydet %d: %s" % (
+            hj_tilasto["jaksoja"], ", ".join(hj_tilasto["niteet"]), len(hj_tilasto["lisatyt"]),
+            ", ".join(hj_tilasto["lisatyt"]) or "–"))
+        if hj_tilasto["uudet_niteet"]:
+            print("  niterivit, joita ohjekirjassa ei ole: %s" % ", ".join(hj_tilasto["uudet_niteet"]))
     db.close()
 
 

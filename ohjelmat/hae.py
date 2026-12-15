@@ -30,7 +30,10 @@ LAANILYH = {
 
 CSV_SARAKKEET = ["haku", "kunta", "vuosi", "hakemiston_kihlakunta", "osa", "reitti", "laani", "taulukon_rivi",
                  "niteen_no_ohjekirjassa", "niteen_no", "niteen_no_varma", "niteen_sivu", "filmin_no", "lahde", "korjaus",
-                 "alaviite", "huom", "ohjekirjan_sivu", "pdf_sivu", "digihakemisto_url", "astia_url"]
+                 "alaviite", "huom", "ohjekirjan_sivu", "pdf_sivu", "digihakemisto_url", "astia_url",
+                 "sivu_ohjekirjassa", "peruste", "digihakemiston_jaksot", "niteen_nimi"]
+DH_HUOM = "ei ohjekirjan kuntahakemistossa tämän kihlakunnan kohdalla; lisätty Digihakemiston jaksoluettelon perusteella"
+DH_NIDE = "ei ohjekirjassa; lisätty Digihakemiston jaksoluettelon perusteella, niteen sivu Digihakemiston numeroinnin mukaan"
 
 
 def avaa():
@@ -142,9 +145,11 @@ def hae_kunta(db, kunta, vuodet, kaikki, csv_rivit, haku):
         print("  HUOM: %s" % h["teksti"])
     print()
     kysely = db.execute("""
-        SELECT kn.vuosi, kn.hakemiston_kihlakunta, kn.osa, kn.reitti, kn.laanirajaus, n.*,
+        SELECT kn.vuosi, kn.hakemiston_kihlakunta, kn.osa, kn.reitti, kn.laanirajaus, kn.peruste,
+               kn.digihakemisto AS kn_digihakemisto, n.*,
                (SELECT group_concat(a.digihakemisto_url, ' ') FROM astia_nide a WHERE a.niteen_no = n.niteen_no_tulkittu) AS digihakemisto_url,
-               (SELECT group_concat(a.astia_url, ' ') FROM astia_nide a WHERE a.niteen_no = n.niteen_no_tulkittu) AS astia_url
+               (SELECT group_concat(a.astia_url, ' ') FROM astia_nide a WHERE a.niteen_no = n.niteen_no_tulkittu) AS astia_url,
+               (SELECT group_concat(a.nimike, '; ') FROM astia_nide a WHERE a.niteen_no = n.niteen_no_tulkittu) AS niteen_nimi
         FROM kunta_nide kn LEFT JOIN nide n ON n.id = kn.nide_id
         WHERE kn.kunta_jarjestys = ? AND kn.vuosi BETWEEN ? AND ?
         ORDER BY kn.vuosi, kn.hakemiston_kihlakunta, n.laani, n.rivi""", (kunta["jarjestys"], a, l)).fetchall()
@@ -155,7 +160,12 @@ def hae_kunta(db, kunta, vuodet, kaikki, csv_rivit, haku):
         reitti_huom = " → ".join(reitti[1:]) if len(reitti) > 1 else ""
         avain = (r["vuosi"], r["hakemiston_kihlakunta"], r["id"])
         if avain not in ryhmat:
-            ryhmat[avain] = [r, [], set()]
+            ryhmat[avain] = [r, [], set(), []]
+        if r["peruste"] == "Digihakemisto":
+            ryhmat[avain][2].add("dh")
+        for x in (r["kn_digihakemisto"] or "").replace("Digihakemisto: ", "").split(", "):
+            if x and x not in ryhmat[avain][3]:
+                ryhmat[avain][3].append(x)
         if reitti_huom and reitti_huom not in ryhmat[avain][1]:
             ryhmat[avain][1].append(reitti_huom)
         if not reitti_huom:
@@ -163,7 +173,7 @@ def hae_kunta(db, kunta, vuodet, kaikki, csv_rivit, haku):
         if r["osa"]:
             ryhmat[avain][2].add("osa")
     rivit, puuttuvat, laanit = [], {}, set()
-    for (vuosi, hk, nid), (r, reitit, liput) in ryhmat.items():
+    for (vuosi, hk, nid), (r, reitit, liput, jaksot) in ryhmat.items():
         reitti_huom = "ks. " + ", ".join(reitit) if reitit and "oma" not in liput else ""
         if nid is None:
             puuttuvat.setdefault((hk, reitti_huom), []).append(vuosi)
@@ -175,7 +185,13 @@ def hae_kunta(db, kunta, vuodet, kaikki, csv_rivit, haku):
         if "osa" in liput:
             huom.append("osa")
         huom.append(reitti_huom)
+        if "dh" in liput:
+            huom.append(DH_HUOM)
+        if jaksot:
+            huom.append("Digihakemisto: " + ", ".join(jaksot))
         huom.append(nide_huom)
+        if r["sivu_ohjekirjassa"]:
+            huom.append("ohjekirjassa sivu %s (painovirhe)" % r["sivu_ohjekirjassa"])
         if "kihlakunta " in (r["korjaus"] or ""):
             huom.append("rivin nimi ohjekirjassa '%s'" % r["kihlakunta"])
         if r["alaviite"]:
@@ -187,7 +203,7 @@ def hae_kunta(db, kunta, vuodet, kaikki, csv_rivit, haku):
         rivit.append({"vuosi": vuosi, "kihlakunta": hk,
                       "laani": LAANILYH.get(r["laani"], r["laani"]), "nide": nide, "niteen_sivu": r["sivu"] or "",
                       "filmi": r["filmin_no"] or "", "luett": str(r["painettu_sivu"] or ""),
-                      "pdf": str(r["pdf_sivu"]), "huom": huom})
+                      "pdf": str(r["pdf_sivu"] or ""), "huom": huom})
         csv_rivit.append({"haku": haku, "kunta": kunta["kunta"], "vuosi": vuosi,
                           "hakemiston_kihlakunta": hk, "osa": "osa" if "osa" in liput else "",
                           "reitti": "; ".join(reitit) if reitit and "oma" not in liput else "",
@@ -197,11 +213,15 @@ def hae_kunta(db, kunta, vuodet, kaikki, csv_rivit, haku):
                           "filmin_no": r["filmin_no"], "lahde": r["lahde"], "korjaus": r["korjaus"],
                           "alaviite": r["alaviite"], "huom": r["huom"], "ohjekirjan_sivu": r["painettu_sivu"],
                           "pdf_sivu": r["pdf_sivu"], "digihakemisto_url": r["digihakemisto_url"] or "",
-                          "astia_url": r["astia_url"] or ""})
+                          "astia_url": r["astia_url"] or "", "niteen_nimi": r["niteen_nimi"] or "", "sivu_ohjekirjassa": r["sivu_ohjekirjassa"],
+                          "peruste": "Digihakemisto" if "dh" in liput else "ohjekirja",
+                          "digihakemiston_jaksot": ", ".join(jaksot)})
     vl = db.execute("""SELECT v.*, (SELECT group_concat(a.digihakemisto_url, ' ') FROM astia_nide a
                                WHERE a.niteen_no = v.niteen_no) AS digihakemisto_url,
                               (SELECT group_concat(a.astia_url, ' ') FROM astia_nide a
-                               WHERE a.niteen_no = v.niteen_no) AS astia_url
+                               WHERE a.niteen_no = v.niteen_no) AS astia_url,
+                              (SELECT group_concat(a.nimike, '; ') FROM astia_nide a
+                               WHERE a.niteen_no = v.niteen_no) AS niteen_nimi
                        FROM vaestoluettelo v WHERE v.kunta_jarjestys=? AND v.vuosi BETWEEN ? AND ?
                        ORDER BY v.vuosi, v.ryhma""", (kunta["jarjestys"], a, l)).fetchall()
     if rivit:
@@ -223,7 +243,7 @@ def hae_kunta(db, kunta, vuodet, kaikki, csv_rivit, haku):
                               "niteen_sivu": "", "filmin_no": r["filmin_no"], "lahde": "Kansallisarkisto, Vanhan Suomen tilejä",
                               "korjaus": "", "alaviite": "", "huom": r["huom"], "ohjekirjan_sivu": r["painettu_sivu"],
                               "pdf_sivu": r["pdf_sivu"], "digihakemisto_url": r["digihakemisto_url"] or "",
-                              "astia_url": r["astia_url"] or ""})
+                              "astia_url": r["astia_url"] or "", "niteen_nimi": r["niteen_nimi"] or ""})
     if puuttuvat:
         print("\nKihlakunta tiedossa, mutta ohjekirjassa ei nidettä:")
         for (hk, reitti), vv in sorted(puuttuvat.items(), key=lambda x: min(x[1])):
@@ -236,7 +256,8 @@ def hae_rivit(db, nimi, vuodet, kaikki, csv_rivit, otsikko, ehto, arvo):
     a, l = vuodet
     kysely = db.execute("""
         SELECT n.*, (SELECT group_concat(a.digihakemisto_url, ' ') FROM astia_nide a WHERE a.niteen_no = n.niteen_no_tulkittu) AS digihakemisto_url,
-               (SELECT group_concat(a.astia_url, ' ') FROM astia_nide a WHERE a.niteen_no = n.niteen_no_tulkittu) AS astia_url FROM nide n
+               (SELECT group_concat(a.astia_url, ' ') FROM astia_nide a WHERE a.niteen_no = n.niteen_no_tulkittu) AS astia_url,
+               (SELECT group_concat(a.nimike, '; ') FROM astia_nide a WHERE a.niteen_no = n.niteen_no_tulkittu) AS niteen_nimi FROM nide n
         WHERE %s AND n.vuosi BETWEEN ? AND ? ORDER BY n.vuosi, n.laani, n.rivi""" % ehto, (arvo, a, l)).fetchall()
     if not kysely:
         return set()
@@ -249,6 +270,13 @@ def hae_rivit(db, nimi, vuodet, kaikki, csv_rivit, otsikko, ehto, arvo):
         muista_nide(r, r["vuosi"], r["kihlakunta_tulkittu"])
         laanit.add(r["laani"])
         huom = [nide_huom]
+        dh = (r["lahde"] or "").startswith("Digihakemisto")
+        if dh:
+            huom.append(DH_NIDE)
+        if r["digihakemisto"]:
+            huom.append(r["digihakemisto"])
+        if r["sivu_ohjekirjassa"]:
+            huom.append("ohjekirjassa sivu %s (painovirhe)" % r["sivu_ohjekirjassa"])
         if r["alaviite"]:
             huom.append("alaviite: " + r["alaviite"])
         if kaikki and r["huom"]:
@@ -256,7 +284,7 @@ def hae_rivit(db, nimi, vuodet, kaikki, csv_rivit, otsikko, ehto, arvo):
         rivit.append({"vuosi": r["vuosi"], "kihlakunta": r["kihlakunta_tulkittu"],
                       "laani": LAANILYH.get(r["laani"], r["laani"]), "nide": nide, "niteen_sivu": r["sivu"] or "",
                       "filmi": r["filmin_no"] or "", "luett": str(r["painettu_sivu"] or ""),
-                      "pdf": str(r["pdf_sivu"]), "huom": huom})
+                      "pdf": str(r["pdf_sivu"] or ""), "huom": huom})
         csv_rivit.append({"haku": nimi, "kunta": "", "vuosi": r["vuosi"], "hakemiston_kihlakunta": "", "osa": "",
                           "reitti": "ohjekirjan rivi", "laani": r["laani"], "taulukon_rivi": r["kihlakunta_tulkittu"],
                           "niteen_no_ohjekirjassa": r["niteen_no"], "niteen_no": r["niteen_no_tulkittu"],
@@ -264,7 +292,9 @@ def hae_rivit(db, nimi, vuodet, kaikki, csv_rivit, otsikko, ehto, arvo):
                           "filmin_no": r["filmin_no"], "lahde": r["lahde"], "korjaus": r["korjaus"],
                           "alaviite": r["alaviite"], "huom": r["huom"], "ohjekirjan_sivu": r["painettu_sivu"],
                           "pdf_sivu": r["pdf_sivu"], "digihakemisto_url": r["digihakemisto_url"] or "",
-                          "astia_url": r["astia_url"] or ""})
+                          "astia_url": r["astia_url"] or "", "niteen_nimi": r["niteen_nimi"] or "", "sivu_ohjekirjassa": r["sivu_ohjekirjassa"],
+                          "peruste": "Digihakemisto" if dh else "ohjekirja",
+                          "digihakemiston_jaksot": (r["digihakemisto"] or "").replace("Digihakemisto: ", "")})
     kirjoita_rivit(rivit, kaikki)
     return laanit
 
