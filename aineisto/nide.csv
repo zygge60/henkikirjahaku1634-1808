@@ -1628,7 +1628,7 @@ Turun ja Porin lääni;Vehmaan;1779;7706;1;LT 410;;;;;55;51;1
 Turun ja Porin lääni;Vehmaan;1780;7711;2;ES 2545;;;;;55;51;1
 Turun ja Porin lääni;Maskun;1778;7701;171;LT 408;;;;kaksi lukua;55;51;2
 Turun ja Porin lääni;Maskun;1779;7706;178;LT 410;;;;;55;51;2
-Turun ja Porin lääni;Maskun;1780;7710;174;ES 2545;;;;;55;51;2
+Turun ja Porin lääni;Maskun;1780;7710;174;ES 2545;niteen_no 7711;;;;55;51;2
 Turun ja Porin lääni;Mynämäen;1778;7701;94;LT 408;;;;;55;51;3
 Turun ja Porin lääni;Mynämäen;1779;7706;97;LT 410;;;;;55;51;3
 Turun ja Porin lääni;Mynämäen;1780;7711;95;ES 2545;;;;;55;51;3
@@ -1706,7 +1706,7 @@ Turun ja Porin lääni;Uusikaupunki;1782;7721;927;LT 415;;;;;56;52;13
 Turun ja Porin lääni;Uusikaupunki;1783;7726;930;LT 416;;;;;56;52;13
 Turun ja Porin lääni;Naantali;1781;7716;951;LT 413;;;;;56;52;14
 Turun ja Porin lääni;Naantali;1782;7721;939;LT 415;;;;;56;52;14
-Turun ja Porin lääni;Naantali;1783;7727;944;LT 416;;;;;56;52;14
+Turun ja Porin lääni;Naantali;1783;7727;944;LT 416;niteen_no 7726;;;;56;52;14
 Turun ja Porin lääni;Vehmaan;1784;7732;2;LT 417;;;;;57;53;1
 Turun ja Porin lääni;Vehmaan;1785;7736;2;ES 2547;;;;;57;53;1
 Turun ja Porin lääni;Vehmaan;1786;7741;2;LT 418;;;;;57;53;1
@@ -2547,7 +2547,7 @@ Uudenmaan ja Hämeen lääni;Tammisaari;1729;8189;658;LT 898;;;;;89;84;10
 Uudenmaan ja Hämeen lääni;Tammisaari;1730;8194;1107;LT 1343;;;;;89;84;10
 Uudenmaan ja Hämeen lääni;Hämeenlinna;1729;8190;32v;LT 899;;;;;89;84;11
 Uudenmaan ja Hämeen lääni;Hämeenlinna;1730;8195;99v;LT 1343;;;;;89;84;11
-Uudenmaan ja Hämeen lääni;Hämeenlinna;1731;8200;1657;LT 1026;;;;;89;84;11
+Uudenmaan ja Hämeen lääni;Hämeenlinna;1731;8200;1657;LT 1026;niteen_no 8201;;;;89;84;11
 Uudenmaan ja Hämeen lääni;Porvoon;1732;8207;142;LT 340;;;;;90;85;1
 Uudenmaan ja Hämeen lääni;Porvoon;1733;8212a;246;LT 343;;;;;90;85;1
 Uudenmaan ja Hämeen lääni;Porvoon;1734;8214;752;LT 969;;;;;90;85;1
@@ -2561,7 +2561,7 @@ Uudenmaan ja Hämeen lääni;Hollolan ylinen;1733;8212c;1728;LT 344;;;;;90;85;4
 Uudenmaan ja Hämeen lääni;Hollolan ylinen;1734;8214;1998;LT 970;;;;;90;85;4
 Uudenmaan ja Hämeen lääni;Hollolan alinen;1732;8207;1439;LT 341;;;;;90;85;5
 Uudenmaan ja Hämeen lääni;Hollolan alinen;1733;8212c;2288;LT 344;;;;;90;85;5
-Uudenmaan ja Hämeen lääni;Hollolan alinen;1734;8215;2288;LT 970;;;;;90;85;5
+Uudenmaan ja Hämeen lääni;Hollolan alinen;1734;8215;2288;LT 970;niteen_no 8214;;;;90;85;5
 Uudenmaan ja Hämeen lääni;Sääksmäen ylinen;1733;8212d;2683;LT 345;;;;;90;85;6
 Uudenmaan ja Hämeen lääni;Sääksmäen ylinen;1734;8215;2600;LT 717;;;;;90;85;6
 Uudenmaan ja Hämeen lääni;Sääksmäen alinen;1732;8207;1754;LT 342;;;;;90;85;7
@@ -3719,7 +3719,7 @@ Viipurin ja Savonlinnan lääni;Jääsken;1690;8703;1670;LT 929;;;;;129;123;3
 Viipurin ja Savonlinnan lääni;Jääsken;1693;8709c;980;LT 932;;;;;129;123;3
 Viipurin ja Savonlinnan lääni;Äyräpään;1688;9698;645;LT 1096;niteen_no 8698;;;;129;123;4
 Viipurin ja Savonlinnan lääni;Äyräpään;1690;8703;404;LT 931;;;;;129;123;4
-Viipurin ja Savonlinnan lääni;Äyräpään;1693;8709c;1331;LT 933;;;;;129;123;4
+Viipurin ja Savonlinnan lääni;Äyräpään;1693;8709c;1331;LT 933;niteen_no 8709d;;;;129;123;4
 Viipurin ja Savonlinnan lääni;Kyminkartanon;1688;8698;842;LT 1097;;;;;129;123;5
 Viipurin ja Savonlinnan lääni;Kyminkartanon;1690;8703;641;LT 930;;;;;129;123;5
 Viipurin ja Savonlinnan lääni;Kyminkartanon;1693;8709d;1588;LT 933;;;;;129;123;5
@@ -3752,7 +3752,7 @@ Viipurin ja Savonlinnan lääni;Lappeen;1697;8717;778;LT 935;;;;;130;124;2
 Viipurin ja Savonlinnan lääni;Lappeen;1699;8723;945;LT 733;;;;kuva;130;124;2
 Viipurin ja Savonlinnan lääni;Jääsken;1694;8712a;1167;LT 1400;;;;;130;124;3
 Viipurin ja Savonlinnan lääni;Jääsken;1697;8717;1078;LT 935;;;;;130;124;3
-Viipurin ja Savonlinnan lääni;Jääsken;1699;8723;3360;LT 1143;;;;kaksi lukua;130;124;3
+Viipurin ja Savonlinnan lääni;Jääsken;1699;8723;3360;LT 1143;niteen_no 8724;;;kaksi lukua;130;124;3
 Viipurin ja Savonlinnan lääni;Äyräpään;1694;8712a;1340;LT 1400;;;;;130;124;4
 Viipurin ja Savonlinnan lääni;Äyräpään;1697;8717;1261;LT 936;;;;;130;124;4
 Viipurin ja Savonlinnan lääni;Äyräpään;1699;8723;1439;LT 734;;;;;130;124;4
@@ -4423,7 +4423,7 @@ Savon ja Karjalan lääni;Kuopio;1800;9033;1836;LT 88;;;;;173;163;3
 Savon ja Karjalan lääni;Kuopio;1803;9057;3574;LT 1495;;;;;173;163;3
 Savon ja Karjalan lääni;Savon ylinen;1804;9066;14;LT 1103;;;;;174;164;1
 Savon ja Karjalan lääni;Savon ylinen;1805;9073;612;ES 2661-2662;;;;;174;164;1
-Savon ja Karjalan lääni;Savon ylinen;1808;9082;421;ES 2667;;;;kaksi lukua;174;164;1
+Savon ja Karjalan lääni;Savon ylinen;1808;9082;421;ES 2667;niteen_no 9092;;;kaksi lukua;174;164;1
 Savon ja Karjalan lääni;Savon alinen;1804;9066;264;LT 1103;;;;;174;164;2
 Savon ja Karjalan lääni;Savon alinen;1805;9073;974;ES 2662;;;;;174;164;2
 Savon ja Karjalan lääni;Savon alinen;1808;9092;767;ES 2667;;;;kaksi lukua;174;164;2
@@ -5062,28 +5062,28 @@ Pohjanmaan lääni;Korsholman pohj. voutik.;1709;9252b;1704;LT 141;;;;;200;189;4
 Pohjanmaan lääni;Korsholman etel. voutik.;1707;9246b;1979;LT 1281-1282;;;;;200;189;5
 Pohjanmaan lääni;Korsholman etel. voutik.;1708;9249b;1796;LT 977-978;;;;;200;189;5
 Pohjanmaan lääni;Korsholman etel. voutik.;1709;9252c;1993;LT 141;;;;;200;189;5
-Pohjanmaan lääni;Vaasa;1707;9246;2579;LT 1282;;;;;200;189;6
+Pohjanmaan lääni;Vaasa;1707;9246;2579;LT 1282;niteen_no 9246b;;;;200;189;6
 Pohjanmaan lääni;Vaasa;1708;9249b;2384;LT 978;;;;;200;189;6
 Pohjanmaan lääni;Vaasa;1709;9252c;2478;LT 142;;;;;200;189;6
-Pohjanmaan lääni;Uusikaarlepyy;1707;9246;2551;LT 1282;;;;;200;189;7
+Pohjanmaan lääni;Uusikaarlepyy;1707;9246;2551;LT 1282;niteen_no 9246b;;;;200;189;7
 Pohjanmaan lääni;Uusikaarlepyy;1708;9249b;2352;LT 978;;;;;200;189;7
 Pohjanmaan lääni;Uusikaarlepyy;1709;9252c;2464;LT 142;;;;;200;189;7
-Pohjanmaan lääni;Kokkola;1707;9246;2496;LT 1282;;;;;200;189;8
+Pohjanmaan lääni;Kokkola;1707;9246;2496;LT 1282;niteen_no 9246b;;;;200;189;8
 Pohjanmaan lääni;Kokkola;1708;9249b;2304;LT 978;;;;;200;189;8
 Pohjanmaan lääni;Kokkola;1709;9252c;2408;LT 141;;;;;200;189;8
-Pohjanmaan lääni;Oulu;1707;9246;2413;LT 1282;;;;;200;189;9
+Pohjanmaan lääni;Oulu;1707;9246;2413;LT 1282;niteen_no 9246b;;;;200;189;9
 Pohjanmaan lääni;Oulu;1708;9249b;2234;LT 978;;;;;200;189;9
 Pohjanmaan lääni;Oulu;1709;9252c;2344;LT 141;;;;;200;189;9
-Pohjanmaan lääni;Pietarsaari;1707;9246;2516;LT 1282;;;;;200;189;10
+Pohjanmaan lääni;Pietarsaari;1707;9246;2516;LT 1282;niteen_no 9246b;;;;200;189;10
 Pohjanmaan lääni;Pietarsaari;1708;9249b;2327;LT 978;;;;;200;189;10
 Pohjanmaan lääni;Pietarsaari;1709;9252c;2442;LT 142;;;;;200;189;10
-Pohjanmaan lääni;Kristiina;1707;9246;2612;LT 1282;;;;;200;189;11
+Pohjanmaan lääni;Kristiina;1707;9246;2612;LT 1282;niteen_no 9246b;;;;200;189;11
 Pohjanmaan lääni;Kristiina;1708;9249b;2417;LT 978;;;;;200;189;11
 Pohjanmaan lääni;Kristiina;1709;9252c;2507;LT 142;;;;;200;189;11
-Pohjanmaan lääni;Raahe;1707;9246;2477;LT 1282;;;;;200;189;12
+Pohjanmaan lääni;Raahe;1707;9246;2477;LT 1282;niteen_no 9246b;;;;200;189;12
 Pohjanmaan lääni;Raahe;1708;9249b;2289;LT 978;;;;;200;189;12
 Pohjanmaan lääni;Raahe;1709;9252c;2389;LT 141;;;;;200;189;12
-Pohjanmaan lääni;Kajaani;1707;9246;2470;LT 1282;;;;;200;189;13
+Pohjanmaan lääni;Kajaani;1707;9246;2470;LT 1282;niteen_no 9246b;;;;200;189;13
 Pohjanmaan lääni;Kajaani;1708;9249b;2280;LT 978;;;;;200;189;13
 Pohjanmaan lääni;Kajaani;1709;9252c;2387;LT 141;;;;;200;189;13
 Pohjanmaan lääni;Kajaanin voutik.;1710;9255a;358;LT 1283;;;;;201;190;1
@@ -5131,7 +5131,7 @@ Pohjanmaan lääni;Oulun pohj. voutik.;1723;9270;36;ES 3060;;;;;202;191;2
 Pohjanmaan lääni;Oulun etel.;1713;9267;644;LT 982;;;;;202;191;3
 Pohjanmaan lääni;Oulun etel.;1723;9270;91;ES 3060;;;;;202;191;3
 Pohjanmaan lääni;Korsholman pohj. voutik.;1713;9267;1070;LT 983;;;;;202;191;4
-Pohjanmaan lääni;Korsholman pohj. voutik.;1723;9274;149;ES 3060;;;;;202;191;4
+Pohjanmaan lääni;Korsholman pohj. voutik.;1723;9274;149;ES 3060;niteen_no 9270;;;;202;191;4
 Pohjanmaan lääni;Korsholman etel. voutik.;1713;9267;1267;LT 983;;;;;202;191;5
 Pohjanmaan lääni;Korsholman etel. voutik.;1723;9270;204;ES 3060;;;;;202;191;5
 Pohjanmaan lääni;Vaasa;1723;9270;277;ES 3060;;;;;202;191;6

@@ -160,9 +160,11 @@ def hae_kunta(db, kunta, vuodet, kaikki, csv_rivit, haku):
         reitti_huom = " → ".join(reitti[1:]) if len(reitti) > 1 else ""
         avain = (r["vuosi"], r["hakemiston_kihlakunta"], r["id"])
         if avain not in ryhmat:
-            ryhmat[avain] = [r, [], set(), []]
+            ryhmat[avain] = [r, [], set(), [], []]
         if r["peruste"] == "Digihakemisto":
             ryhmat[avain][2].add("dh")
+        elif r["peruste"] and r["peruste"] not in ryhmat[avain][4]:   # huomautus tiedostosta vuosivastaavuudet.csv
+            ryhmat[avain][4].append(r["peruste"])
         for x in (r["kn_digihakemisto"] or "").replace("Digihakemisto: ", "").split(", "):
             if x and x not in ryhmat[avain][3]:
                 ryhmat[avain][3].append(x)
@@ -173,7 +175,7 @@ def hae_kunta(db, kunta, vuodet, kaikki, csv_rivit, haku):
         if r["osa"]:
             ryhmat[avain][2].add("osa")
     rivit, puuttuvat, laanit = [], {}, set()
-    for (vuosi, hk, nid), (r, reitit, liput, jaksot) in ryhmat.items():
+    for (vuosi, hk, nid), (r, reitit, liput, jaksot, perusteet) in ryhmat.items():
         reitti_huom = "ks. " + ", ".join(reitit) if reitit and "oma" not in liput else ""
         if nid is None:
             puuttuvat.setdefault((hk, reitti_huom), []).append(vuosi)
@@ -189,6 +191,7 @@ def hae_kunta(db, kunta, vuodet, kaikki, csv_rivit, haku):
             huom.append(DH_HUOM)
         if jaksot:
             huom.append("Digihakemisto: " + ", ".join(jaksot))
+        huom += perusteet
         huom.append(nide_huom)
         if r["sivu_ohjekirjassa"]:
             huom.append("ohjekirjassa sivu %s (painovirhe)" % r["sivu_ohjekirjassa"])
@@ -328,6 +331,19 @@ def main():
                     kunnat += db.execute("SELECT * FROM kunta WHERE kunta=?", (kn,)).fetchall()
                 if not kunnat:
                     nimi = sv["suomeksi"]
+        if not kunnat:   # nimitaulukon suomenkielinen nimi, kun hakemisto käyttää toista nimeä (Lapinjärvi -> Lappträsk)
+            fi = db.execute("SELECT * FROM nimi_sv_fi WHERE pienet(suomeksi)=? AND hakemiston_kunta<>''",
+                            (nimi.casefold(),)).fetchone()
+            if fi:
+                print("%s = %s (ohjekirjan nimitaulukko s. %d)" % (fi["suomeksi"], fi["hakemiston_kunta"], fi["painettu_sivu"]))
+                for kn in [x.strip() for x in fi["hakemiston_kunta"].split("|") if x.strip()]:
+                    kunnat += db.execute("SELECT * FROM kunta WHERE kunta=?", (kn,)).fetchall()
+        if not kunnat and db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='hakusana'").fetchone():
+            # lisähakusana tiedostosta hakusanat.csv: kunnan aiempi nimi tai vanha pitäjä (Pidisjärvi -> Nivala)
+            hs = db.execute("SELECT * FROM hakusana WHERE pienet(hakusana)=?", (nimi.casefold(),)).fetchone()
+            if hs:
+                print("%s = %s (%s)" % (hs["hakusana"], hs["kunta"], hs["selite"]))
+                kunnat += db.execute("SELECT * FROM kunta WHERE kunta=?", (hs["kunta"],)).fetchall()
         for k in kunnat:
             laanit |= hae_kunta(db, k, vuodet, args.kaikki, csv_rivit, nimi)
         kaupunki = db.execute("SELECT DISTINCT taulukon_nimi FROM taulukkonimi WHERE tyyppi IN ('kaupunki','muu') "

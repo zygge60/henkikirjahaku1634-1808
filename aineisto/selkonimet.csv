@@ -76,8 +76,8 @@ taulukon rivi;Hollolan ylinen;Hollolan ylinen kihlakunta;Övre Hollola härad;Ky
 taulukon rivi;Kymin;Kymin kihlakunta;Kymmene härad;Kyminkartanon lääni;1776–1809;;hakemiston kihlakunnan mukaan (Kymin khlk)
 taulukon rivi;Loviisa;Loviisa (kaupunki);Lovisa;Kyminkartanon lääni;1776–1809;;johdettu
 taulukon rivi;Porvoo;Porvoo (kaupunki);Borgå;Kyminkartanon lääni;1776–1809;;johdettu
-taulukon rivi;Savon alinen;Pien-Savon alinen kihlakunta;;Kyminkartanon lääni;1776–1809;;hakemiston kihlakunnan mukaan (Pien-Savon alinen khlk, Pien-Savon khlk, Savon alinen khlk, Suur-Savon khlk)
-taulukon rivi;Savon ylinen;Pien-Savon kihlakunta;;Kyminkartanon lääni;1776–1809;;hakemiston kihlakunnan mukaan (Pien-Savon khlk, Pien-Savon ylinen khlk, Savon ylinen ja keskinen khlk, Savon ylinen khlk, Suur-Savon khlk)
+taulukon rivi;Savon alinen;Savon alinen kihlakunta;Savolax nedre härad;Kyminkartanon lääni;1776–1809;;hakemiston kihlakunnan mukaan (Savon alinen khlk). Korjattu 15.12.2026: aiemmin Pien-Savon alinen kihlakunta, joka on kuntahakemistossa käytössä vain vuosina 1634-1650.
+taulukon rivi;Savon ylinen;Savon ylinen kihlakunta;Savolax övre härad;Kyminkartanon lääni;1776–1809;;hakemiston kihlakunnan mukaan (Savon ylinen khlk). Korjattu 15.12.2026: aiemmin Pien-Savon kihlakunta, joka on kuntahakemistossa käytössä vain vuosina 1634-1650.
 taulukon rivi;Ali- ja Yli-Tornio;Alatornio ja Ylitornio;Nedertorneå och Övertorneå;Oulun lääni;1806–1806;;johdettu
 taulukon rivi;Kajaani;Kajaani (kaupunki);Kajana;Oulun lääni;1776–1808;;johdettu
 taulukon rivi;Kajaanin voutikunta;Kajaanin voutikunta;Kajana fögderi;Oulun lääni;1776–1808;;hakemiston kihlakunnan mukaan (Kajaanin khlk)
@@ -127,8 +127,8 @@ taulukon rivi;Vaasan voutik.;Vaasan voutikunta;Vasa fögderi;Pohjanmaan lääni;
 taulukon rivi;Karjalan alinen;Karjalan alinen kihlakunta;;Savon ja Karjalan lääni;1805–1808;;hakemiston kihlakunnan mukaan (Karjalan alinen khlk)
 taulukon rivi;Karjalan ylinen;Karjalan ylinen kihlakunta;;Savon ja Karjalan lääni;1805–1808;;hakemiston kihlakunnan mukaan (Karjalan ylinen khlk)
 taulukon rivi;Kuopio;Kuopio (kaupunki);Kuopio;Savon ja Karjalan lääni;1794–1808;;johdettu
-taulukon rivi;Savon alinen;Pien-Savon alinen kihlakunta;;Savon ja Karjalan lääni;1794–1808;;hakemiston kihlakunnan mukaan (Pien-Savon alinen khlk, Pien-Savon khlk, Savon alinen khlk, Suur-Savon khlk)
-taulukon rivi;Savon ylinen;Pien-Savon kihlakunta;;Savon ja Karjalan lääni;1794–1808;;hakemiston kihlakunnan mukaan (Pien-Savon khlk, Pien-Savon ylinen khlk, Savon ylinen ja keskinen khlk, Savon ylinen khlk, Suur-Savon khlk)
+taulukon rivi;Savon alinen;Savon alinen kihlakunta;Savolax nedre härad;Savon ja Karjalan lääni;1794–1808;;hakemiston kihlakunnan mukaan (Savon alinen khlk). Korjattu 15.12.2026: aiemmin Pien-Savon alinen kihlakunta, joka on kuntahakemistossa käytössä vain vuosina 1634-1650.
+taulukon rivi;Savon ylinen;Savon ylinen kihlakunta;Savolax övre härad;Savon ja Karjalan lääni;1794–1808;;hakemiston kihlakunnan mukaan (Savon ylinen khlk). Korjattu 15.12.2026: aiemmin Pien-Savon kihlakunta, joka on kuntahakemistossa käytössä vain vuosina 1634-1650.
 taulukon rivi;Hamina;Hamina (kaupunki);Fredrikshamn;Savonlinnan ja Kyminkartanon lääni;1722–1739;;johdettu
 taulukon rivi;Jääsken;Jääsken kihlakunta;Jäskis härad;Savonlinnan ja Kyminkartanon lääni;1722–1743;;hakemiston kihlakunnan mukaan (Jääsken khlk)
 taulukon rivi;Kymin;Kymin kihlakunta;Kymmene härad;Savonlinnan ja Kyminkartanon lääni;1722–1775;;hakemiston kihlakunnan mukaan (Kymin khlk)
@@ -136,9 +136,9 @@ taulukon rivi;Lappeen;Lappeen alinen kihlakunta;Lappvesi nedre härad;Savonlinna
 taulukon rivi;Lappeenranta;Lappeenranta (kaupunki);Villmanstrand;Savonlinnan ja Kyminkartanon lääni;1722–1739;;johdettu
 taulukon rivi;Loviisa;Loviisa (kaupunki);Lovisa;Savonlinnan ja Kyminkartanon lääni;1747–1775;;johdettu
 taulukon rivi;Pohjois-Karjala;Pohjois-Karjalan voutikunta;Karelens norra fögderi;Savonlinnan ja Kyminkartanon lääni;1772–1772;;hakemiston kihlakunnan mukaan (Pohjois-Karjalan khlk)
-taulukon rivi;Savon alinen;Pien-Savon alinen kihlakunta;;Savonlinnan ja Kyminkartanon lääni;1722–1775;;hakemiston kihlakunnan mukaan (Pien-Savon alinen khlk, Pien-Savon khlk, Savon alinen khlk, Suur-Savon khlk)
-taulukon rivi;Savon keskinen;Pien-Savon keskinen kihlakunta;;Savonlinnan ja Kyminkartanon lääni;1722–1775;;hakemiston kihlakunnan mukaan (Pien-Savon keskinen khlk, Pien-Savon khlk, Savon keskinen khlk, Savon ylinen ja keskinen khlk, Suur-Savon khlk)
-taulukon rivi;Savon ylinen;Pien-Savon kihlakunta;;Savonlinnan ja Kyminkartanon lääni;1722–1775;;hakemiston kihlakunnan mukaan (Pien-Savon khlk, Pien-Savon ylinen khlk, Savon ylinen ja keskinen khlk, Savon ylinen khlk, Suur-Savon khlk)
+taulukon rivi;Savon alinen;Savon alinen kihlakunta;Savolax nedre härad;Savonlinnan ja Kyminkartanon lääni;1722–1775;;hakemiston kihlakunnan mukaan (Savon alinen khlk). Korjattu 15.12.2026: aiemmin Pien-Savon alinen kihlakunta, joka on kuntahakemistossa käytössä vain vuosina 1634-1650.
+taulukon rivi;Savon keskinen;Savon keskinen kihlakunta;Savolax medle härad;Savonlinnan ja Kyminkartanon lääni;1722–1775;;hakemiston kihlakunnan mukaan (Savon keskinen khlk). Korjattu 15.12.2026: aiemmin Pien-Savon keskinen kihlakunta, joka on kuntahakemistossa käytössä vain vuosina 1634-1650.
+taulukon rivi;Savon ylinen;Savon ylinen kihlakunta;Savolax övre härad;Savonlinnan ja Kyminkartanon lääni;1722–1775;;hakemiston kihlakunnan mukaan (Savon ylinen khlk). Korjattu 15.12.2026: aiemmin Pien-Savon kihlakunta, joka on kuntahakemistossa käytössä vain vuosina 1634-1650.
 taulukon rivi;Savonlinna;Savonlinna (kaupunki);Nyslott;Savonlinnan ja Kyminkartanon lääni;1726–1743;;johdettu
 taulukon rivi;Ahvenanmaa;Ahvenanmaan kihlakunta;Ålands härad;Turun ja Porin lääni;1635–1806;;hakemiston kihlakunnan mukaan (Ahvenanmaan khlk)
 taulukon rivi;Ala-Satakunnan;Ala-Satakunnan alinen kihlakunta;;Turun ja Porin lääni;1634–1808;;hakemiston kihlakunnan mukaan (Ala-Satakunnan alinen khlk, Ala-Satakunnan khlk, Ala-Satakunnan ylinen khlk)
@@ -208,9 +208,9 @@ taulukon rivi;Kyminkartanon;Kymin kihlakunta (Kyminkartano);Kymmenegårds härad
 taulukon rivi;Lappeen;Lappeen alinen kihlakunta;Lappvesi nedre härad;Viipurin ja Savonlinnan lääni;1635–1712;;hakemiston kihlakunnan mukaan (Lappeen alinen khlk, Lappeen khlk, Lappeen ylinen khlk)
 taulukon rivi;Lappeenranta;Lappeenranta (kaupunki);Villmanstrand;Viipurin ja Savonlinnan lääni;1665–1708;;johdettu
 taulukon rivi;Rannan;Rannan kihlakunta;Stranda härad;Viipurin ja Savonlinnan lääni;1635–1706;;hakemiston kihlakunnan mukaan (Rannan khlk)
-taulukon rivi;Savon alinen;Pien-Savon alinen kihlakunta;;Viipurin ja Savonlinnan lääni;1635–1712;;hakemiston kihlakunnan mukaan (Pien-Savon alinen khlk, Pien-Savon khlk, Savon alinen khlk, Suur-Savon khlk)
-taulukon rivi;Savon keskinen;Pien-Savon keskinen kihlakunta;;Viipurin ja Savonlinnan lääni;1635–1712;;hakemiston kihlakunnan mukaan (Pien-Savon keskinen khlk, Pien-Savon khlk, Savon keskinen khlk, Savon ylinen ja keskinen khlk, Suur-Savon khlk)
-taulukon rivi;Savon ylinen;Pien-Savon kihlakunta;;Viipurin ja Savonlinnan lääni;1635–1712;;hakemiston kihlakunnan mukaan (Pien-Savon khlk, Pien-Savon ylinen khlk, Savon ylinen ja keskinen khlk, Savon ylinen khlk, Suur-Savon khlk)
+taulukon rivi;Savon alinen;Savon alinen kihlakunta;Savolax nedre härad;Viipurin ja Savonlinnan lääni;1635–1712;;hakemiston kihlakunnan mukaan (Savon alinen khlk). Korjattu 15.12.2026: aiemmin Pien-Savon alinen kihlakunta, joka on kuntahakemistossa käytössä vain vuosina 1634-1650.
+taulukon rivi;Savon keskinen;Savon keskinen kihlakunta;Savolax medle härad;Viipurin ja Savonlinnan lääni;1635–1712;;hakemiston kihlakunnan mukaan (Savon keskinen khlk). Korjattu 15.12.2026: aiemmin Pien-Savon keskinen kihlakunta, joka on kuntahakemistossa käytössä vain vuosina 1634-1650.
+taulukon rivi;Savon ylinen;Savon ylinen kihlakunta;Savolax övre härad;Viipurin ja Savonlinnan lääni;1635–1712;;hakemiston kihlakunnan mukaan (Savon ylinen khlk). Korjattu 15.12.2026: aiemmin Pien-Savon kihlakunta, joka on kuntahakemistossa käytössä vain vuosina 1634-1650.
 taulukon rivi;Savonlinna;Savonlinna (kaupunki);Nyslott;Viipurin ja Savonlinnan lääni;1638–1712;;johdettu
 taulukon rivi;Viipuri;Viipuri (kaupunki);Viborg;Viipurin ja Savonlinnan lääni;1638–1708;;johdettu
 taulukon rivi;Äyräpään;Äyräpään kihlakunta;Äyräpää härad;Viipurin ja Savonlinnan lääni;1635–1708;;hakemiston kihlakunnan mukaan (Äyräpään khlk)

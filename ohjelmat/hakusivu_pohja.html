@@ -46,12 +46,16 @@ button.toissijainen { background: transparent; color: var(--linkki); border: 1px
 .merkki { font-family: var(--sans); font-size: .75rem; font-weight: 600; text-transform: uppercase; letter-spacing: .05em;
   background: var(--korostus-vaalea); color: var(--korostus); border-radius: 4px; padding: 2px 7px; }
 .alias { background: #eef3f8; border-left: 3px solid var(--linkki); padding: 8px 12px; margin: 0 0 14px; border-radius: 4px; }
+.rajaus { background: #fff4d6; border-left: 3px solid #c98a00; padding: 8px 12px; margin: 0 0 14px; border-radius: 4px; }
 ul.kuvaus { margin: 10px 0 6px; padding-left: 1.2em; }
 ul.kuvaus li { margin: 2px 0; }
 .kirja { font-size: .88rem; color: var(--harmaa); margin: 6px 0 12px; }
 .kirja q { font-style: italic; }
 .yhteenveto { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin: 12px 0 8px; font-size: .92rem; }
 .taulu { overflow-x: auto; border: 1px solid var(--viiva); border-radius: 6px; }
+/* Leveällä näytöllä taulukko mahtuu ilman sivuttaisvieritystä: clip ei tee vierityskehystä, joten otsikkorivi
+   (th, position: sticky) pysyy ikkunan ylälaidassa. Selain, joka ei tunne arvoa clip, käyttää ylempää sääntöä. */
+@media (min-width: 900px) { .taulu { overflow: clip; } }
 table { border-collapse: collapse; width: 100%; font-size: .92rem; background: #fff; }
 th { text-align: left; font-weight: 600; font-size: .8rem; letter-spacing: .03em; color: var(--harmaa); background: #f6f3ec;
   border-bottom: 1px solid var(--viiva); padding: 7px 10px; position: sticky; top: 0; vertical-align: bottom; }
@@ -63,6 +67,15 @@ td.nide { white-space: nowrap; font-variant-numeric: tabular-nums; font-weight: 
 td.nide small, td small { font-weight: 400; color: var(--harmaa); }
 td.sivu { white-space: nowrap; font-variant-numeric: tabular-nums; }
 .pieni { display: block; font-size: .8rem; color: var(--harmaa); }
+/* Kapea näyttö (puhelin): lääni näkyy kihlakunnan nimen alla eikä omassa sarakkeessaan, jotta niteen sivu ja
+   linkit mahtuvat näkyviin vähemmällä sivuttaisvierityksellä. Leveällä näytöllä nämä säännöt eivät vaikuta. */
+.laani-alla, td.vain-kapea { display: none; }
+@media (max-width: 760px) {
+  th.laani, td.laani, td.vain-levea { display: none; }
+  .laani-alla { display: block; }
+  td.vain-kapea { display: table-cell; }
+  th, td { padding: 6px 6px; }
+}
 tr.aukko td { background: var(--aukko); color: var(--harmaa); font-style: italic; }
 tr.aukko td.vuosi { font-style: normal; font-weight: 500; }
 td.linkit a { white-space: nowrap; }
@@ -227,7 +240,7 @@ body.nayta-filmit .filmi { display: table-cell; }
           henkikirjassa omaa otsikkoa. Etsi kylät mainittujen pitäjien otsikoiden alta.</li>
         <li><b>Digihakemisto: Lappee jaksoissa 443–446</b> – Digihakemiston jaksoluettelon mukaan pitäjän henkikirja on
           niteen jaksoissa (kuvissa) 443–446. Jakso on Digihakemiston <i>Jakso</i>-sarakkeen numero. Jaksot on toistaiseksi
-          merkitty niteisiin 9953 (1743), 9991 (1746), 10075 (1753) ja 10100 (1755).</li>
+          merkitty niteisiin 9953 (1743), 9991 (1746), 10075 (1753), 10100 (1755) ja 9025a (1799).</li>
         <li><b>Ohjekirjan kuntahakemistossa pitäjää ei mainita tämän kihlakunnan kohdalla</b> – rivi on lisätty
           Digihakemiston jaksoluettelon perusteella. Esimerkiksi Mäntyharjun, Rantasalmen, Sulkavan ja Puumalan
           Venäjälle 1743 jääneet osat ovat Vanhan Suomen henkikirjoissa Lapveden tai Jääsken kihlakunnan kohdalla.</li>
@@ -254,6 +267,10 @@ body.nayta-filmit .filmi { display: table-cell; }
           Sulkava, Puumala, Kerimäki 1743 sekä Valkealan ja Virolahden kirkkopitäjien kylät Lapveden kihlakunnassa), ja
           Haminan ja Lappeenrannan henkikirjat 1746, joita ohjekirjassa ei ole. Muita Vanhan Suomen niteitä ei ole
           vielä tarkistettu.</li>
+        <li>Niteen 9025a (1799) henkikirja on osin palanut, eikä sivunumeroita näy. Ohjekirjan ilmoittamia Kuopion
+          kaupungin ja Savon ylisen kihlakunnan sivuja ei siksi voi löytää niteestä. Henkikirja on Digihakemiston jaksoissa
+          20–176: Kuopion kaupunki 21–25, Kuopion pitäjä 26–99, yksi aukeama Rantasalmen pitäjää 100, Iisalmen pitäjä 101–151
+          ja Rautalammin pitäjä 152–176.</li>
         <li>Ohjekirjan s. 145 antaa vuoden 1743 Lappeen ja Jääsken kihlakuntien sivut päinvastoin kuin s. 255. Sivut on
           korjattu s. 255:n ja Digihakemiston jaksojärjestyksen mukaan.</li>
         <li>Tornion seutu ja Lappi eivät ole ohjekirjan kuntahakemistossa; hae nimellä <i>Tornion seutu</i> tai <i>Lappi</i>.</li>
@@ -272,7 +289,8 @@ body.nayta-filmit .filmi { display: table-cell; }
         ohjekirjan painovirheet on korjattu ja merkitty. Niteiden linkit:
         <a href="https://astia.narc.fi/">Astia</a> ja <a href="https://digihakemisto.net/">Digihakemisto</a>.
         Kihlakuntien ja voutikuntien nimet Kansallisarkiston nidenimien mukaan. Pitäjien jaksot niteissä 9953, 9991,
-        10075 ja 10100 Digihakemiston jaksoluetteloista (15.12.2026). Henkikirjojen historia:
+        10075 ja 10100 Digihakemiston jaksoluetteloista (15.12.2026). Niteen 9025a jaksot on tarkistettu niteen kuvista
+        ja Digihakemiston indeksistä (15.12.2026). Henkikirjojen historia:
         Kansallisarkiston aineisto-opas <a href="https://portti.kansallisarkisto.fi/arkistojen-portti/henkikirjat">Henkikirjat</a>.</p>
     </details>
     <div class="tekija">
@@ -408,21 +426,24 @@ const vuosiOsa = (a, b) => (a !== 1634 || b !== 1809 ? "/" + a + "-" + b : "");
 
 document.querySelectorAll("a.pdflinkki").forEach(a => { a.href = D.meta.pdf; a.target = "_blank"; a.rel = "noopener"; });
 $("#alatunniste").textContent = "Aineistossa " + D.kunnat.length + " kuntaa (ohjekirjan kuntahakemistossa " + D.meta.kuntia + ") ja " + D.meta.niteita +
-  " nidettä. Hakusivu luotu " + D.meta.luotu + ".";
+  " nidettä. Versio " + D.meta.versio + ", hakusivu luotu " + D.meta.luotu + ".";
 
 // ---------- haku ja ehdotukset
 function etsi(q) {
   const n = norm(q);
   if (!n) return [];
-  const tasan = [], alku = [], sisalla = [], muu = [];
+  // järjestys: nimi täsmälleen, nimen alku, lisähakusana täsmälleen (Luoto), lisähakusanan alku (Åland),
+  // osuma nimen keskellä
+  const tasan = [], alku = [], muuTasan = [], muu = [], sisalla = [];
   for (const h of HAKU) {
     if (h.n === n) tasan.push(h);
     else if (h.n.startsWith(n)) alku.push(h);
-    else if (h.n.includes(n)) sisalla.push(h);
+    else if (h.muut.includes(n)) muuTasan.push(h);
     else if (h.muut.some(w => w.startsWith(n))) muu.push(h);
+    else if (h.n.includes(n)) sisalla.push(h);
   }
   const jarj = (a, b) => a.nimi.localeCompare(b.nimi, "fi", {numeric: true});
-  return tasan.concat(alku.sort(jarj), sisalla.sort(jarj), muu.sort(jarj)).slice(0, 14);
+  return tasan.concat(alku.sort(jarj), muuTasan.sort(jarj), muu.sort(jarj), sisalla.sort(jarj)).slice(0, 14);
 }
 let ehdotukset = [], valittu = -1;
 function piirraEhdotukset() {
@@ -447,9 +468,24 @@ $("#lomake").addEventListener("submit", e => {
   e.preventDefault();
   const q = $("#nimi").value;
   const h = (valittu >= 0 && ehdotukset[valittu]) || etsi(q)[0];
-  if (h) valitse(h); else { $("#tulos").innerHTML = `<p class="ei-tuloksia">Haulla ”${esc(q)}” ei löytynyt kuntaa, kihlakuntaa eikä nidettä.</p>`; }
+  if (h) valitse(h);
+  // osumaton haku osoitteeseen, jotta uudelleenlataus näyttää saman viestin eikä edellistä tulosta
+  else if (q.trim()) { eiLoytynyt(q.trim()); history.replaceState(null, "", "#" + encodeURIComponent(q.trim())); }
 });
-["alku", "loppu", "aukot"].forEach(id => $("#" + id).addEventListener("change", () => { if (nykyinen) nayta(nykyinen); }));
+// Hakusanalla ei löytynyt mitään: viesti näkyviin ja edellinen tulos pois (myös virheellinen linkki, ks. lueOsoite)
+function eiLoytynyt(q) {
+  nykyinen = null; csvRivit = [];
+  $("#tulos").innerHTML = `<p class="ei-tuloksia">Haulla ”${esc(q)}” ei löytynyt kuntaa, kihlakuntaa eikä nidettä.</p>`;
+  $("#vihje").textContent = "";
+}
+// Tulos piirretään uudelleen vain, jos vuosiväli tai asetus on muuttunut. Muuten vuosikentästä poistuminen
+// napsauttamalla linkkiä piirtäisi taulukon uudelleen napsautuksen alta, ja napsautus menisi hukkaan.
+let piirretty = "";
+const nakymanTila = () => vuodet().join("-") + "/" + $("#aukot").checked;
+function paivitaJosMuuttui() { if (nykyinen && nakymanTila() !== piirretty) nayta(nykyinen); }
+["alku", "loppu", "aukot"].forEach(id => $("#" + id).addEventListener("change", paivitaJosMuuttui));
+// vuosi vaikuttaa heti, kun kentässä on neljä numeroa
+["alku", "loppu"].forEach(id => $("#" + id).addEventListener("input", e => { if (/^\d{4}$/.test(e.target.value)) paivitaJosMuuttui(); }));
 $("#filmit").addEventListener("change", e => document.body.classList.toggle("nayta-filmit", e.target.checked));
 
 const KUNTA_CSV = ["haku", "vuosi", "kihlakunta", "ruotsiksi", "lääni", "arkisto", "nide", "nide ohjekirjassa", "niteen nimi", "niteen sivu", "filmi",
@@ -477,7 +513,7 @@ const lisaCsv = (t, lisa) => [lisa, t.huom.replace(/\n/g, " "), t.sivuKirjassa ?
 // Niteen nimi Astiassa ja Digihakemistossa (astia_niteet.csv): täysi nimi vuosineen, lyhyt nimi ilman osan
 // tunnusta ja vuosia (vuosi näkyy tulosrivillä) sekä osan tunnus (7344a)
 const niteenNimi = o => o[1].replace(/\s*\((\d{4}(?:-\d{4})?)\)$/, " $1");
-const lyhytNimi = o => o[1].replace(/^\d+[a-z]\s+/, "").replace(/\s*\(\d{4}(?:-\d{4})?\)$/, "");
+const lyhytNimi = o => o[1].replace(/^\d+[a-z]?\s+/, "").replace(/\s*\(\d{4}(?:-\d{4})?\)$/, "");
 const osanTunnus = o => (o[1].match(/^(\d+[a-z]?)\s/) || [])[1] || "";
 const nimetCsv = t => ((t.nro && D.linkit[t.nro]) || []).map(niteenNimi).join("; ");
 function osanVali(nimike) {
@@ -539,7 +575,9 @@ const OTSIKKOSELITE = {
   "Avaa nide": "Nide Kansallisarkiston Astiassa ja Digihakemistossa sekä niteen nimi arkistossa",
   "Ohjekirjan sivu": "Vuoden 1989 ohjekirjan sivu, josta tieto on otettu; linkki avaa ohjekirjan PDF:n",
   "Lääni": "Läänintilien arkisto, jossa nide on"};
-const th = o => `<th${OTSIKKOSELITE[o] ? ` title="${esc(OTSIKKOSELITE[o])}"` : ""}>${o}</th>`;
+const th = o => `<th${o === "Lääni" ? ' class="laani"' : ""}${OTSIKKOSELITE[o] ? ` title="${esc(OTSIKKOSELITE[o])}"` : ""}>${o}</th>`;
+// lääni kihlakunnan nimen alla; näkyy vain kapealla näytöllä (ks. tyylit)
+const laaniAlla = s => (s ? `<span class="pieni laani-alla">${esc(s)}</span>` : "");
 const OTSIKOT = ["Vuosi", "Kihlakunta / voutikunta", "Lääni", "Nide", "Niteen sivu", "Avaa nide", "Ohjekirjan sivu", "Lisätietoja"];
 function taulukko(rivit, ekaOtsikko) {
   const ots = OTSIKOT.slice(); if (ekaOtsikko) ots[1] = ekaOtsikko;
@@ -554,20 +592,25 @@ function kuntaHtml(k, a, b, alias) {
     const t = nideTiedot(ni), hk = D.hk[hkI], reitti = D.reitit[rt], lisa = hi === undefined ? "" : D.huom[hi];
     const otsikko = rt === D.meta.dh ? "lisätty Digihakemiston perusteella" : "ohjekirjan hakemistossa: " + hk.k;
     merkinnat.push({v, j: 0, html:
-      `<tr><td class="vuosi">${v}</td><td title="${esc(otsikko)}">${esc(hk.s)}${hk.sv ? `<span class="pieni">${esc(hk.sv)}</span>` : ""}</td>` +
-      `<td>${esc(t.laani.s)}</td><td class="nide">${nideSolu(t)}</td><td class="sivu">${sivuSolu(t)}</td>` +
+      `<tr><td class="vuosi">${v}</td><td title="${esc(otsikko)}">${esc(hk.s)}${hk.sv ? `<span class="pieni">${esc(hk.sv)}</span>` : ""}${laaniAlla(t.laani.s)}</td>` +
+      `<td class="laani">${esc(t.laani.s)}</td><td class="nide">${nideSolu(t)}</td><td class="sivu">${sivuSolu(t)}</td>` +
       `<td class="linkit">${linkkiSolu(t)}</td><td>${luetteloSolu(t)}</td><td class="huom">${lisatiedot(t, osa, reitti, lisa)}</td>` +
       `<td class="filmi">${esc(t.filmi)}</td></tr>`,
       csv: [k.n, v, hk.s, hk.sv, t.laani.s, t.laani.a, t.nro, t.kirjassa, nimetCsv(t), t.sivu, t.filmi, t.luettS, reitti, osa ? "osa" : "",
             ((t.nro && D.linkit[t.nro]) || []).map(o => ASTIA(o[0])).join(" "),
             ((t.nro && D.linkit[t.nro]) || []).map(o => DIGI(o[0])).join(" "), lisaCsv(t, lisa)]});
   }
-  if (naytaAukot) for (const [ga, gb, hkI, osa, rt] of k.g) {
+  if (naytaAukot) for (const [ga, gb, hkI, osa, rt, ll] of k.g) {
     const x = Math.max(ga, a), y = Math.min(gb, b); if (x > y) continue;
     const hk = D.hk[hkI], reitti = D.reitit[rt];
+    const eiOle = `Ohjekirjassa ei henkikirjaa ${x === y ? "tältä vuodelta" : "näiltä vuosilta"}`;
+    const laani = ll ? ll.map(i => D.laanit[i].s).join(", ") : "";
     merkinnat.push({v: x, j: 1, html:
-      `<tr class="aukko"><td class="vuosi">${x === y ? x : x + "–" + y}</td><td>${esc(hk.s)}</td>` +
-      `<td colspan="5">Ohjekirjassa ei henkikirjaa ${x === y ? "tältä vuodelta" : "näiltä vuosilta"}</td>` +
+      `<tr class="aukko"><td class="vuosi">${x === y ? x : x + "–" + y}</td><td>${esc(hk.s)}${laaniAlla(laani)}</td>` +
+      // lääni näkyy, kun jakso on rajattu lääniin: sama kihlakunta voi olla samana vuonna toisessa läänissä.
+      // Kapealla näytöllä lääni-sarake on piilossa, joten teksti kattaa silloin neljä saraketta (vain-kapea).
+      (ll ? `<td class="laani">${esc(laani)}</td><td colspan="4">${eiOle}</td>`
+          : `<td colspan="5" class="vain-levea">${eiOle}</td><td colspan="4" class="vain-kapea">${eiOle}</td>`) +
       `<td class="huom">${lisatiedot(null, osa, reitti)}</td><td class="filmi"></td></tr>`});
   }
   merkinnat.sort((p, q) => p.v - q.v || p.j - q.j);
@@ -602,7 +645,7 @@ function ryhmaHtml(g, a, b) {
     if (!riviJoukko.has(n[0]) || n[1] < a || n[1] > b) return;
     const t = nideTiedot(ni);
     rivit.push({v: t.vuosi, html:
-      `<tr><td class="vuosi">${t.vuosi}</td><td title="${esc("ohjekirjassa: " + t.rivi.k)}">${esc(t.rivi.s)}${t.rivi.sv ? `<span class="pieni">${esc(t.rivi.sv)}</span>` : ""}</td><td>${esc(t.laani.s)}</td>` +
+      `<tr><td class="vuosi">${t.vuosi}</td><td title="${esc("ohjekirjassa: " + t.rivi.k)}">${esc(t.rivi.s)}${t.rivi.sv ? `<span class="pieni">${esc(t.rivi.sv)}</span>` : ""}${laaniAlla(t.laani.s)}</td><td class="laani">${esc(t.laani.s)}</td>` +
       `<td class="nide">${nideSolu(t)}</td><td class="sivu">${sivuSolu(t)}</td><td class="linkit">${linkkiSolu(t)}</td>` +
       `<td>${luetteloSolu(t)}</td><td class="huom">${lisatiedot(t, 0, "")}</td><td class="filmi">${esc(t.filmi)}</td></tr>`,
       csv: [g.n, t.vuosi, t.rivi.s, t.rivi.sv, t.laani.s, t.laani.a, t.nro, t.kirjassa, nimetCsv(t), t.sivu, t.filmi, t.luettS, "", "",
@@ -885,7 +928,10 @@ function luetteloKihlakunnat() {
 function nayta(h) {
   nykyinen = h; csvRivit = []; csvOts = KUNTA_CSV; csvNimi = h.nimi;
   const [a, b] = vuodet();
-  const alias = h.selite.startsWith("=") ? `${esc(h.nimi)} ${esc(h.selite)} (ohjekirjan nimitaulukko kuntien ruotsinkielisistä nimistä)` : "";
+  piirretty = nakymanTila();
+  // lisähakusanoilla (hakusanat.csv) selite kertoo lajin itse; muut =-selitteet ovat ohjekirjan nimitaulukosta
+  const omaLaji = /\((aiempi nimi|vanha pitäjä|kaupungin ruotsinkielinen nimi)\)$/.test(h.selite);
+  const alias = h.selite.startsWith("=") ? `${esc(h.nimi)} ${esc(h.selite)}${omaLaji ? "" : " (ohjekirjan nimitaulukko kuntien ruotsinkielisistä nimistä)"}` : "";
   const osat = [];
   h.kunnat.forEach((ki, j) => osat.push(kuntaHtml(D.kunnat[ki], a, b, j === 0 ? alias : "")));
   if (h.hk >= 0) osat.push(kihlakuntaHtml(KK[h.hk], a, b));
@@ -894,7 +940,11 @@ function nayta(h) {
   if (h.ryhma >= 0) osat.push(ryhmaHtml(D.ryhmat[h.ryhma], a, b));
   if (!osat.length) osat.push(`<p class="alias">${alias || esc(h.nimi)}</p><p class="ei-tuloksia">Tätä kuntaa ei ole ohjekirjan kuntahakemistossa eikä sen taulukoissa.</p>`);
   const lataa = csvRivit.length ? `<p><button type="button" class="toissijainen" id="lataa">Lataa tulos CSV-tiedostona</button></p>` : "";
-  $("#tulos").innerHTML = osat.join("") + lataa;
+  // rajattu vuosiväli näkyviin; linkin osoitteessa ei ole vuosia, joten se palauttaa koko vuosivälin (lueOsoite)
+  const rajaus = (a !== 1634 || b !== 1809) && !(h.nide || h.vl)
+    ? `<p class="rajaus">Näytetään vain ${a === b ? "vuosi " + a : "vuodet " + a + "–" + b}. ` +
+      `<a href="#${encodeURIComponent(h.nimi)}">Näytä kaikki vuodet</a></p>` : "";
+  $("#tulos").innerHTML = rajaus + osat.join("") + lataa;
   if (csvRivit.length) $("#lataa").addEventListener("click", lataaCsv);
   $("#vihje").textContent = "";
   history.replaceState(null, "", "#" + encodeURIComponent(h.nimi) + (h.nide || h.vl ? "" : vuosiOsa(a, b)));
@@ -910,17 +960,22 @@ function lataaCsv() {
 }
 // ---------- osoiterivi: #Valkeala/1720-1730, #Kymin%20kihlakunta, #luettelo/kunnat, #luettelo/kihlakunnat
 function lueOsoite() {
-  const osoite = decodeURIComponent(location.hash.slice(1));
+  let osoite = location.hash.slice(1);
+  try { osoite = decodeURIComponent(osoite); } catch (e) { /* rikkinäinen osoite (esim. katkennut linkki) käsitellään sellaisenaan */ }
   if (osoite === "luettelo/kunnat") return luetteloKunnat();
   if (osoite === "luettelo/kihlakunnat") return luetteloKihlakunnat();
   const m = osoite.match(/^([^/]+)(?:\/(\d{4})-(\d{4}))?$/);
-  if (!m) {
+  if (!osoite) {
     nykyinen = null; $("#tulos").innerHTML = "";
     $("#vihje").textContent = "Vinkki: kirjoita kunnan tai kihlakunnan nimen alkua ja valitse ehdotus. Haun voi rajata vuosiin.";
     return;
   }
+  const h = m && (HAKU.find(x => x.nimi === m[1]) || etsi(m[1])[0]);
+  // virheellinen linkki: viesti näkyviin eikä tyhjää sivua tai edellistä tulosta
+  if (!h) { $("#nimi").value = m ? m[1] : osoite; return eiLoytynyt(m ? m[1] : osoite); }
   if (m[2]) { $("#alku").value = m[2]; $("#loppu").value = m[3]; }
-  const h = HAKU.find(x => x.nimi === m[1]) || etsi(m[1])[0];
+  // osoite ilman vuosia tarkoittaa koko vuosiväliä; niteen ja väestöluetteloiden näkymät eivät muuta rajausta
+  else if (h && !(h.nide || h.vl)) { $("#alku").value = 1634; $("#loppu").value = 1809; }
   if (h) valitse(h);
 }
 window.addEventListener("hashchange", lueOsoite);

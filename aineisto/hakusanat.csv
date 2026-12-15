@@ -1,0 +1,17 @@
+hakusana;kunta;selite;peruste
+Saarioinen;Akaa;aiempi nimi;Ohjekirjan kuntahakemisto: Akaa (aik. Saarioinen).
+Prunkkala;Aura;aiempi nimi;Ohjekirjan kuntahakemisto: Aura (aik. Prunkkala).
+Gustaf Adolfs;Hartola;aiempi nimi;Ohjekirjan kuntahakemisto: Hartola (aik. Gustaf Adolfs).
+Kyrkosundsskär;Hiittinen;aiempi nimi;Ohjekirjan kuntahakemisto: Hiittinen (aik. Kyrkosundsskär).
+Kakkis;Johannes;aiempi nimi;Ohjekirjan kuntahakemisto: Johannes (aik. Kakkis).
+Ylikannus;Kannus;aiempi nimi;Ohjekirjan kuntahakemisto: Kannus (aik. Ylikannus).
+Alakiiminki;Kiiminki;aiempi nimi;Ohjekirjan kuntahakemisto: Kiiminki (aik. Alakiiminki).
+Luonnonmaa;Naantali;aiempi nimi;Ohjekirjan kuntahakemisto: Naantali (aik. Luonnonmaa).
+Pidisjärvi;Nivala;aiempi nimi;Ohjekirjan kuntahakemisto: Nivala (aik. Pidisjärvi).
+Kuivasmäki;Petäjävesi;aiempi nimi;Ohjekirjan kuntahakemisto: Petäjävesi (aik. Kuivasmäki).
+Kulsiala;Tyrväntö;aiempi nimi;Ohjekirjan kuntahakemisto: Tyrväntö (aik. Kulsiala).
+Nyby;Uusikylä;vanha pitäjä;Ohjekirjan kuntahakemisto viittaa pitäjään Nyby, jota hakemistossa ei ole. Vastine Uusikylä on tiedostossa nimivastineet.csv.
+Mäskälä;Vanaja;vanha pitäjä;Ohjekirjan kuntahakemisto viittaa pitäjään Mäskälä, jota hakemistossa ei ole. Vastine Vanaja on tiedostossa nimivastineet.csv.
+Pellosniemi;Mikkeli;vanha pitäjä;Ohjekirjan kuntahakemisto viittaa pitäjään Pellosniemi, jota hakemistossa ei ole. Vastine Mikkeli on tiedostossa nimivastineet.csv.
+Vesulahti;Mikkeli;vanha pitäjä;Ohjekirjan kuntahakemistossa Mikkelin kohdalla on ks. Pellosniemi, Vesulahti -1665. Vesulahdella ei ole hakemistossa omaa riviä. Päätelty, ei ohjekirjasta (lisätty 15.12.2026).
+Helsingfors;Helsinki;kaupungin ruotsinkielinen nimi;Ohjekirjan nimitaulukossa on vain Helsinge socken (Helsingin pitäjä). Kaupungin ruotsinkielinen nimi on tiedostosta selkonimet.csv.

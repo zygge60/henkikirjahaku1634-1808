@@ -24,6 +24,9 @@ KANTA = os.path.join(OCR, "aineisto", "henkikirjat.sqlite")
 POHJA = os.path.join(OHJELMAKANSIO, "hakusivu_pohja.html")
 ULOS = [os.path.join(OCR, "index.html"), os.path.join(OCR, "henkikirjat1634-1808.html")]
 
+# Ohjelman ja aineiston versio; näkyy hakusivun alatunnisteessa. Muutokset: README.md, luku Muutokset.
+VERSIO = "1.1"
+
 PDF_URL = ("https://portti.kansallisarkisto.fi/__attachments/a_af677dd0b59493e43f36402f9814a32821aa077dd927064efa2d2d9"
            "0e809d297/henkikirjamikrofilmien_kaytt%C3%B6kopiot-compressed.pdf?cb=de046ff8a55d09a07933e5471d3f4bc1")
 LAANI_LYH = {"Hl": "Uudenmaan ja Hämeen lääni", "Ml": "Kymenkartanon lääni",
@@ -214,8 +217,11 @@ def main():
                             (k["jarjestys"],)):
             avain = (r["vuosi"], r["hakemiston_kihlakunta"], sama_nide.get(r["nide_id"], r["nide_id"]))
             g = ryhmat.setdefault(avain, {"osa": False, "oma": False, "reitit": [], "nide": r["nide_id"], "muut": [],
-                                          "dh": None, "dj": []})
+                                          "dh": None, "dj": [], "pn": [], "rajat": set()})
+            g["rajat"].add(r["laanirajaus"] or "")
             g["dh"] = g["dh"] in (None, True) and r["peruste"] == "Digihakemisto"
+            if r["peruste"] not in ("", None, "Digihakemisto") and r["peruste"] not in g["pn"]:
+                g["pn"].append(r["peruste"])   # huomautus tiedostosta vuosivastaavuudet.csv
             for x in (r["digihakemisto"] or "").replace("Digihakemisto: ", "").split(", "):
                 if x and x not in g["dj"]:
                     g["dj"].append(x)
@@ -233,26 +239,30 @@ def main():
         for (vuosi, hk, nid), g in sorted(ryhmat.items(), key=lambda x: (x[0][0], x[0][1])):
             rt = DH_LAUSE if g["dh"] else "" if g["oma"] else otsikkolause(g["reitit"])
             if nid is None:
-                aukot.setdefault((hk_i(hk), int(g["osa"]), reitti_i(rt)), []).append(vuosi)
+                # lääni näkyviin, jos jakso on rajattu lääniin (sama kihlakunta voi olla kahdessa läänissä)
+                raja = g["rajat"].pop() if len(g["rajat"]) == 1 else ""
+                ll = tuple(laani_idx[x] for x in raja.split(", ") if x in laani_idx)
+                aukot.setdefault((hk_i(hk), int(g["osa"]), reitti_i(rt), ll), []).append(vuosi)
             else:
                 # 6. kenttä: kunnan muut taulukkorivit samassa niteessä ja sivulla (niteen näkymää varten), 0 = ei muita;
-                # 7. kenttä: Digihakemiston jaksot (lisätieto-indeksi)
+                # 7. kenttä: vuosivastaavuuden huomautus ja Digihakemiston jaksot (lisätieto-indeksi)
                 rivi = [vuosi, hk_i(hk), int(g["osa"]), reitti_i(rt), nide_idx[g["nide"]]]
                 muut = [nide_idx[x] for x in g["muut"]]
-                if muut or g["dj"]:
+                lisatieto = g["pn"] + (["Digihakemisto: " + ", ".join(g["dj"])] if g["dj"] else [])
+                if muut or lisatieto:
                     rivi.append(muut or 0)
-                if g["dj"]:
-                    rivi.append(huomio_i("Digihakemisto: " + ", ".join(g["dj"])))
+                if lisatieto:
+                    rivi.append(huomio_i(" ".join(lisatieto)))
                 rows.append(rivi)
         aukkorivit = []
-        for (h, o, rt), vv in aukot.items():
+        for (h, o, rt, ll), vv in aukot.items():
             vv.sort()
             alku = edell = vv[0]
             for v in vv[1:] + [None]:
                 if v is not None and v == edell + 1:
                     edell = v
                     continue
-                aukkorivit.append([alku, edell, h, o, rt])
+                aukkorivit.append([alku, edell, h, o, rt] + ([list(ll)] if ll else []))
                 if v is not None:
                     alku = edell = v
         kunta_idx[k["kunta"]] = len(kunnat)
@@ -333,17 +343,39 @@ def main():
         lisa = "Alatornio Ylitornio Karunki" if nimi == "Tornion seutu" else ""
         haku.append([nimi, "kaupunki" if nimi in {r["k"] for r in rivit if r["t"] == "kaupunki"} else "ohjekirjan rivi",
                      [], i, (ryhmat[i]["sv"] + " " + lisa).strip()])
+    olemassa = {h[0] for h in haku}   # kuntien ja ohjekirjan rivien nimet
     for r in db.execute("SELECT * FROM nimi_sv_fi ORDER BY ruotsiksi"):
         kk = [kunta_idx[x.strip()] for x in (r["hakemiston_kunta"] or "").split("|") if x.strip() in kunta_idx]
         ryh = ryhma_idx.get(r["suomeksi"], ryhma_idx.get("Kristiina" if r["suomeksi"] == "Kristiinankaupunki" else "", -1))
+        # nimitaulukon suomenkielinen nimi lisähakusanaksi, jos se ei ole hakukohteen nimi (Lapinjärvi, Maksamaa);
+        # ei nimille, joita ohjekirjan hakemistossa ei ole (Karunki löytyy Tornion seudun hakusanana)
+        lisa = r["suomeksi"] if r["suomeksi"] not in olemassa and (kk or ryh >= 0) else ""
+        if len(kk) == 1 and kunnat[kk[0]]["n"] == r["ruotsiksi"]:
+            # hakemisto käyttää ruotsinkielistä nimeä (Lappträsk, Larsmo): suomenkielinen nimi kunnan omaan
+            # hakukohteeseen, ei toista samannimistä ehdotusta
+            h = haku[kk[0]]
+            assert h[0] == r["ruotsiksi"] and h[2] == [kk[0]]
+            h[1] = h[1] or "= " + r["suomeksi"]
+            h[4] = (h[4] + " " + lisa).strip()
+            continue
         if not kk and ryh < 0:
-            haku.append([r["ruotsiksi"], "= " + r["suomeksi"] + " (ei ohjekirjan hakemistossa)", [], -1, ""])
+            haku.append([r["ruotsiksi"], "= " + r["suomeksi"] + " (ei ohjekirjan hakemistossa)", [], -1, lisa])
         else:
-            haku.append([r["ruotsiksi"], "= " + r["suomeksi"], kk, ryh, ""])
+            haku.append([r["ruotsiksi"], "= " + r["suomeksi"], kk, ryh, lisa])
+    # --- lisähakusanat (hakusanat.csv): kunnan aiempi nimi, vanha pitäjä, kaupungin ruotsinkielinen nimi
+    if db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='hakusana'").fetchone():
+        olemassa = {h[0] for h in haku}
+        for r in db.execute("SELECT * FROM hakusana ORDER BY hakusana"):
+            if r["hakusana"] in olemassa:
+                sys.exit("hakusanat.csv: %s on jo hakukohteen nimi" % r["hakusana"])
+            if r["kunta"] not in kunta_idx:
+                sys.exit("hakusanat.csv: kuntaa %s ei ole hakusivulla" % r["kunta"])
+            i = kunta_idx[r["kunta"]]
+            haku.append([r["hakusana"], "= %s (%s)" % (kunnat[i]["n"], r["selite"]), [i], ryhma_idx.get(kunnat[i]["n"], -1), ""])
 
     nyt = datetime.date.today()
     data = {
-        "meta": {"luotu": "%d.%d.%d" % (nyt.day, nyt.month, nyt.year), "pdf": PDF_URL,
+        "meta": {"versio": VERSIO, "luotu": "%d.%d.%d" % (nyt.day, nyt.month, nyt.year), "pdf": PDF_URL,
                  "niteita": len({n[3] for n in nide if n[3]}), "kuntia": sum(1 for k in kunnat if k["l"] == "hakemisto"),
                  "dh": reitti_idx.get(DH_LAUSE, -1)},
         "laanit": laanit, "rivit": rivit, "nide": nide, "linkit": linkit, "hk": hk_lista, "reitit": reitit,

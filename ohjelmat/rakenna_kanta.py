@@ -9,13 +9,26 @@ Lähteet:
   aineisto/hakemisto.csv             hakemiston suhteet (jasenna_hakemisto.py)
   aineisto/kihlakunta_vastaavuus.csv hakemiston kihlakunta -> taulukon rivinimi; ensisijaisuus 2 = käytetään
                                      vain, jos ensisijaisia rivejä ei ole (jakamaton kihlakunta)
+  aineisto/vuosivastaavuudet.csv     taulukon rivi, jota käytetään yksittäisenä vuonna, kun hakemiston
+                                     kihlakunnalle ei sinä vuonna ole riviä omalla nimellään (Pohjanmaan
+                                     rivejä vuosilta 1642-1653); sarake hakemiston_vuosi: kunnan kihlakunta
+                                     luetaan hakemiston toisesta vuodesta, kun jakso päättyy hakemistossa
+                                     aiemmin kuin taulukossa (Äyräpää 1707-1708); sarake pitaja: erillinen
+                                     pitäjän rivi kytketään kihlakunnan rivin lisäksi kuntiin, joiden reitissä
+                                     pitäjä on (Kajaanin pit. 1650); huomautus näkyy
+                                     hakutuloksen lisätiedoissa; vapaaehtoinen
   aineisto/taulukkonimet.csv         taulukoiden rivinimet ja niiden tyyppi (kihlakunta/kaupunki/muu)
   aineisto/lisapitajat.csv           vanhat hallintopitäjät (Tennilä, Uusikylä), joita hakemistossa ei ole
                                      omana rivinään: kihlakuntajaksot ja perusteet; vapaaehtoinen
+  aineisto/laanitarkenteet.csv       läänirajaus hakemiston kihlakuntajaksolle, jolta läänimerkintä puuttuu
+                                     ohjekirjasta (Mikkeli ja Mäntyharju 1776-1808); huomautus näkyy kunnan
+                                     kuvauksessa; vapaaehtoinen
   aineisto/nimivastineet.csv         käsin lisätyt vastineet hakemiston viittauksille, joita hakemistossa
                                      ei ole (esim. Salo -> Saloinen, Nyby -> Uusikylä); selite näkyy
                                      hakutuloksen reitissä; vapaaehtoinen
   aineisto/nimet_sv_fi.csv           kirjan ruotsi-suomi-nimitaulukko (s. 295-297) ja vastaava hakemiston kunta
+  aineisto/hakusanat.csv             hakusivun lisähakusanat: kunnan aiempi nimi, vanha pitäjä, kaupungin
+                                     ruotsinkielinen nimi (esim. Pidisjärvi -> Nivala); vapaaehtoinen
   aineisto/selkonimet.csv            läänien, kihlakuntien ja taulukon rivien nimet Kansallisarkiston
                                      nimimuodoin sekä ruotsinkieliset nimet
   aineisto/astia_niteet.csv          niteen numero -> aineistotunnus, Digihakemiston ja Astian osoite (koottu
@@ -23,7 +36,7 @@ Lähteet:
   aineisto/vaestoluettelot.csv       kirjan s. 269 Vanhan Suomen väestöluettelot: pitäjä kirjassa -> vuoden 1939
                                      kunta; kunnat, joita hakemistossa ei ole, lisätään (lahde 'väestöluettelo')
   aineisto/henkikirjajaksot.csv      pitäjien henkikirjat niteissä Digihakemiston jaksoluettelon mukaan (niteet
-                                     9953, 9991, 10075 ja 10100); vapaaehtoinen
+                                     9953, 9991, 10075, 10100 ja 9025a); vapaaehtoinen
 
 Taulut:
   nide                  päätaulukoiden rivit; tulkitut arvot (korjaukset huomioitu) omissa sarakkeissaan
@@ -32,7 +45,7 @@ Taulut:
   kunta_nide            valmiiksi laskettu haku: kunta (1939) -> vuosi -> hakemiston kihlakunta -> nide.
                         reitti kertoo, minkä emäpitäjän kautta tieto on saatu. nide_id on tyhjä, jos
                         kihlakunta on tiedossa mutta luettelossa ei ole sille nidettä sinä vuonna.
-  kunta_huomautus       esim. viittaukset pitäjiin, joita hakemistossa ei ole
+  kunta_huomautus       esim. viittaukset pitäjiin, joita hakemistossa ei ole, ja lisätyt läänirajaukset
   vaestoluettelo        Vanhan Suomen väestöluettelot (s. 269) pitäjittäin ja kunnittain
   henkikirjajakso       Digihakemiston jaksot pitäjittäin (henkikirjajaksot.csv); kunta_jarjestys ja nide_id
                         kertovat, mihin kuntaan ja ohjekirjan riviin jakso liittyy; lisatty = 1, jos kunnan yhteys
@@ -367,6 +380,46 @@ def main():
                                 "alkuvuosi": r["alkuvuosi"], "loppuvuosi": r["loppuvuosi"], "osa": r["osa"],
                                 "laani": r["laani"], "tarkenne": r["tarkenne"], "painettu_sivu": "", "pdf_sivu": "",
                                 "huom": r["peruste"]})
+    # Läänitarkenteet: läänirajaus kihlakuntajaksolle, jolta läänimerkintä puuttuu painetusta hakemistosta
+    tarkenteet = []   # (kunnan järjestysnumero, huomautus kunnan kuvaukseen)
+    tark_polku = os.path.join(TULOKSET, "laanitarkenteet.csv")
+    if os.path.exists(tark_polku):
+        for r in lue(tark_polku):
+            if r["laani"] not in LAANIT:
+                sys.exit("laanitarkenteet.csv: tuntematon läänin lyhenne %s (%s)" % (r["laani"], r["kunta"]))
+            osumat = []
+            for s in suhteet:
+                if s["kunta"] == r["kunta"] and s["suhde"] == "kihlakunta" and s["kohde"] == r["kihlakunta"]:
+                    a, l = vuosivali(s["alkuvuosi"], s["loppuvuosi"])
+                    if a <= int(r["alkuvuosi"]) and vuosivali(r["alkuvuosi"], r["loppuvuosi"])[1] <= l:
+                        osumat.append(s)
+            if len(osumat) != 1:
+                sys.exit("laanitarkenteet.csv: %s, %s %s-%s: hakemistossa on %d sopivaa jaksoa (pitää olla 1)" % (
+                    r["kunta"], r["kihlakunta"], r["alkuvuosi"], r["loppuvuosi"], len(osumat)))
+            s = osumat[0]
+            lisays = "%s-%s %s" % (r["alkuvuosi"], r["loppuvuosi"], r["laani"])
+            s["tarkenne"] = (s["tarkenne"] + "; " if s["tarkenne"] else "") + lisays
+            s["huom"] = (s["huom"] + " " if s["huom"] else "") + ("Läänirajaus %s ei ole ohjekirjasta, vaan "
+                                                                  "tiedostosta laanitarkenteet.csv." % lisays)
+            if r["huomautus"]:
+                tarkenteet.append((int(s["jarjestys"]), r["huomautus"]))
+    # Vuosivastaavuudet: taulukon rivi yksittäisenä vuonna, kun kihlakunnalle ei ole riviä omalla nimellään
+    vuosivastaavuus = {}   # (hakemiston kihlakunta, vuosi) -> [(taulukon nimi, huomautus)]
+    siirretyt = {}         # vuosi -> [(hakemiston kihlakunta, hakemiston vuosi, taulukon nimi, huomautus)]
+    pitajarivit = {}       # (hakemiston kihlakunta, vuosi) -> [(taulukon nimi, pitäjä, huomautus)]
+    vv_polku = os.path.join(TULOKSET, "vuosivastaavuudet.csv")
+    if os.path.exists(vv_polku):
+        for r in lue(vv_polku):
+            hv = (r.get("hakemiston_vuosi") or "").strip()
+            if (r.get("pitaja") or "").strip():   # erillinen pitäjän rivi kihlakunnan rivin lisäksi
+                pitajarivit.setdefault((r["hakemiston_kihlakunta"], int(r["vuosi"])), []).append(
+                    (r["taulukon_nimi"], r["pitaja"].strip(), r["huomautus"]))
+            elif hv and int(hv) != int(r["vuosi"]):   # kihlakunta hakemiston toisesta vuodesta
+                siirretyt.setdefault(int(r["vuosi"]), []).append(
+                    (r["hakemiston_kihlakunta"], int(hv), r["taulukon_nimi"], r["huomautus"]))
+            else:
+                vuosivastaavuus.setdefault((r["hakemiston_kihlakunta"], int(r["vuosi"])), []).append(
+                    (r["taulukon_nimi"], r["huomautus"]))
     vastaavuus = lue(os.path.join(TULOKSET, "kihlakunta_vastaavuus.csv"))
     taulukkonimet = lue(os.path.join(TULOKSET, "taulukkonimet.csv"))
     nimivastineet = lue(os.path.join(TULOKSET, "nimivastineet.csv")) if os.path.exists(
@@ -401,6 +454,7 @@ def main():
     CREATE TABLE kunta_huomautus (kunta_jarjestys INTEGER, teksti TEXT);
     CREATE TABLE nimi_sv_fi (ruotsiksi TEXT, suomeksi TEXT, hakemiston_kunta TEXT, painettu_sivu INTEGER,
         pdf_sivu INTEGER, huom TEXT);
+    CREATE TABLE hakusana (hakusana TEXT, kunta TEXT, selite TEXT, peruste TEXT);
     CREATE TABLE selkonimi (laji TEXT, kirjan_nimi TEXT, selkonimi TEXT, ruotsiksi TEXT, arkisto_tai_laani TEXT,
         vuodet TEXT, huom TEXT, lahde TEXT);
     CREATE TABLE vaestoluettelo (id INTEGER PRIMARY KEY, ryhma INTEGER, vuosi INTEGER, niteen_no TEXT,
@@ -433,6 +487,13 @@ def main():
         c.executemany("INSERT INTO nimi_sv_fi VALUES (?,?,?,?,?,?)",
                       [(r["ruotsiksi"], r["suomeksi"], r["hakemiston_kunta"], int(r["painettu_sivu"]),
                         int(r["pdf_sivu"]), r["huom"]) for r in lue(sv_polku)])
+    hs_polku = os.path.join(TULOKSET, "hakusanat.csv")
+    if os.path.exists(hs_polku):
+        kuntanimet = {k["kunta"] for k in kunnat}
+        for r in lue(hs_polku):
+            if r["kunta"] not in kuntanimet:
+                sys.exit("hakusanat.csv: kuntaa %s ei ole hakemistossa (hakusana %s)" % (r["kunta"], r["hakusana"]))
+            c.execute("INSERT INTO hakusana VALUES (?,?,?,?)", (r["hakusana"], r["kunta"], r["selite"], r["peruste"]))
     sn_polku = os.path.join(TULOKSET, "selkonimet.csv")
     if os.path.exists(sn_polku):
         c.executemany("INSERT INTO selkonimi VALUES (?,?,?,?,?,?,?,?)",
@@ -464,18 +525,40 @@ def main():
         taulukoksi.setdefault(v["hakemiston_kihlakunta"], {}).setdefault(int(v["ensisijaisuus"] or 1), []).append(
             v["taulukon_nimi"])
 
+    for hk, v, nimi in [(hk, v, nimi) for (hk, v), lista in vuosivastaavuus.items() for nimi, _ in lista] + \
+            [(hk, v, nimi) for v, lista in siirretyt.items() for hk, _, nimi, _ in lista] + \
+            [(hk, v, nimi) for (hk, v), lista in pitajarivit.items() for nimi, _, _ in lista]:
+        if hk not in taulukoksi:
+            sys.exit("vuosivastaavuudet.csv: tuntematon hakemiston kihlakunta %s" % hk)
+        if not indeksi.get((nimi, v)):
+            sys.exit("vuosivastaavuudet.csv: taulukoissa ei ole riviä %s vuonna %d" % (nimi, v))
+
     hak = Hakemisto(kunnat, suhteet, nimivastineet)
+    for lista in pitajarivit.values():
+        for _, pitaja, _ in lista:
+            if len(hak.nimi.get(pitaja) or []) != 1:
+                sys.exit("vuosivastaavuudet.csv: pitäjää %s ei ole hakemistossa yksikäsitteisesti" % pitaja)
     rivit, puuttuvat_vastineet = [], set()
+    vv_perusteet = {}   # (kunta, vuosi, nide_id) -> huomautus (vuosivastaavuudet.csv)
     for j, k in hak.kunnat.items():
         for vuosi in range(ENSIMMAINEN, VIIMEINEN + 1):
-            for hk, osa, rajat, reitti in hak.jaksot(j, vuosi):
+            # jaksot: (kihlakunta, osa, rajat, reitti, hakemiston vuosi, siirretty vastaavuus tai None)
+            jaksot = [x + (vuosi, None) for x in hak.jaksot(j, vuosi)]
+            for hk0, hv, nimi, huomautus in siirretyt.get(vuosi, []):
+                jaksot += [x + (hv, (nimi, huomautus)) for x in hak.jaksot(j, hv) if x[0] == hk0]
+            for hk, osa, rajat, reitti, hv, siirto in jaksot:
                 tasot = taulukoksi.get(hk)
                 if not tasot:
                     puuttuvat_vastineet.add(hk)
                     continue
-                perus, lisa = sallitut_laanit(rajat, vuosi)
+                perus, lisa = sallitut_laanit(rajat, hv)
                 valitut = []
-                for taso in sorted(tasot):
+                if siirto:   # taulukon rivi nimetään tiedostossa; kihlakunta on hakemiston vuodelta hv
+                    valitut = [e for e in indeksi.get((siirto[0], vuosi), [])
+                               if (e[1] in perus | lisa if perus is not None else e[1] != VS)]
+                    for e in valitut:
+                        vv_perusteet[(j, vuosi, e[0])] = siirto[1]
+                for taso in ([] if siirto else sorted(tasot)):
                     ehdokkaat = [(nid, laani) for n in tasot[taso] for nid, laani in indeksi.get((n, vuosi), [])]
                     if perus is not None:
                         valitut = [e for e in ehdokkaat if e[1] in perus | lisa]
@@ -486,6 +569,18 @@ def main():
                         valitut += [e for e in ehdokkaat if e[1] in lisa and e not in valitut]
                     if valitut:
                         break
+                if not valitut and not siirto:   # vuosikohtainen vastaavuus (vuosivastaavuudet.csv)
+                    for nimi, huomautus in vuosivastaavuus.get((hk, vuosi), []):
+                        for e in indeksi.get((nimi, vuosi), []):
+                            if (perus is None or e[1] in perus | lisa) and e not in valitut:
+                                valitut.append(e)
+                                vv_perusteet[(j, vuosi, e[0])] = huomautus
+                for nimi, pitaja, huomautus in ([] if siirto else pitajarivit.get((hk, vuosi), [])):
+                    if hak.nimi[pitaja][0] in reitti:   # kunta itse tai sen emäpitäjä
+                        for e in indeksi.get((nimi, vuosi), []):
+                            if e not in valitut:
+                                valitut.append(e)
+                                vv_perusteet[(j, vuosi, e[0])] = huomautus
                 osat, ohita = [], False
                 for x in reitti:   # selite 'Oulu (= Oulujoki, aik. nimi)' korvaa seuraavan kunnan nimen
                     if isinstance(x, str):
@@ -500,7 +595,7 @@ def main():
                 rajateksti = ", ".join(sorted((perus or set()) | lisa))
                 for nid, _ in valitut:
                     rivit.append((j, vuosi, hk, osa, reittiteksti, rajateksti, nid))
-                if not valitut:   # kihlakunta tiedossa, mutta luettelossa ei nidettä tälle vuodelle
+                if not valitut and not siirto:   # kihlakunta tiedossa, mutta luettelossa ei nidettä tälle vuodelle
                     rivit.append((j, vuosi, hk, osa, reittiteksti, rajateksti, None))
     # poista kaksoiskappaleet (sama nide samalle kunnalle ja vuodelle eri reittejä)
     nahty, uniikit = set(), []
@@ -508,12 +603,14 @@ def main():
         avain = (r[0], r[1], r[6], r[4])
         if avain not in nahty:
             nahty.add(avain)
-            uniikit.append(list(r) + ["", ""])   # peruste, digihakemisto
+            uniikit.append(list(r) + [vv_perusteet.get((r[0], r[1], r[6]), ""), ""])   # peruste, digihakemisto
     hj_tilasto = digihakemiston_jaksot(c, hak, uniikit, taulukoksi)
     c.executemany("INSERT INTO kunta_nide VALUES (?,?,?,?,?,?,?,?,?)", uniikit)
     for j, tekstit in hak.huomautukset.items():
         for t in sorted(tekstit):
             c.execute("INSERT INTO kunta_huomautus VALUES (?,?)", (j, t))
+    for j, t in tarkenteet:
+        c.execute("INSERT INTO kunta_huomautus VALUES (?,?)", (j, t))
     c.executescript("""
     CREATE INDEX i_kn ON kunta_nide(kunta_jarjestys, vuosi);
     CREATE INDEX i_nide ON nide(kihlakunta_tulkittu, vuosi);
